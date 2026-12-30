@@ -1,0 +1,13 @@
+{
+  "name":"pal4dos",
+  "version":"0.1.0",
+  "private":true,
+  "type":"module",
+  "dependencies":{"@astra/engine":"file:vendor/astra-engine-0.27.0.tgz","three":"file:vendor/three-local-0.188.0.tgz"},
+  "scripts":{
+    "build":"python -B tools/build_battle.py",
+    "start":"node tools/serve.mjs",
+    "check":"npm run build && node --test tests/battle.test.mjs && python -B -m unittest discover -s tests -p test_battle*.py",
+    "test:browser":"node tools/battle_browser.mjs"
+  }
+}
