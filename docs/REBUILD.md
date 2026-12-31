@@ -50,6 +50,8 @@ Expand-Pal4WorldGroup "$env:PAL4_GAMEDATA\PALWorld\CombatWorld" 'input/scene-ori
 npm run build:atlas
 # 重新构建战斗、运行战斗规则测试和战斗资产测试
 npm run check
+# Q01 青鸾峰开场独立包（check 已会顺带 build；也可单独重建）
+npm run build:opening
 # 完整本机测试
 python -B -m unittest discover -s tests -p 'test_*.py' -q
 node --test tests/atlas.test.mjs tests/battle.test.mjs tests/battle_party.test.mjs
@@ -62,6 +64,7 @@ node --test tests/atlas.test.mjs tests/battle.test.mjs tests/battle_party.test.m
 ```powershell
 npm install --prefix docs/.local/browser-test --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
 npm run test:m19
+npm run test:opening:full
 npm run test:transition
 npm run test:boss
 node tools/surface_browser.mjs

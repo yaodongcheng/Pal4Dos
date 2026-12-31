@@ -100,7 +100,8 @@ def events(directory, clip):
             marks.append(dict(tag=tag,t=t,**params.get(tag,{})))
     return dict(marks=sorted(marks,key=lambda event:event['t']),params=params)
 
-def weapon(model):
+def weapon(model, outdir=None, texture=None):
+    outdir = outdir or OUT
     folder = RAW/'palweapon'/model
     a = parse_actor_dff((folder/(model+'.dff')).read_bytes())
     frames=[]
@@ -114,7 +115,7 @@ def weapon(model):
         m=grip@frames[a.atomics[draw.atomic_index].frame]
         pts=np.array(g.points)@m[:3,:3].T + m[:3,3]
         draws.append(dict(xyz=pts.round(6).flatten().tolist(),uv=np.array(g.uvs).flatten().tolist(),indices=draw.indices))
-    shutil.copyfile(folder/(model+'.png'),OUT/(model+'.png'))
+    shutil.copyfile(folder/((texture or model)+'.png'),outdir/(model+'.png'))
     return draws
 
 def build():

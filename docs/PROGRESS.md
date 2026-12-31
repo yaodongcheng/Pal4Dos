@@ -1,5 +1,13 @@
 # Pal4Dos 研发进展
 
+## 本次交接 · 青鸾峰开场可玩（2026-12-31）
+
+- [全剧情事件进度表](story/README.md) · [Q01 逐事件记录与缺口](story/Q01.md) · [青鸾峰序章试玩](../dist/QingLuanFeng.html)（本机构建）。在琼华终战标题页点击「青鸾峰 · 新游戏开场」进入独立章节包；原「新的开始」「旧的回忆」保留。
+- 首个完整事件 `Q01.opening`：`script.csb NewGame` → `Q01_N01_init`（10100）→ `func2001` → 室内 20 句 + 户外 5 句 → `giShowTutorial(10)` → `giPlayerUnLock`，最终剧情值 10201、场景 Q01、玩家 `(-579,56,-421)` 朝向 174。源数据保留 173 步脚本流、25 句快照、19 个原版 MP3 和 6 个无文件句；不是全剧情完成。
+- 新增通用 CSB 读取/线性追踪 [pal4_csb.py](../tools/pal4_csb.py)、[pal4_csb_trace.py](../tools/pal4_csb_trace.py) 与 [q01_opening.py](../tools/q01_opening.py)、[build_opening.py](../tools/build_opening.py)。`chapter.build_map` 和 `chapter.cameras` 接受明确 source/group，M19 默认调用不变；`actors.mjs` 增加数据文件与装备覆盖参数。Q01 包只含 BSP、贴图/光照图、101/201J/408 原 ANM、P23、WJ 与语音；共 53,672,171 字节，独立于 343,537,664 字节的 M19 单页。
+- 实机：`node tools/opening_browser.mjs --full` 从 M19 标题入口进入，实际播放全部 25 句、自动/回看/历史/跳过/窄屏/教程关闭/走动/俯视切换至 10201，`errors=[]`；截图在 `docs/.local/q01/`。`npm run test:m19` 在改动后重跑通过；JSON/结构测试 10 项通过。自动截图是实机核对，不是用户确认。
+- 已知缺口：`1A.bik`/`Pal4A.bik` 未转码（明确缺片提示）；原教程 10 文字未还原（项目提示）；Jeffect001 类型 8 效果只保存显隐；环境 DFF 与可见 GOB 场景物件未加载；走跑直线/碰撞与镜头只是数据近似；接续的 `Q01.evf ev_Q01_Q01_1 -> func1001` 与 `N01/GameObjs.gob MO002/MO003 -> func2002` 未接入。逐项见 [Q01.md](story/Q01.md)。
+
 ## 本次交接 · 从琼华样板到全剧情
 
 - [接续教程](STORY-PLAYBOOK.md) · [恢复和回归](REBUILD.md) · [样板流程](QIONGHUA.md)。可玩范围为 M19 选定的五段对白和四场战斗。257 句、247 段配音、10 句无声省略号、103 个动作指令。已接入对白历史、队友接话、两种镜头、入战承接和战后终幕。分支、等待和跨图流程仍需逐事件核实。

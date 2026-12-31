@@ -68,8 +68,8 @@ def m19_calls():
                 args=[]
             else: args.append((op,value))
 
-def cameras(scene, reel):
-    r=Reader((SCENES/'M19'/str(scene)/(reel+'.cam')).read_bytes())
+def cameras(scene, reel, group='M19'):
+    r=Reader((SCENES/str(group)/str(scene)/(reel+'.cam')).read_bytes())
     shots={}
     for _ in range(r.u32()):
         name=r.text()
@@ -243,10 +243,17 @@ def title(out):
         (out/('title-'+name+'.png')).write_bytes((base/'uiWorld/zjm'/(name+'.png')).read_bytes())
     return layout
 
-def build_map(code,out):
-    native=code.startswith('M19World')
-    folder=(bsp.SCENE_ROOT/'world/m19'/code[-1] if native else bsp.SCENE_ROOT/'combatworld'/code.lower()/code)
-    f=folder/((code[-1] if native else code)+'.bsp')
+def build_map(code,out,source=None,native=None):
+    if source is not None:
+        # New story maps name their exact original BSP; no ordering or
+        # single-character map-code assumption is made here.
+        f=Path(source)
+        folder=f.parent
+        native=True if native is None else native
+    else:
+        native=code.startswith('M19World') if native is None else native
+        folder=(bsp.SCENE_ROOT/'world/m19'/code[-1] if native else bsp.SCENE_ROOT/'combatworld'/code.lower()/code)
+        f=folder/((code[-1] if native else code)+'.bsp')
     mesh=bsp.read_mesh(f.read_bytes(),f.relative_to(bsp.SCENE_ROOT).as_posix())
     textures={f.stem.lower():f for ext in ('png','dds') for f in folder.glob('*.'+ext)}
     groups={}

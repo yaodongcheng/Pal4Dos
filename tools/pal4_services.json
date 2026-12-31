@@ -1,0 +1,2221 @@
+{
+ "55": {
+  "name": "giIMMBegin",
+  "ret": "void",
+  "params": [],
+  "decl": "void giIMMBegin()"
+ },
+ "56": {
+  "name": "giIMMEnd",
+  "ret": "void",
+  "params": [],
+  "decl": "void giIMMEnd()"
+ },
+ "57": {
+  "name": "giNewGame",
+  "ret": "void",
+  "params": [],
+  "decl": "void giNewGame()"
+ },
+ "58": {
+  "name": "giCameraCtrlYPR",
+  "ret": "void",
+  "params": [
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giCameraCtrlYPR( float, float, float, bool )"
+ },
+ "59": {
+  "name": "giCameraCtrlDist",
+  "ret": "void",
+  "params": [
+   "float",
+   "bool"
+  ],
+  "decl": "void giCameraCtrlDist( float, bool )"
+ },
+ "60": {
+  "name": "giCameraCtrlYPRD",
+  "ret": "void",
+  "params": [
+   "float",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giCameraCtrlYPRD( float, float, float, float, bool )"
+ },
+ "61": {
+  "name": "giCameraGetDist",
+  "ret": "float",
+  "params": [],
+  "decl": "float giCameraGetDist()"
+ },
+ "62": {
+  "name": "giCameraGetYaw",
+  "ret": "float",
+  "params": [],
+  "decl": "float giCameraGetYaw()"
+ },
+ "63": {
+  "name": "giCameraGetPitch",
+  "ret": "float",
+  "params": [],
+  "decl": "float giCameraGetPitch()"
+ },
+ "64": {
+  "name": "giCameraGetRoll",
+  "ret": "float",
+  "params": [],
+  "decl": "float giCameraGetRoll()"
+ },
+ "65": {
+  "name": "giArenaLoad",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "string",
+   "bool"
+  ],
+  "decl": "void giArenaLoad( string &in, string &in, string &in, bool )"
+ },
+ "66": {
+  "name": "giArenaReady",
+  "ret": "void",
+  "params": [],
+  "decl": "void giArenaReady()"
+ },
+ "67": {
+  "name": "giArenaReadyRestore",
+  "ret": "void",
+  "params": [],
+  "decl": "void giArenaReadyRestore()"
+ },
+ "68": {
+  "name": "giArenaHint",
+  "ret": "void",
+  "params": [],
+  "decl": "void giArenaHint()"
+ },
+ "69": {
+  "name": "giArenaComeFromHere",
+  "ret": "int",
+  "params": [
+   "string",
+   "string"
+  ],
+  "decl": "int giArenaComeFromHere( string &in, string &in )"
+ },
+ "70": {
+  "name": "giPlayerSetLeader",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerSetLeader( int )"
+ },
+ "71": {
+  "name": "giPlayerSetVisible",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giPlayerSetVisible( int, bool )"
+ },
+ "72": {
+  "name": "giPlayerAttachCollision",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerAttachCollision( int )"
+ },
+ "73": {
+  "name": "giPlayerDetachCollision",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerDetachCollision( int )"
+ },
+ "74": {
+  "name": "giPlayerLock",
+  "ret": "void",
+  "params": [],
+  "decl": "void giPlayerLock()"
+ },
+ "75": {
+  "name": "giPlayerUnLock",
+  "ret": "void",
+  "params": [],
+  "decl": "void giPlayerUnLock()"
+ },
+ "76": {
+  "name": "giSetNpcVisible",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giSetNpcVisible( string &in, bool visible )"
+ },
+ "77": {
+  "name": "giNpcCreate",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "float",
+   "float",
+   "float"
+  ],
+  "decl": "void giNpcCreate( string &in, string &in, float, float, float )"
+ },
+ "78": {
+  "name": "giNpcDelete",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giNpcDelete( string &in )"
+ },
+ "79": {
+  "name": "giSystemExchange",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giSystemExchange( int )"
+ },
+ "80": {
+  "name": "giMonsterStopPursuit",
+  "ret": "void",
+  "params": [],
+  "decl": "void giMonsterStopPursuit()"
+ },
+ "81": {
+  "name": "giCameraSetMode",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giCameraSetMode( int, bool )"
+ },
+ "82": {
+  "name": "giGetGoodsOpenCondition",
+  "ret": "int",
+  "params": [
+   "int"
+  ],
+  "decl": "int giGetGoodsOpenCondition( int )"
+ },
+ "83": {
+  "name": "giSetGoodsOpenCondition",
+  "ret": "void",
+  "params": [
+   "int",
+   "int"
+  ],
+  "decl": "void giSetGoodsOpenCondition( int, int )"
+ },
+ "84": {
+  "name": "giNpcPauseBeh",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giNpcPauseBeh( string &in )"
+ },
+ "85": {
+  "name": "giNpcResumeBeh",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giNpcResumeBeh( string &in )"
+ },
+ "86": {
+  "name": "giOpenWeather",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giOpenWeather( int )"
+ },
+ "87": {
+  "name": "giCloseWeather",
+  "ret": "void",
+  "params": [],
+  "decl": "void giCloseWeather()"
+ },
+ "88": {
+  "name": "giSetMinimapExpmode",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giSetMinimapExpmode( int )"
+ },
+ "89": {
+  "name": "giGetRandnum",
+  "ret": "int",
+  "params": [
+   "int",
+   "int"
+  ],
+  "decl": "int giGetRandnum( int, int )"
+ },
+ "90": {
+  "name": "giSetTempGameState",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giSetTempGameState( int )"
+ },
+ "91": {
+  "name": "giFlushTailYAngle",
+  "ret": "void",
+  "params": [],
+  "decl": "void giFlushTailYAngle()"
+ },
+ "92": {
+  "name": "giAddCombatMonster",
+  "ret": "void",
+  "params": [
+   "int",
+   "int"
+  ],
+  "decl": "void giAddCombatMonster( int, int )"
+ },
+ "93": {
+  "name": "giConfigCombatParam",
+  "ret": "void",
+  "params": [
+   "bool",
+   "int",
+   "int",
+   "int"
+  ],
+  "decl": "void giConfigCombatParam( bool, int, int, int )"
+ },
+ "94": {
+  "name": "giConfigCombatBgm",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giConfigCombatBgm( string &in )"
+ },
+ "95": {
+  "name": "giConfigCombatCamera",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giConfigCombatCamera( string &in )"
+ },
+ "96": {
+  "name": "giStartCombat",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giStartCombat( string &in )"
+ },
+ "97": {
+  "name": "giSetObjectVisible",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giSetObjectVisible( string &in, bool visible )"
+ },
+ "98": {
+  "name": "giAddProperty",
+  "ret": "void",
+  "params": [
+   "int",
+   "int",
+   "bool"
+  ],
+  "decl": "void giAddProperty( int, int, bool )"
+ },
+ "99": {
+  "name": "giDelProperty",
+  "ret": "void",
+  "params": [
+   "int",
+   "int",
+   "bool"
+  ],
+  "decl": "void giDelProperty( int, int, bool )"
+ },
+ "100": {
+  "name": "giPlayerInTeam",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giPlayerInTeam( int, bool )"
+ },
+ "101": {
+  "name": "giPlayerOutTeam",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giPlayerOutTeam( int, bool )"
+ },
+ "102": {
+  "name": "giGOMTouch",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giGOMTouch( string &in )"
+ },
+ "103": {
+  "name": "giCameraSetCollide",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giCameraSetCollide( bool )"
+ },
+ "104": {
+  "name": "giCameraSeekToPlayer",
+  "ret": "void",
+  "params": [],
+  "decl": "void giCameraSeekToPlayer()"
+ },
+ "105": {
+  "name": "giCameraAutoSeek",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giCameraAutoSeek( bool )"
+ },
+ "106": {
+  "name": "giPlayerSetAttr",
+  "ret": "void",
+  "params": [
+   "int",
+   "int",
+   "int"
+  ],
+  "decl": "void giPlayerSetAttr( int, int, int )"
+ },
+ "107": {
+  "name": "giPlayerGetLeader",
+  "ret": "int",
+  "params": [],
+  "decl": "int giPlayerGetLeader()"
+ },
+ "108": {
+  "name": "giSetPlayerLevel",
+  "ret": "void",
+  "params": [
+   "int",
+   "int"
+  ],
+  "decl": "void giSetPlayerLevel( int, int )"
+ },
+ "109": {
+  "name": "giAddPlayerEquip",
+  "ret": "void",
+  "params": [
+   "int",
+   "int"
+  ],
+  "decl": "void giAddPlayerEquip( int, int )"
+ },
+ "110": {
+  "name": "giOpenMovieFlag",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giOpenMovieFlag( int )"
+ },
+ "111": {
+  "name": "giAddQuestComplatePercentage",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giAddQuestComplatePercentage( int )"
+ },
+ "112": {
+  "name": "giAddEquipment",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giAddEquipment( int, bool )"
+ },
+ "113": {
+  "name": "giPlayerCurrentSetVisible",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giPlayerCurrentSetVisible( bool )"
+ },
+ "114": {
+  "name": "giSetFullHP",
+  "ret": "void",
+  "params": [],
+  "decl": "void giSetFullHP()"
+ },
+ "115": {
+  "name": "giSetFullMP",
+  "ret": "void",
+  "params": [],
+  "decl": "void giSetFullMP()"
+ },
+ "116": {
+  "name": "giGetPlayerLevel",
+  "ret": "int",
+  "params": [
+   "int"
+  ],
+  "decl": "int giGetPlayerLevel( int )"
+ },
+ "117": {
+  "name": "giGotoLogo",
+  "ret": "void",
+  "params": [],
+  "decl": "void giGotoLogo()"
+ },
+ "118": {
+  "name": "giPlayerUnHoldAct",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerUnHoldAct( int )"
+ },
+ "119": {
+  "name": "giNpcUnHoldAct",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giNpcUnHoldAct( string &in )"
+ },
+ "120": {
+  "name": "giCameraSetDistOptEnable",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giCameraSetDistOptEnable( bool )"
+ },
+ "121": {
+  "name": "giMonsterSetHide",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giMonsterSetHide( string &in, bool )"
+ },
+ "122": {
+  "name": "giGameObjectSetResearch",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giGameObjectSetResearch( string &in, bool )"
+ },
+ "123": {
+  "name": "giSetPortrait",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giSetPortrait( string &in, bool )"
+ },
+ "124": {
+  "name": "giBGMConfigSetMusic",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giBGMConfigSetMusic( string &in )"
+ },
+ "125": {
+  "name": "giBGMConfigIsInArea",
+  "ret": "bool",
+  "params": [
+   "string"
+  ],
+  "decl": "bool giBGMConfigIsInArea( string &in )"
+ },
+ "126": {
+  "name": "giScriptMusicMute",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giScriptMusicMute( bool )"
+ },
+ "127": {
+  "name": "giScriptMusicPlay",
+  "ret": "void",
+  "params": [
+   "string",
+   "int",
+   "float",
+   "float"
+  ],
+  "decl": "void giScriptMusicPlay( string &in, int, float, float )"
+ },
+ "128": {
+  "name": "giScriptMusicStop",
+  "ret": "void",
+  "params": [
+   "int",
+   "float"
+  ],
+  "decl": "void giScriptMusicStop( int, float )"
+ },
+ "129": {
+  "name": "giArenaMusicStop",
+  "ret": "void",
+  "params": [
+   "float"
+  ],
+  "decl": "void giArenaMusicStop( float )"
+ },
+ "130": {
+  "name": "giWorldMapSetState",
+  "ret": "void",
+  "params": [
+   "string",
+   "int"
+  ],
+  "decl": "void giWorldMapSetState( string &in, int )"
+ },
+ "131": {
+  "name": "giGetPuzzleGameResult",
+  "ret": "int",
+  "params": [],
+  "decl": "int giGetPuzzleGameResult()"
+ },
+ "132": {
+  "name": "giAlwaysJump",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giAlwaysJump( bool )"
+ },
+ "133": {
+  "name": "gi2DSoundPlay",
+  "ret": "int",
+  "params": [
+   "string",
+   "int"
+  ],
+  "decl": "int gi2DSoundPlay( string &in, int )"
+ },
+ "134": {
+  "name": "gi2DSoundStop",
+  "ret": "void",
+  "params": [],
+  "decl": "void gi2DSoundStop()"
+ },
+ "135": {
+  "name": "gi2DSoundStopID",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void gi2DSoundStopID( int )"
+ },
+ "136": {
+  "name": "giCGEffPlay",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giCGEffPlay( int )"
+ },
+ "137": {
+  "name": "giCGEffStop",
+  "ret": "void",
+  "params": [],
+  "decl": "void giCGEffStop()"
+ },
+ "138": {
+  "name": "giEffectPlay",
+  "ret": "void",
+  "params": [
+   "string",
+   "int",
+   "float",
+   "float",
+   "float"
+  ],
+  "decl": "void giEffectPlay( string &in, int, float, float, float )"
+ },
+ "139": {
+  "name": "giEffectPlayWithPlayer",
+  "ret": "void",
+  "params": [
+   "string",
+   "int",
+   "int"
+  ],
+  "decl": "void giEffectPlayWithPlayer( string &in, int, int )"
+ },
+ "140": {
+  "name": "giEffectPlayWithCurrentPlayer",
+  "ret": "void",
+  "params": [
+   "string",
+   "int"
+  ],
+  "decl": "void giEffectPlayWithCurrentPlayer( string &in, int )"
+ },
+ "141": {
+  "name": "giEffectPlayWithNPC",
+  "ret": "void",
+  "params": [
+   "string",
+   "int",
+   "string"
+  ],
+  "decl": "void giEffectPlayWithNPC( string &in, int, string &in )"
+ },
+ "142": {
+  "name": "giEffectPlayWithOBJ",
+  "ret": "void",
+  "params": [
+   "string",
+   "int",
+   "string"
+  ],
+  "decl": "void giEffectPlayWithOBJ( string &in, int, string &in )"
+ },
+ "143": {
+  "name": "giEffectStopWithOBJ",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giEffectStopWithOBJ( string &in )"
+ },
+ "144": {
+  "name": "giShowHint",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float"
+  ],
+  "decl": "void giShowHint( string &in, float, float )"
+ },
+ "145": {
+  "name": "giPlayerAddSkill",
+  "ret": "void",
+  "params": [
+   "int",
+   "int",
+   "bool"
+  ],
+  "decl": "void giPlayerAddSkill( int, int, bool )"
+ },
+ "146": {
+  "name": "giMonsterSetVisible",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giMonsterSetVisible( string &in, bool )"
+ },
+ "147": {
+  "name": "giPlayerRandomPosition",
+  "ret": "void",
+  "params": [
+   "int",
+   "float",
+   "float"
+  ],
+  "decl": "void giPlayerRandomPosition( int, float, float )"
+ },
+ "148": {
+  "name": "giPlayerCurrentRandomPosition",
+  "ret": "void",
+  "params": [
+   "float",
+   "float"
+  ],
+  "decl": "void giPlayerCurrentRandomPosition( float, float )"
+ },
+ "149": {
+  "name": "giEventVolumeVisible",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giEventVolumeVisible( string &in, bool )"
+ },
+ "150": {
+  "name": "giAllPlayerGarb2",
+  "ret": "void",
+  "params": [],
+  "decl": "void giAllPlayerGarb2()"
+ },
+ "151": {
+  "name": "giPlayerGarb2",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerGarb2( int )"
+ },
+ "152": {
+  "name": "giAllPlayerGarb1",
+  "ret": "void",
+  "params": [],
+  "decl": "void giAllPlayerGarb1()"
+ },
+ "153": {
+  "name": "giPlayerGarb1",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerGarb1( int )"
+ },
+ "154": {
+  "name": "giGetVisibleObject",
+  "ret": "bool",
+  "params": [
+   "string"
+  ],
+  "decl": "bool giGetVisibleObject( string &in )"
+ },
+ "155": {
+  "name": "giGetVisibleMonster",
+  "ret": "bool",
+  "params": [
+   "string"
+  ],
+  "decl": "bool giGetVisibleMonster( string &in )"
+ },
+ "156": {
+  "name": "giCheckPackProperty",
+  "ret": "bool",
+  "params": [
+   "int",
+   "int"
+  ],
+  "decl": "bool giCheckPackProperty( int, int )"
+ },
+ "157": {
+  "name": "giGrantSystemUi",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giGrantSystemUi( int, bool )"
+ },
+ "158": {
+  "name": "giOpenSystemUi",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giOpenSystemUi( int )"
+ },
+ "159": {
+  "name": "giGrantSmithSystem",
+  "ret": "void",
+  "params": [
+   "bool",
+   "bool",
+   "bool",
+   "bool"
+  ],
+  "decl": "void giGrantSmithSystem( bool, bool, bool, bool )"
+ },
+ "160": {
+  "name": "giGrantMagicSystem",
+  "ret": "void",
+  "params": [
+   "bool",
+   "bool"
+  ],
+  "decl": "void giGrantMagicSystem( bool, bool )"
+ },
+ "161": {
+  "name": "giCheckMagicMastered",
+  "ret": "bool",
+  "params": [],
+  "decl": "bool giCheckMagicMastered()"
+ },
+ "162": {
+  "name": "giSelectDialogAddItem",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giSelectDialogAddItem( string &in )"
+ },
+ "163": {
+  "name": "giSelectDialogGetLastSelect",
+  "ret": "int",
+  "params": [],
+  "decl": "int giSelectDialogGetLastSelect()"
+ },
+ "164": {
+  "name": "giGOBAttachToPlayer",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "int",
+   "bool"
+  ],
+  "decl": "void giGOBAttachToPlayer( string &in, string &in, int, bool )"
+ },
+ "165": {
+  "name": "giGOBAttachToCurrentPlayer",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "bool"
+  ],
+  "decl": "void giGOBAttachToCurrentPlayer( string &in, string &in, bool )"
+ },
+ "166": {
+  "name": "giGOBDetachFromPlayer",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giGOBDetachFromPlayer( int )"
+ },
+ "167": {
+  "name": "giGOBDetachFromCurrentPlayer",
+  "ret": "void",
+  "params": [],
+  "decl": "void giGOBDetachFromCurrentPlayer()"
+ },
+ "168": {
+  "name": "giEffectAttachToPlayer",
+  "ret": "void",
+  "params": [
+   "int",
+   "string",
+   "bool"
+  ],
+  "decl": "void giEffectAttachToPlayer( int, string &in, bool )"
+ },
+ "169": {
+  "name": "giEffectAttachToCurrentPlayer",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giEffectAttachToCurrentPlayer( string &in, bool )"
+ },
+ "170": {
+  "name": "giEffectDetachFromPlayer",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giEffectDetachFromPlayer( int )"
+ },
+ "171": {
+  "name": "giEffectDetachFromCurrentPlayer",
+  "ret": "void",
+  "params": [],
+  "decl": "void giEffectDetachFromCurrentPlayer()"
+ },
+ "172": {
+  "name": "giEffectAttachToNpc",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "bool"
+  ],
+  "decl": "void giEffectAttachToNpc( string &in, string &in, bool )"
+ },
+ "173": {
+  "name": "giEffectDetachFromNpc",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giEffectDetachFromNpc( string &in )"
+ },
+ "174": {
+  "name": "giGOBAttachToNpc",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "string",
+   "bool"
+  ],
+  "decl": "void giGOBAttachToNpc( string &in, string &in, string &in, bool )"
+ },
+ "175": {
+  "name": "giGOBDetachFromNPC",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giGOBDetachFromNPC( string &in )"
+ },
+ "176": {
+  "name": "giGOBSetPosition",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float",
+   "float"
+  ],
+  "decl": "void giGOBSetPosition( string &in, float, float, float )"
+ },
+ "177": {
+  "name": "giScriptClearCTXButCurrent",
+  "ret": "void",
+  "params": [],
+  "decl": "void giScriptClearCTXButCurrent()"
+ },
+ "178": {
+  "name": "giAddMoney",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giAddMoney( int, bool )"
+ },
+ "179": {
+  "name": "giPayMoney",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giPayMoney( int, bool )"
+ },
+ "180": {
+  "name": "giHideGASkillObject",
+  "ret": "void",
+  "params": [],
+  "decl": "void giHideGASkillObject()"
+ },
+ "181": {
+  "name": "giShowSignpost",
+  "ret": "void",
+  "params": [],
+  "decl": "void giShowSignpost()"
+ },
+ "182": {
+  "name": "giPlayerSetEmotion",
+  "ret": "void",
+  "params": [
+   "int",
+   "string"
+  ],
+  "decl": "void giPlayerSetEmotion( int, string &in )"
+ },
+ "183": {
+  "name": "giPlayerResetEmotion",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerResetEmotion( int )"
+ },
+ "184": {
+  "name": "giPlayerCurrentSetEmotion",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giPlayerCurrentSetEmotion( string &in )"
+ },
+ "185": {
+  "name": "giPlayerCurrentResetEmotion",
+  "ret": "void",
+  "params": [],
+  "decl": "void giPlayerCurrentResetEmotion()"
+ },
+ "186": {
+  "name": "giLINGSHALegsInjured",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giLINGSHALegsInjured( string &in )"
+ },
+ "187": {
+  "name": "giLINGSHALegsHealing",
+  "ret": "void",
+  "params": [],
+  "decl": "void giLINGSHALegsHealing()"
+ },
+ "188": {
+  "name": "giNpcSetEmotion",
+  "ret": "void",
+  "params": [
+   "string",
+   "string"
+  ],
+  "decl": "void giNpcSetEmotion( string &in, string &in )"
+ },
+ "189": {
+  "name": "giNpcResetEmotion",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giNpcResetEmotion( string &in )"
+ },
+ "190": {
+  "name": "giGetPropertyNumb",
+  "ret": "int",
+  "params": [
+   "int"
+  ],
+  "decl": "int giGetPropertyNumb( int )"
+ },
+ "191": {
+  "name": "giPlayerCurrentGetPosX",
+  "ret": "float",
+  "params": [],
+  "decl": "float giPlayerCurrentGetPosX()"
+ },
+ "192": {
+  "name": "giPlayerCurrentGetPosY",
+  "ret": "float",
+  "params": [],
+  "decl": "float giPlayerCurrentGetPosY()"
+ },
+ "193": {
+  "name": "giPlayerCurrentGetPosZ",
+  "ret": "float",
+  "params": [],
+  "decl": "float giPlayerCurrentGetPosZ()"
+ },
+ "194": {
+  "name": "giArenaGetName",
+  "ret": "string",
+  "params": [],
+  "decl": "string giArenaGetName()"
+ },
+ "195": {
+  "name": "giArenaGetArea",
+  "ret": "string",
+  "params": [],
+  "decl": "string giArenaGetArea()"
+ },
+ "196": {
+  "name": "giArenaSkillEnable",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giArenaSkillEnable( bool )"
+ },
+ "197": {
+  "name": "giShowInnDialog",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giShowInnDialog( bool )"
+ },
+ "198": {
+  "name": "giGetInnDialogResult",
+  "ret": "int",
+  "params": [],
+  "decl": "int giGetInnDialogResult()"
+ },
+ "199": {
+  "name": "giPlayerTakeARest",
+  "ret": "void",
+  "params": [],
+  "decl": "void giPlayerTakeARest()"
+ },
+ "200": {
+  "name": "giIsNightTime",
+  "ret": "bool",
+  "params": [],
+  "decl": "bool giIsNightTime()"
+ },
+ "201": {
+  "name": "giPlayerSetPosRot",
+  "ret": "void",
+  "params": [
+   "int",
+   "float",
+   "float",
+   "float",
+   "float"
+  ],
+  "decl": "void giPlayerSetPosRot( int, float, float, float, float )"
+ },
+ "202": {
+  "name": "giPlayerSetPosRot",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float",
+   "float",
+   "float"
+  ],
+  "decl": "void giPlayerSetPosRot( string& in, float, float, float, float )"
+ },
+ "203": {
+  "name": "giStartUiTimer",
+  "ret": "void",
+  "params": [
+   "int",
+   "string"
+  ],
+  "decl": "void giStartUiTimer( int, string& in )"
+ },
+ "204": {
+  "name": "giPlayerForbidenSkill",
+  "ret": "void",
+  "params": [
+   "int",
+   "int",
+   "bool"
+  ],
+  "decl": "void giPlayerForbidenSkill( int, int, bool )"
+ },
+ "205": {
+  "name": "giGetMoney",
+  "ret": "int",
+  "params": [],
+  "decl": "int giGetMoney()"
+ },
+ "206": {
+  "name": "giSelectDialogSetDefaultSelect",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giSelectDialogSetDefaultSelect( int )"
+ },
+ "207": {
+  "name": "giShowQuestDialog",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giShowQuestDialog( string& in )"
+ },
+ "208": {
+  "name": "giGetQuestDialogResult",
+  "ret": "int",
+  "params": [],
+  "decl": "int giGetQuestDialogResult()"
+ },
+ "209": {
+  "name": "giResetPlayerToJumpStart",
+  "ret": "void",
+  "params": [],
+  "decl": "void giResetPlayerToJumpStart()"
+ },
+ "210": {
+  "name": "giGOBReset",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giGOBReset( string &in )"
+ },
+ "211": {
+  "name": "giCheckEquipInInventory",
+  "ret": "bool",
+  "params": [
+   "int"
+  ],
+  "decl": "bool giCheckEquipInInventory( int )"
+ },
+ "212": {
+  "name": "giRemoveEquipment",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giRemoveEquipment( int, bool )"
+ },
+ "213": {
+  "name": "giAddPrescription",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giAddPrescription( int, bool )"
+ },
+ "214": {
+  "name": "giEnableShadow",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giEnableShadow( bool )"
+ },
+ "215": {
+  "name": "giAddRoundTimes",
+  "ret": "void",
+  "params": [],
+  "decl": "void giAddRoundTimes()"
+ },
+ "216": {
+  "name": "giTimeScript",
+  "ret": "void",
+  "params": [
+   "float",
+   "string"
+  ],
+  "decl": "void giTimeScript( float, string &in )"
+ },
+ "217": {
+  "name": "giTimeScriptTerminate",
+  "ret": "void",
+  "params": [],
+  "decl": "void giTimeScriptTerminate()"
+ },
+ "218": {
+  "name": "giConfigCombatGroundCamera",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giConfigCombatGroundCamera( string &in )"
+ },
+ "219": {
+  "name": "giAddPlayerFavor",
+  "ret": "void",
+  "params": [
+   "int",
+   "int",
+   "int"
+  ],
+  "decl": "void giAddPlayerFavor( int, int, int )"
+ },
+ "220": {
+  "name": "giGetPalTestResult",
+  "ret": "int",
+  "params": [
+   "int"
+  ],
+  "decl": "int giGetPalTestResult( int )"
+ },
+ "221": {
+  "name": "giSetMinimapLevel",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giSetMinimapLevel( int )"
+ },
+ "222": {
+  "name": "giPetShow",
+  "ret": "void",
+  "params": [
+   "bool"
+  ],
+  "decl": "void giPetShow( bool )"
+ },
+ "223": {
+  "name": "giNpcAttachEffect",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "int"
+  ],
+  "decl": "void giNpcAttachEffect( string &in, string &in, int )"
+ },
+ "224": {
+  "name": "giNpcDetachEffect",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giNpcDetachEffect( string &in )"
+ },
+ "225": {
+  "name": "giMstAttachEffect",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "int"
+  ],
+  "decl": "void giMstAttachEffect( string &in, string &in, int )"
+ },
+ "226": {
+  "name": "giMstDetachEffect",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giMstDetachEffect( string &in )"
+ },
+ "227": {
+  "name": "giPlayerHookEffect",
+  "ret": "void",
+  "params": [
+   "int",
+   "string",
+   "int"
+  ],
+  "decl": "void giPlayerHookEffect( int, string &in, int )"
+ },
+ "228": {
+  "name": "giPlayerDetachEffect",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerDetachEffect( int )"
+ },
+ "229": {
+  "name": "giCommonDialogGetLastSelect",
+  "ret": "int",
+  "params": [],
+  "decl": "int giCommonDialogGetLastSelect()"
+ },
+ "230": {
+  "name": "giConfigCombatVipMonster",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giConfigCombatVipMonster( int )"
+ },
+ "231": {
+  "name": "giEnableSTS",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giEnableSTS( int )"
+ },
+ "232": {
+  "name": "giClearUiTimer",
+  "ret": "void",
+  "params": [],
+  "decl": "void giClearUiTimer()"
+ },
+ "233": {
+  "name": "giPauseUiTimer",
+  "ret": "void",
+  "params": [],
+  "decl": "void giPauseUiTimer()"
+ },
+ "234": {
+  "name": "giResumeUiTimer",
+  "ret": "void",
+  "params": [],
+  "decl": "void giResumeUiTimer()"
+ },
+ "235": {
+  "name": "giSetFullRage",
+  "ret": "void",
+  "params": [],
+  "decl": "void giSetFullRage()"
+ },
+ "236": {
+  "name": "giUiTimerGetSaveData",
+  "ret": "int",
+  "params": [],
+  "decl": "int giUiTimerGetSaveData()"
+ },
+ "237": {
+  "name": "giScriptMusicPause",
+  "ret": "void",
+  "params": [],
+  "decl": "void giScriptMusicPause()"
+ },
+ "238": {
+  "name": "giScriptMusicResume",
+  "ret": "void",
+  "params": [],
+  "decl": "void giScriptMusicResume()"
+ },
+ "239": {
+  "name": "giWait",
+  "ret": "void",
+  "params": [
+   "double"
+  ],
+  "decl": "void giWait( double )"
+ },
+ "240": {
+  "name": "giTalk",
+  "ret": "void",
+  "params": [
+   "string",
+   "string"
+  ],
+  "decl": "void giTalk( string &in, string &in )"
+ },
+ "241": {
+  "name": "giRandTalkPush",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giRandTalkPush( string &in )"
+ },
+ "242": {
+  "name": "giRandTalk",
+  "ret": "void",
+  "params": [],
+  "decl": "void giRandTalk()"
+ },
+ "243": {
+  "name": "giRandTalkRelease",
+  "ret": "void",
+  "params": [],
+  "decl": "void giRandTalkRelease()"
+ },
+ "244": {
+  "name": "giTalkWait",
+  "ret": "void",
+  "params": [],
+  "decl": "void giTalkWait()"
+ },
+ "245": {
+  "name": "giPlayerDoAction",
+  "ret": "void",
+  "params": [
+   "int",
+   "string",
+   "int",
+   "bool"
+  ],
+  "decl": "void giPlayerDoAction( int, string &in, int, bool )"
+ },
+ "246": {
+  "name": "giPlayerEndAction",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerEndAction( int )"
+ },
+ "247": {
+  "name": "giPlayerCurrentDoAction",
+  "ret": "void",
+  "params": [
+   "string",
+   "int",
+   "bool"
+  ],
+  "decl": "void giPlayerCurrentDoAction( string &in, int, bool )"
+ },
+ "248": {
+  "name": "giPlayerCurrentEndAction",
+  "ret": "void",
+  "params": [],
+  "decl": "void giPlayerCurrentEndAction()"
+ },
+ "249": {
+  "name": "giPlayerSetPos",
+  "ret": "void",
+  "params": [
+   "int",
+   "float",
+   "float",
+   "float"
+  ],
+  "decl": "void giPlayerSetPos( int, float, float, float )"
+ },
+ "250": {
+  "name": "giPlayerCurrentSetPos",
+  "ret": "void",
+  "params": [
+   "float",
+   "float",
+   "float"
+  ],
+  "decl": "void giPlayerCurrentSetPos( float, float, float )"
+ },
+ "251": {
+  "name": "giPlayerSetRot",
+  "ret": "void",
+  "params": [
+   "int",
+   "string"
+  ],
+  "decl": "void giPlayerSetRot( int, string &in )"
+ },
+ "252": {
+  "name": "giPlayerSetAng",
+  "ret": "void",
+  "params": [
+   "int",
+   "float"
+  ],
+  "decl": "void giPlayerSetAng( int, float )"
+ },
+ "253": {
+  "name": "giPlayerCurrentSetAng",
+  "ret": "void",
+  "params": [
+   "float"
+  ],
+  "decl": "void giPlayerCurrentSetAng( float )"
+ },
+ "254": {
+  "name": "giPlayerFaceToPlayer",
+  "ret": "void",
+  "params": [
+   "int",
+   "int",
+   "bool"
+  ],
+  "decl": "void giPlayerFaceToPlayer( int, int, bool )"
+ },
+ "255": {
+  "name": "giPlayerSetDir",
+  "ret": "void",
+  "params": [
+   "int",
+   "float",
+   "bool"
+  ],
+  "decl": "void giPlayerSetDir( int, float, bool )"
+ },
+ "256": {
+  "name": "giPlayerFaceToNpc",
+  "ret": "void",
+  "params": [
+   "int",
+   "string",
+   "bool"
+  ],
+  "decl": "void giPlayerFaceToNpc( int, string &in, bool )"
+ },
+ "257": {
+  "name": "giPlayerWalkTo",
+  "ret": "void",
+  "params": [
+   "int",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giPlayerWalkTo( int, float, float, float, bool )"
+ },
+ "258": {
+  "name": "giPlayerRunTo",
+  "ret": "void",
+  "params": [
+   "int",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giPlayerRunTo( int, float, float, float, bool )"
+ },
+ "259": {
+  "name": "giPlayerCurrentWalkTo",
+  "ret": "void",
+  "params": [
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giPlayerCurrentWalkTo( float, float, float, bool )"
+ },
+ "260": {
+  "name": "giPlayerBackTo",
+  "ret": "void",
+  "params": [
+   "int",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giPlayerBackTo( int, float, float, float, bool )"
+ },
+ "261": {
+  "name": "giPlayerBlendOut",
+  "ret": "void",
+  "params": [
+   "int",
+   "float",
+   "bool"
+  ],
+  "decl": "void giPlayerBlendOut( int, float, bool )"
+ },
+ "262": {
+  "name": "giPlayerBlendIn",
+  "ret": "void",
+  "params": [
+   "int",
+   "float",
+   "bool"
+  ],
+  "decl": "void giPlayerBlendIn( int, float, bool )"
+ },
+ "263": {
+  "name": "giPlayerFaceToCurrentPlayer",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giPlayerFaceToCurrentPlayer( int, bool )"
+ },
+ "264": {
+  "name": "giCurrentPlayerFaceToNpc",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giCurrentPlayerFaceToNpc( string &in, bool )"
+ },
+ "265": {
+  "name": "giPlayerDoActionRepeat",
+  "ret": "void",
+  "params": [
+   "int",
+   "string"
+  ],
+  "decl": "void giPlayerDoActionRepeat( int, string &in )"
+ },
+ "266": {
+  "name": "giPlayerEndActionRepeat",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerEndActionRepeat( int )"
+ },
+ "267": {
+  "name": "giPlayerEndMove",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giPlayerEndMove( int )"
+ },
+ "268": {
+  "name": "giCurrentPlayerEndMove",
+  "ret": "void",
+  "params": [],
+  "decl": "void giCurrentPlayerEndMove()"
+ },
+ "269": {
+  "name": "giNpcWalkTo",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giNpcWalkTo( string &in, float, float, float, bool )"
+ },
+ "270": {
+  "name": "giNpcRunTo",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giNpcRunTo( string &in, float, float, float, bool )"
+ },
+ "271": {
+  "name": "giNpcBackTo",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giNpcBackTo( string &in, float, float, float, bool )"
+ },
+ "272": {
+  "name": "giNpcDoAction",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "int",
+   "bool"
+  ],
+  "decl": "void giNpcDoAction( string &in, string &in, int, bool )"
+ },
+ "273": {
+  "name": "giNpcEndAction",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giNpcEndAction( string &in, bool )"
+ },
+ "274": {
+  "name": "giNpcSetPos",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float",
+   "float"
+  ],
+  "decl": "void giNpcSetPos( string &in, float, float, float )"
+ },
+ "275": {
+  "name": "giNpcSetRot",
+  "ret": "void",
+  "params": [
+   "string",
+   "string"
+  ],
+  "decl": "void giNpcSetRot( string &in, string &in )"
+ },
+ "276": {
+  "name": "giNpcSetDir",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "bool"
+  ],
+  "decl": "void giNpcSetDir( string &in, float, bool )"
+ },
+ "277": {
+  "name": "giNpcFaceToNpc",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "bool"
+  ],
+  "decl": "void giNpcFaceToNpc( string &in, string &in, bool )"
+ },
+ "278": {
+  "name": "giNpcFaceToPlayer",
+  "ret": "void",
+  "params": [
+   "string",
+   "int",
+   "bool"
+  ],
+  "decl": "void giNpcFaceToPlayer( string &in, int, bool )"
+ },
+ "279": {
+  "name": "giNpcBlendOut",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "bool"
+  ],
+  "decl": "void giNpcBlendOut( string &in, float, bool )"
+ },
+ "280": {
+  "name": "giNpcBlendIn",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "bool"
+  ],
+  "decl": "void giNpcBlendIn( string &in, float, bool )"
+ },
+ "281": {
+  "name": "giNpcFaceToCurrentPlayer",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giNpcFaceToCurrentPlayer( string &in, bool )"
+ },
+ "282": {
+  "name": "giNpcResetDir",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giNpcResetDir( string &in )"
+ },
+ "283": {
+  "name": "giNpcDoActionRepeat",
+  "ret": "void",
+  "params": [
+   "string",
+   "string"
+  ],
+  "decl": "void giNpcDoActionRepeat( string &in, string &in )"
+ },
+ "284": {
+  "name": "giNpcEndActionRepeat",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giNpcEndActionRepeat( string &in )"
+ },
+ "285": {
+  "name": "giNpcEndMove",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giNpcEndMove( string &in )"
+ },
+ "286": {
+  "name": "giNpcSetAng",
+  "ret": "void",
+  "params": [
+   "string",
+   "float"
+  ],
+  "decl": "void giNpcSetAng( string &in, float )"
+ },
+ "287": {
+  "name": "giCameraPrepare",
+  "ret": "int",
+  "params": [
+   "string"
+  ],
+  "decl": "int giCameraPrepare( string &in )"
+ },
+ "288": {
+  "name": "giCameraRunSingle",
+  "ret": "int",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "int giCameraRunSingle( string &in, bool )"
+ },
+ "289": {
+  "name": "giCameraRunCircle",
+  "ret": "int",
+  "params": [
+   "bool"
+  ],
+  "decl": "int giCameraRunCircle( bool )"
+ },
+ "290": {
+  "name": "giCameraWait",
+  "ret": "void",
+  "params": [],
+  "decl": "void giCameraWait()"
+ },
+ "291": {
+  "name": "giFlashOutBlack",
+  "ret": "void",
+  "params": [
+   "float",
+   "bool",
+   "bool"
+  ],
+  "decl": "void giFlashOutBlack( float, bool, bool )"
+ },
+ "292": {
+  "name": "giFlashInBlack",
+  "ret": "void",
+  "params": [
+   "float",
+   "bool"
+  ],
+  "decl": "void giFlashInBlack( float, bool )"
+ },
+ "293": {
+  "name": "giFlashOutWhite",
+  "ret": "void",
+  "params": [
+   "float",
+   "bool",
+   "bool"
+  ],
+  "decl": "void giFlashOutWhite( float, bool, bool )"
+ },
+ "294": {
+  "name": "giFlashInWhite",
+  "ret": "void",
+  "params": [
+   "float",
+   "bool"
+  ],
+  "decl": "void giFlashInWhite( float, bool )"
+ },
+ "295": {
+  "name": "giFlashOutRed",
+  "ret": "void",
+  "params": [
+   "float",
+   "bool",
+   "bool"
+  ],
+  "decl": "void giFlashOutRed( float, bool, bool )"
+ },
+ "296": {
+  "name": "giFlashInRed",
+  "ret": "void",
+  "params": [
+   "float",
+   "bool",
+   "bool"
+  ],
+  "decl": "void giFlashInRed( float, bool, bool )"
+ },
+ "297": {
+  "name": "giPlayMovie",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giPlayMovie( string &in )"
+ },
+ "298": {
+  "name": "giObjectDoAction",
+  "ret": "void",
+  "params": [
+   "string",
+   "string",
+   "int",
+   "bool"
+  ],
+  "decl": "void giObjectDoAction( string &in, string &in, int, bool )"
+ },
+ "299": {
+  "name": "giStartTradeSystem",
+  "ret": "void",
+  "params": [
+   "string",
+   "string"
+  ],
+  "decl": "void giStartTradeSystem( string &in, string &in )"
+ },
+ "300": {
+  "name": "giStartPuzzleGame",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giStartPuzzleGame( int )"
+ },
+ "301": {
+  "name": "giStartJigsawGame",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giStartJigsawGame( int )"
+ },
+ "302": {
+  "name": "giOBJBlendOut",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "bool"
+  ],
+  "decl": "void giOBJBlendOut( string &in, float, bool )"
+ },
+ "303": {
+  "name": "giOBJBlendIn",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "bool"
+  ],
+  "decl": "void giOBJBlendIn( string &in, float, bool )"
+ },
+ "304": {
+  "name": "giMSTBlendOut",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "bool"
+  ],
+  "decl": "void giMSTBlendOut( string &in, float, bool )"
+ },
+ "305": {
+  "name": "giMSTBlendIn",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "bool"
+  ],
+  "decl": "void giMSTBlendIn( string &in, float, bool )"
+ },
+ "306": {
+  "name": "giShowCommonDialog",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float"
+  ],
+  "decl": "void giShowCommonDialog( string &in, float, float )"
+ },
+ "307": {
+  "name": "giShowSelectDialog",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giShowSelectDialog( string &in )"
+ },
+ "308": {
+  "name": "giGOBMovment",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giGOBMovment( string &in, float, float, float, float, bool )"
+ },
+ "309": {
+  "name": "giShowTutorial",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "decl": "void giShowTutorial( int iKey )"
+ },
+ "310": {
+  "name": "giShowWorldMap",
+  "ret": "void",
+  "params": [],
+  "decl": "void giShowWorldMap()"
+ },
+ "311": {
+  "name": "giGOBScale",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giGOBScale( string &in, float, float, bool )"
+ },
+ "312": {
+  "name": "giPlayerCurrentFaceToGOB",
+  "ret": "void",
+  "params": [
+   "string",
+   "bool"
+  ],
+  "decl": "void giPlayerCurrentFaceToGOB( string &in, bool )"
+ },
+ "313": {
+  "name": "giPlayerCurrentMovment",
+  "ret": "void",
+  "params": [
+   "float",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giPlayerCurrentMovment( float, float, float, float, bool )"
+ },
+ "314": {
+  "name": "giShowPoetry",
+  "ret": "void",
+  "params": [
+   "int",
+   "bool"
+  ],
+  "decl": "void giShowPoetry( int, bool )"
+ },
+ "315": {
+  "name": "giNPCFlyTo",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float",
+   "float",
+   "bool"
+  ],
+  "decl": "void giNPCFlyTo( string &in, float, float, float, bool )"
+ },
+ "316": {
+  "name": "giGotoLogoWait",
+  "ret": "void",
+  "params": [],
+  "decl": "void giGotoLogoWait()"
+ },
+ "317": {
+  "name": "giShowCommonDialogInSelectMode",
+  "ret": "void",
+  "params": [
+   "string",
+   "float",
+   "float"
+  ],
+  "decl": "void giShowCommonDialogInSelectMode( string &in, float, float )"
+ },
+ "318": {
+  "name": "giPlayMovieFinal",
+  "ret": "void",
+  "params": [
+   "string"
+  ],
+  "decl": "void giPlayMovieFinal( string &in )"
+ }
+}

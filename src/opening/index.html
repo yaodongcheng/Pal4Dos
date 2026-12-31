@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青鸾峰 · 序章 — 仙剑奇侠传四</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="battle.css"><link rel="stylesheet" href="opening.css">
+<script type="importmap">
+{"imports":{"@astra/engine/audio":"./audio.js","@astra/engine/core":"./core.js","three":"./three/build/three.module.js","@astra/engine/animation":"./animation.js","@astra/engine/mesh-query":"./mesh-query.js"}}
+</script>
+</head>
+<body class="opening">
+<canvas id="world" aria-label="青鸾峰场景"></canvas>
+<div id="shade"></div>
+<div id="fade" aria-hidden="true"></div>
+
+<section id="loading"><b>青鸾峰</b><p>仙剑奇侠传四 · 序章</p><progress max="10" value="7"></progress><span id="status">读取原版脚本…</span></section>
+
+<section id="titleScreen" hidden>
+ <div id="openingBoard">
+  <p class="eyebrow">仙剑奇侠传四</p>
+  <h1>青鸾峰</h1>
+  <p class="sub">序章 · 新游戏开场</p>
+  <button id="startNew" disabled>开始新游戏</button>
+  <p class="note">从 script.csb 的 NewGame 与 Q01 原版脚本接入：木屋对白、追山猪、初次恢复行动。</p>
+  <p class="note muted" id="audioState">点击开始后播放原版配乐 P23</p>
+ </div>
+</section>
+
+<div id="skipOpening" hidden><button>跳过开场 ››</button></div>
+<section id="sceneTalk" hidden></section>
+
+<div id="missingMovie" hidden role="dialog" aria-modal="true" aria-label="未收录的片头影片">
+ <div class="missingCard">
+  <p class="eyebrow">原版 NewGame 片头影片</p>
+  <h2 id="movieName">1A.bik</h2>
+  <p>本机 <b>VideoA.cpk</b> 中确有该影片；当前离线包尚未转码 Bink，<br>不能在这里播放，也不以替代动画冒充。原脚本中的先后顺序已保留。</p>
+  <button id="movieContinue">继续读取后续事件</button>
+ </div>
+</div>
+
+<section id="exploreHud" hidden aria-label="青鸾峰自由活动">
+ <header><b>青鸾峰</b><span>序章 · 开场已完成</span></header>
+ <p>已取得行动控制：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键行走，拖动画面旋转镜头，滚轮缩放。</p>
+ <div><button id="exploreCam">仙剑 · C</button><button id="replayOpening">重播开场</button><button id="returnTitle">返回标题</button></div>
+</section>
+
+<dialog id="tutorial" aria-label="青鸾峰操作提示">
+ <h2>初入青鸾峰</h2>
+ <p>你已取得云天河的行动控制。此提示为本作项目提示，不是原版教程 10 的逐字还原。</p>
+ <p>用 <b>W A S D</b> 或方向键在青鸾峰上行走。<br>拖动画面转镜头，滚轮缩放，<b>C</b> 切换俯视 / 仙剑镜头。</p>
+ <p class="muted">下一段：回到木屋取弓（原版 N01 的 GOB 事件，尚未接入本段）。</p>
+ <button id="tutorialClose">知道了，继续探索</button>
+</dialog>
+
+<script type="module" src="main.mjs"></script>
+</body></html>

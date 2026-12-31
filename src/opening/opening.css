@@ -1,0 +1,56 @@
+/* Opening chapter additions. Existing dialogue box styling is shared with M19. */
+html,body{height:100%}
+body.opening{background:#0b1115}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:0}
+#fade{position:fixed;inset:0;background:#000;opacity:0;z-index:21;pointer-events:none}
+#loading{z-index:30}
+#titleScreen{display:grid;place-items:center;background-position:center;background-size:cover}
+#titleScreen[hidden]{display:none}
+#openingBoard{position:relative;z-index:1;width:min(90vw,520px);padding:44px 46px 34px;text-align:center;color:#1e4053;
+ background:linear-gradient(#f2ffffeb,#d9f2efd9);border:1px solid #68a7ae;outline:1px solid #b6e2d6;outline-offset:-9px;
+ box-shadow:0 26px 80px #0c2a4baa,inset 0 0 44px #c1e8e3}
+#openingBoard:before,#openingBoard:after{content:"";position:absolute;width:86px;height:86px;border:2px solid #6bafb0;opacity:.6}
+#openingBoard:before{left:0;top:0;border-width:2px 0 0 2px;transform:translate(-16px,-16px)}
+#openingBoard:after{right:0;bottom:0;border-width:0 2px 2px 0;transform:translate(16px,16px)}
+#openingBoard .eyebrow{margin:0;letter-spacing:.42em;font:16px KaiTi,serif;color:#307f83}
+#openingBoard h1{margin:4px 0 0;font:78px KaiTi,STKaiti,serif;letter-spacing:.16em;line-height:1.3;color:#164457;text-shadow:0 1px #fff}
+#openingBoard .sub{margin:-2px 0 22px;font:24px KaiTi,serif;letter-spacing:.3em;color:#3f6771}
+#openingBoard .note{font:15px/1.7 KaiTi,'Microsoft YaHei',serif;color:#315c66;margin:14px 8px 0}
+#openingBoard .muted,.muted{color:#64858a!important}
+#startNew{display:block;margin:16px auto 20px;font:30px KaiTi,STKaiti,serif;letter-spacing:.16em;padding:10px 38px 12px;
+ color:#fff6dc;background:linear-gradient(#427981,#214d58);border:1px solid #92c4bb;box-shadow:0 0 0 4px #d5f1e9,0 8px 24px #31526055;text-shadow:0 1px 2px #001c1c}
+#startNew:hover:not(:disabled){color:white;filter:brightness(1.16)}
+#startNew:disabled{opacity:.55}
+#skipOpening{position:fixed;right:18px;top:16px;z-index:26}
+#skipOpening button{font:17px KaiTi,serif;color:#ebdeb7;background:#111c20cf;border:1px solid #8c8064;padding:6px 16px;letter-spacing:.08em}
+#sceneTalk{z-index:14}
+#speechFace canvas{position:absolute;inset:4%;width:92%;height:92%;object-fit:cover}
+#exploreHud{position:fixed;left:20px;right:20px;bottom:18px;z-index:11;display:flex;align-items:center;gap:18px;
+ padding:12px 18px;color:#f0e3c2;background:linear-gradient(90deg,#101414ef,#1d292be6 55%,#101414de);
+ border:1px solid #7f745c;outline:1px solid #1a1510;outline-offset:-4px;box-shadow:0 4px 18px #0009;
+ font:15px/1.6 KaiTi,'Microsoft YaHei',serif;text-shadow:0 1px 2px #000}
+#exploreHud header{display:flex;flex-direction:column;flex:none;padding-right:16px;border-right:1px solid #77664855}
+#exploreHud header b{font-size:23px;color:#efc980;letter-spacing:.2em}
+#exploreHud header span{font-size:12px;color:#a7c3bb;letter-spacing:.05em}
+#exploreHud p{flex:1;margin:0}
+#exploreHud kbd{display:inline-block;min-width:1.5em;text-align:center;margin:0 1px;padding:0 .25em;color:#f7e4a8;background:#1d2b2a;border:1px solid #796b53;border-radius:3px;font:13px 'Microsoft YaHei'}
+#exploreHud button{font:15px KaiTi,serif;padding:6px 13px;color:#eadcb7;background:#172729;border:1px solid #766a55}
+#missingMovie{position:fixed;inset:0;z-index:24;background:#050809f7;display:grid;place-items:center;color:#d9d4c4}
+.missingCard{max-width:min(92vw,620px);text-align:center;padding:40px 50px 42px;border:1px solid #7f7256;outline:1px solid #17130d;outline-offset:-6px;
+ background:linear-gradient(#1a2020f3,#0a0d0ef3);box-shadow:0 20px 70px #000}
+.missingCard .eyebrow{letter-spacing:.25em;color:#93aaa0;font:14px KaiTi,serif;margin:0}
+.missingCard h2{font:42px KaiTi,serif;color:#e5c07b;letter-spacing:.08em;margin:12px 0 10px}
+.missingCard p{font:16px/1.8 KaiTi,'Microsoft YaHei',serif;color:#c8c6b8}
+.missingCard button{margin-top:12px;font:20px KaiTi,serif;padding:6px 22px;color:#f0deb3;background:#203131;border:1px solid #978667}
+#tutorial{max-width:min(560px,92vw);color:#e6deca}
+#tutorial p{font:17px/1.8 KaiTi,'Microsoft YaHei',serif}
+#tutorial button{font:19px KaiTi,serif;margin-top:10px;padding:5px 18px;color:#f0d99f;background:#203333;border:1px solid #9e8a64}
+@media(max-width:760px){
+ #openingBoard{padding:26px 20px;width:min(92vw,420px)}
+ #openingBoard h1{font-size:52px}
+ #exploreHud{display:block;left:8px;right:8px;bottom:8px;font-size:13px;padding:9px 12px}
+ #exploreHud header{display:block;border:0;padding:0}
+ #exploreHud header b{font-size:18px}
+ #exploreHud p{margin:4px 0 8px}
+ #missingCard{padding:24px 20px}
+}

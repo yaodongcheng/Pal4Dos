@@ -27,10 +27,10 @@ function compact(root){
  }
  return skeleton
 }
-export async function library(progress){
+export async function library(progress,dataFile='battle-data.json'){
  const loader=new GLTFLoader(),textures=new T.TextureLoader()
  const asset=name=>window.localBattle?.[name]??('./'+name)
- const {events,weapons,portraits}=await (await fetch(asset('battle-data.json'))).json()
+ const {events,weapons,portraits}=await (await fetch(asset(dataFile))).json()
  const sheets=new Map()
  for(const {sheet} of Object.values(portraits)){
   if(sheets.has(sheet))continue
@@ -110,13 +110,13 @@ export async function library(progress){
   }
  }
  finish(true)
- function instantiate(key){
+ function instantiate(key,kit){
   const asset=rigs[key],root=clone(asset.scene)
   let skin
   root.traverse(o=>{if(o.isSkinnedMesh){skin??=o.skeleton;o.skeleton=skin;o.frustumCulled=false}})
   const bones=skin.bones,links=[],weapons=[]
   const byName=new Map(bones.map(b=>[b.name,b]))
-  for(const [hand,model] of Object.entries(equipment[key]||{})){
+  for(const [hand,model] of Object.entries(kit===undefined?equipment[key]||{}:kit)){
    const anchor=byName.get('hook_'+hand+'Weapon')
    if(!anchor)throw Error('缺少武器挂点 '+key+hand)
    const prop=gear[model].clone()
@@ -160,15 +160,16 @@ export async function library(progress){
 }
 
 export class Actor{
- constructor(lib,unit,scene,visual=unit.model){
+ constructor(lib,unit,scene,visual=unit.model,kit=unit.equipment){
   this.unit=unit;this.lib=lib
   this.group=new T.Group();scene.add(this.group)
-  this.main=lib.instantiate(visual)
+  this.main=lib.instantiate(visual,kit)
   this.group.add(this.main.root)
   this.scale=unit.model==='B15'?.018:.025
   this.group.scale.setScalar(this.scale)
   this.height=unit.model==='B15'?2.9:unit.model==='103'||unit.model==='106'?1.76:2.05
-  this.play(this.main.asset.tracks.has('Z01')?'Z01':'C01',true)
+  const idle=['Z01','C01','J01'].find(k=>this.main.asset.tracks.has(k))||this.main.asset.tracks.keys().next().value
+  this.play(idle,true)
   this.elapsed=unit.id*.17;this.place(unit);this.advance(0)
  }
  place(p,yaw=this.unit.yaw){

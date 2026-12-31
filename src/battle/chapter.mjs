@@ -67,6 +67,18 @@ export async function campaign(game,faces,stageReady,stage){
   if(cmd){node.setAttribute('aria-label',cmd[0]);node.onclick=cmd[1]}
   board.append(node)
  }
+ // The true NewGame opening lives in its own chapter package so M19's single
+ // file and regression entry stay intact. This is an explicit optional entry.
+ if(!direct){
+  const opening=document.createElement('button')
+  opening.id='BtnOpening';opening.textContent='青鸾峰 · 新游戏开场'
+  opening.title='从 script.csb 的 NewGame 进入青鸾峰开场'
+  opening.onclick=()=>{
+   const href=new URL(location.pathname.includes('/battle/')?'../QingLuanFeng.html':'./QingLuanFeng.html',location.href).href
+   location.href=href
+  }
+  board.append(opening)
+ }
  const dialog=document.createElement('div');dialog.id='chapters';dialog.hidden=true;root.append(dialog)
  function card(head,info,buttons){
   dialog.hidden=false;dialog.innerHTML='<h2>'+head+'</h2><p>'+info+'</p>'

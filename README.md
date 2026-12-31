@@ -2,7 +2,11 @@
 
 [当前交接和全剧情分步教程](docs/STORY-PLAYBOOK.md) · [新工作区恢复与验证](docs/REBUILD.md) · [最新进展](docs/PROGRESS.md)
 
-当前可玩主线为 M19 琼华篇。图鉴覆盖其他地图资源，全剧情仍待接入。下方试玩和截图链接指向本机构建结果。
+当前默认主线从 **Q01 青鸾峰开场** 开始；M19 琼华篇保留为可回归样板。图鉴覆盖其他地图资源，全剧情仍待接入。下方试玩和截图链接指向本机构建结果。
+
+**[青鸾峰 · 序章（新游戏开场）](dist/QingLuanFeng.html)**　[逐事件记录与缺口](docs/story/Q01.md) · [全剧情事件进度表](docs/story/README.md)。从 `script.csb` 的 `NewGame` 进入，木屋 20 句 → 追山猪 5 句 → 初次恢复行动。自动/回看/历史/跳过、C 镜头、原版语音与 P23/WJ 音效已接入；两段 Bink 片头、原教程 10 文字、环境 DFF/GOB、Jeffect001 与取弓之后的事件仍列作缺口。也可在琼华标题页点「青鸾峰 · 新游戏开场」进入。
+
+重建青鸾峰包：先有本机 `input/story`、`input/scene-original`、`input/original`、`input/ui-original` 与已构建的 `dist/battle`，再运行 `npm run build:opening`；完整回归见 `npm run test:opening:full`。
 
 **[琼华终战 · 离线试玩](dist/Pal4Dos.html)**　[流程、来源和限制](docs/QIONGHUA.md) · [标题](docs/.local/flow/menu.jpg) · [前山阻击](docs/.local/flow/troops.jpg) · [卷云台对白](docs/.local/flow/brothers.jpg)。选「新的开始」按顺序挑战虚凉、前山弟子、玄霄、夙瑶与变身玄霄。「旧的回忆」可直接选战，使用初始配置。
 
