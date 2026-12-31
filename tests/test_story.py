@@ -95,3 +95,54 @@ class Story(unittest.TestCase):
         self.assertEqual(entry.scene,'Q01/Q01')
         self.assertEqual(entry.entries[-1]['source'],'Q01.csb/Q01_Q01_init')
         self.assertEqual(entry.flags[0],10300)
+
+    def test_chapter_fragments_extend_only_the_verified_story_boundaries(self):
+        config = routes.configuration()
+        _, edges = routes.graph(config)
+        names = lambda predicate: sorted(
+            (e["scene"], e["before"][0], e["after"][0], e["destination"])
+            for e in edges if predicate(e))
+        targets = lambda edge: [t["name"] for t in edge["targets"]]
+
+        # M01 return and Q01 warnings stay at 10600; the real first battle is
+        # still a host request and is never turned into an empty or fake edge.
+        self.assertIn(
+            ("M01/1", 10600, 10600, "Q01/Q01"),
+            names(lambda e: targets(e) == ["ev_M01_1_4"]))
+        self.assertEqual(
+            [f for _, f, _, _ in names(lambda e: targets(e) == ["ev_Q01_Q01_8"])],
+            [10400, 10600])
+        self.assertFalse(any(targets(e) == ["ev_M01_1_7"] for e in edges))
+
+        # Re-entering the cave at 10600 must not replay the 10300 first entry;
+        # the treehouse can be visited again after the cave meeting and returns.
+        reentry = [e for e in edges
+                   if e["scene"] == "Q01" and e["before"][0] == 10600
+                   and targets(e) == ["ev_Q01_Q01_5"]]
+        self.assertEqual(len(reentry), 1)
+        self.assertEqual((reentry[0]["after"][0], reentry[0]["destination"],
+                          sum(s["name"] == "giTalk" for s in reentry[0]["steps"])),
+                         (10600, "M01/1", 0))
+        self.assertFalse(any(e["scene"] == "Q01" and e["before"][0] == 10201
+                             and "ev_Q01_Q01_5" in targets(e) for e in edges))
+        treehouse = [e for e in edges
+                     if e["scene"] == "Q01" and e["before"][0] == 10600
+                     and targets(e) == ["ev_Q01_Q01_6"]]
+        self.assertEqual(len(treehouse), 1)
+        self.assertEqual(treehouse[0]["destination"], "Q01/N03")
+        self.assertTrue(any(e["scene"] == "N03" and e["before"][0] == 10600
+                            and e["destination"] == "Q01/Q01" for e in edges))
+
+        # Program can compile func1007 at every state, but the real departure
+        # is gated much later; do not expose the debug/alternate M02 jump.
+        self.assertFalse(any(targets(e) == ["ev_Q01_Q01_7"] for e in edges))
+        self.assertEqual(Program({0: 10600}).run("Q01", "func1007").scene, "M02/1")
+
+    def test_m02_scenes_are_staged_without_inventing_an_upstream_route(self):
+        config = routes.configuration()
+        self.assertEqual(config["scenes"]["M02/1"], "紫云架顶部")
+        self.assertEqual(config["scenes"]["M02/3"], "紫云架底部")
+        self.assertFalse(any(spec["from"].startswith("M02/") for spec in config["routes"]))
+        _, edges = routes.graph(config)
+        self.assertFalse(any(e["destination"] and e["destination"].startswith("M02/")
+                             for e in edges))
