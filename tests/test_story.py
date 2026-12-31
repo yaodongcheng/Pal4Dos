@@ -159,17 +159,17 @@ class Story(unittest.TestCase):
 
     def test_additional_independent_scenes_do_not_invent_routes(self):
         config = routes.configuration()
-        self.assertEqual(len(config["scenes"]), 74)
+        self.assertEqual(len(config["scenes"]), 77)
         for path in (
             "M06/4", "M07/1", "M07/9", "M08/2", "M09/1", "M10/1",
             "M11/1", "M12/1", "M13/1", "M14/3", "M17/5", "M20/1Y",
             "Q02/N02", "Q02/N08", "Q03/SN06", "Q03/XN03Y", "Q04/CN04",
-            "Q04/CN22", "Q04/HN04",
+            "Q04/CN22", "Q04/HN04", "Q06/QN04", "Q11/Q11Z", "Q12/Q12",
         ):
             self.assertIn(path, config["scenes"])
         self.assertFalse(any(spec["from"].split("/")[0] in {
             "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13",
-            "M14", "M17", "M20", "Q02", "Q03", "Q04",
+            "M14", "M17", "M20", "Q02", "Q03", "Q04", "Q06", "Q11", "Q12",
         } for spec in config["routes"]))
         _, edges = routes.graph(config)
         self.assertEqual(len(edges), 24)
