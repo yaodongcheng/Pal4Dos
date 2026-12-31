@@ -1,0 +1,34 @@
+{
+  "scenes": {
+    "Q04/CN01": "璎珞斋",
+    "Q04/CN01Y": "璎珞斋",
+    "Q04/CN02": "宝气钱庄",
+    "Q04/CN04": "升平客栈走廊",
+    "Q04/CN04Y": "升平客栈走廊",
+    "Q04/CN07": "千斗酒坊雅座",
+    "Q04/CN08": "悬壶医馆",
+    "Q04/CN08Y": "悬壶医馆",
+    "Q04/CN09": "百炼清钢",
+    "Q04/CN09Y": "百炼清钢",
+    "Q04/CN101": "董广号下层",
+    "Q04/CN102": "董广号上层",
+    "Q04/CN22": "欧阳家",
+    "Q04/HN04": "厨房"
+  },
+  "environment": {
+    "Q04/CN01": "inside",
+    "Q04/CN01Y": "inside",
+    "Q04/CN02": "inside",
+    "Q04/CN04": "inside",
+    "Q04/CN04Y": "inside",
+    "Q04/CN07": "inside",
+    "Q04/CN08": "inside",
+    "Q04/CN08Y": "inside",
+    "Q04/CN09": "inside",
+    "Q04/CN09Y": "inside",
+    "Q04/CN101": "inside",
+    "Q04/CN102": "inside",
+    "Q04/CN22": "inside",
+    "Q04/HN04": "inside"
+  }
+}

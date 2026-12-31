@@ -41,3 +41,22 @@
 - **范围与证据：** `story_maps.audit` 与 `story_routes.scan` 只查 `scenedata/<组>/<BSP 目录同名>`。原版 Scene 表有 35 个 BSP 目录与额外子分段共用 BSP，例如 `M06/1` 实际包含 `1a`–`1e` 五间、14 个 EVF/GOB 入口和 `M06_1A_init`–`M06_1E_init`，`maps-all` 却记 `triggers=0`；`Q02/N08` 还共享 `N08a`，`Q09/N01` 共享 `N01Y`。按 Scene 表展开（但有独立同名 BSP 的夜间/变体段不重复计入）后，214 份 BSP 对应 1003 条 EVF/GOB，而 `maps-all` 汇总为 869 条：35 行少 134 条。`story:scan` 的 118 条初始化清单按文件夹名大小写精确匹配，125 个 `*_init` 函数中漏 `M07_10A/B/C_init`、`M07_11A/B_init`、`Q04_CN05C_init`、`N06_Q13_init` 共 7 条。
 - **影响：** 当前可达的 Q01/M01 不受影响；上游将来到达 M06、M07/10–11、Q02/N08–N10、Q03 部分客房、Q04/CN05 等 35 行时，直接依赖 `queue.json`/`maps-all.triggers` 会漏入口与初始化，进而把不完整检查误当作无资产问题。`giArenaLoad` 在多分段场景如何选择具体 `_init` 也需按原版规则验证，不能猜一个函数。
 - **独立处理与状态：** [全图原始入口索引](MAPS-ENTRIES.md) 已用本机 Scene 表与 EVF/GOB 只读展开列出分段入口，作为内容制图记录；没有改共享索引、CSV/queue 语义或强行开放地图。`story:maps --group ... --export` 仍只导出 BSP 目录同名资源，35 行子分段资产是否与 BSP 对应需在有真实入口时核对。待系统负责人扩展索引并复核后，再更新 `maps-all`/`story:scan` 的统计与路线候选。
+
+### 2026-12-31 · 单文件开场包容量到顶，剩余地图无法继续登记
+
+- **范围与实测：** 按分组登记清洁且 Scene 名唯一的场景后，60 场景包为 484,184,880 字节、2,132 个归档文件，`npm run test:story:all` 通过；同一配置再加 Q04 的 20 个安全场景到 80 场景，`npm run build:opening` 生成 610,542,471 字节 / 2,953 文件的单页，但 Chrome 加载时启动脚本未执行、`script[type=importmap]` 不存在、`window.openingView` 未定义，页面报 `TypeError: Failed to resolve module specifier "opening/main.mjs"`，`test:story:all` 超时。缩减为当前 74 场景、532,661,480 字节 / 2,474 个归档文件后，浏览器全路线重新通过；距约 512 MiB 源文本上限余量已不足 5 MB。未再为了塞地图而删减或替换原脚本。
+- **当前影响：** 139 个无缺图场景只登记了 74 个；剩余 65 个（其中 6 个安全但超容量的 Q04 场景，Q04/CN03、CN03Y、CN11、CN11Y、Q04CY、Q04HY）不能加入现有单页。75 个缺图场景本来就未导出。这个容量缺口独立于剧情可达性，必须由系统负责人给分章/按需加载或拆包入口；否则内容侧继续增加 `scenes` 会把整个开场入口变成无法加载的页面。
+- **最短复现：** 当前 `npm run build:opening` 输出 74 场景 / 532,661,480 字节且 `npm run test:story:all` 通过。把 Q04 的安全场景恢复到 20 个（见 git 历史尝试；不把失败配置留作最终配置）后重建，即得 610,542,471 字节 / 80 场景；无头 Chrome 页面无 import map、无 `openingView`。需系统提供拆分后的入口或按章资源装载，并重新验证首次加载、存档、跨包进入与场景退出。
+- **不受影响的独立项：** 已登记的 70 个额外场景（M02 2、M03 3、M06 1、M07 8、M08 3、M09 2、M10 2、M11 1、M12 1、M13 1、M14 3、M17 5、M20 2、Q02 6、Q03 16、Q04 14）都与原入口/名称/导出记录一同写入 [MAPS](MAPS.md)，没有新增任何 routes；现有 24 条可达路线保持可测。系统做容量方案前，内容侧继续做入口审计、文档与测试，不再往单页堆更多场景。
+
+### 2026-12-31 · 三个可见人物模型的 DFF 帧矩阵无法导出 GLB
+
+- **地图及入口：** 对所有候选清洁且 Scene 名唯一的场景按 `read_scene_meta` 检查可见 NPC，并在 `export_actor_glb` 以所需 idle 预演，121 个不同可见模型里 118 个导出成功，3 个失败。模型 `310` 涉及 `M05/1`、`Q03/Q03S`、`Q04/Q04C`、`Q13/Q13`；模型 `324` 涉及 `Q02/Q02`、`Q03/Q03S`、`Q04/Q04C`、`Q04/Q04H`、`Q09/Q09`、`Q09/Q09Y`、`Q13/Q13`；模型 `413` 涉及 `Q10/Q10`。这些是主城/大图入口，不只是小房间。
+- **报错与预期：** `python -B tools/q01_opening.py` 在 `pal4_glb.py:115` 的 `decompose_frame_matrix` 抛 `ValueError: DFF frame matrix is not representable as TRS for the preview`，沿 `export_actor_glb` 到 `q01_opening.prepare` 退出。对应人物来自原 `npcInfo.npc` 的可见 NPC，不能让内容侧隐藏人物规避，也不能伪造 TRS 预览把人当作已还原。
+- **最短复现：** `python -B -c "import sys; sys.path.insert(0,'tools'); from pathlib import Path; from q01_opening import ACTOR_ROOT; from pal4_glb import export_actor_glb; export_actor_glb('310',ACTOR_ROOT/'310',Path('docs/.local/probe310.glb'),animation_names=['C01'])"`；模型 `324`、`413` 同类。或在登记 `M05/1` 等场景后执行 `npm run build:opening`。
+- **受影响路线与独立项：** 以上 9 个地图不能完成有演员的独立场景登记与包构建；不含这些可见模型的 118 个模型对应场景已按容量登记，并保留各自原入口。系统需支持该非 TRS 帧矩阵的预览转换，或明确为其建立可验证的角色替代流程；在修复前这些地图只能保留在静态导出/入口索引，不能声称已接入。
+
+### 2026-12-31 · 已登记场景仍有静态类型 0 物件缺模型
+
+- **来源与列表：** `story_props.export_props` 对已登记场景返回 `unknown model/skin`：`M07/6` 的 `MO003`、`MO004`、`MO005`、`NO007`；`M08/3`、`M08/4` 的 `ladder3`；`Q03/XN04` 的 `MO002`。全量分组导出还发现未登记或受阻的 `M05/1` `tengman`；`M15/1` `SO001/ctrlA_1…ctrlE_1`；`M15/2` `ctrlF_1…ctrlI_1/ctrlX_1`；`M16/1` `MO001/tomb01/tomb02/tomb03`；`Q06/Q06H` `MO001` 同类。
+- **现状：** 这几项不影响 BSP 与贴图加载，已登记的 `M07/6`、`M08/3`、`M08/4`、`Q03/XN04` 可构建但 `issues` 非空，静态 type 0 物件缺模型，不能算完整场景道具还原。其余缺模型场景尚未登记；`story:maps --export` 的 `scene.json.issues` 可复现。需要系统负责人判断缺失 DFF/变体是否能从原包恢复，或在装载层明确报告跳过；内容侧不补造模型。
