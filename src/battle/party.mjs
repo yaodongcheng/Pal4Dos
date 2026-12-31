@@ -1,3 +1,4 @@
+import {spellStudy} from './learning.mjs'
 import catalog from '../../docs/HERO-SKILLS.json' with {type:'json'}
 
 // The source catalogue owns identity and casting clips. The tactical costs,
@@ -55,33 +56,47 @@ const rules={
 }
 export const entries=catalog.skills.filter(s=>!s.passive).map(s=>({...s,key:aliases[s.id]||String(s.id)}))
 // The original six books per school have point costs 5,5,6,6,7,7.
-// Here these bands require ranks 1,2,3. No other spell is a prerequisite.
+// Older test scenarios keep their rank mapping. The playable chapter uses the original costs.
 export const texts=entries.filter(e=>e.kind==='Magic').map(e=>({
- key:e.key,school:e.source.element,rank:e.source.points-4,name:e.name
+ id:e.id,key:e.key,school:e.source.element,rank:e.source.points-4,name:e.name
 }))
 const byKey=new Map(texts.map(t=>[t.key,t]))
+const sourceById=Object.fromEntries(entries.filter(e=>e.kind==='Magic').map(e=>[e.id,{...e.source,name:e.name}]))
+export function studyDetails(u,key){
+ const ids=new Set(u.known.map(k=>byKey.get(k)?.id).filter(Boolean))
+ return spellStudy(byKey.get(key).id,ids,u.spirit,sourceById)
+}
 export const initialPoints=3,maxRank=3
 export function changeRank(u,i,delta){
- if(!u?.ranks||!Number.isInteger(i)||i<0||i>=5||![1,-1].includes(delta))return false
+ if(u?.studyByBook||!u?.ranks||!Number.isInteger(i)||i<0||i>=5||![1,-1].includes(delta))return false
  const rank=u.ranks[i]+delta
  if(rank<0||rank>maxRank||u.spirit<delta)return false
  if(delta<0&&texts.some(t=>t.school===i&&t.rank>rank&&u.known.includes(t.key)))return false
  u.spirit-=delta;u.ranks[i]=rank
  return true
 }
+export const bookId=key=>'book:'+key
+export const bookKey=id=>id?.startsWith('book:')?id.slice(5):null
 export function studyError(game,u,key){
+ if(game.growth==='qionghua'&&!game.explore)return '战斗中无法学习'
  const t=byKey.get(key)
  if(!t||!game.units.includes(u)||!u.ranks||u.enemy)return '无法修习'
  if(game.result||!u.hp)return '当前无法修习'
  if(u.known.includes(key))return '已学会'
  if(!Number.isSafeInteger(game.books[key])||game.books[key]<1)return '仙术书已用完'
+ if(game.growth==='qionghua')return studyDetails(u,key).missing.join(' · ')
  if(u.ranks[t.school]<t.rank)return '需要'+schools[t.school]+'灵 '+t.rank+' 阶'
  return ''
 }
-export function study(game,u,key){
+export function study(game,u,key,owner,copy){
  const error=studyError(game,u,key)
  if(error)return {error}
- game.books[key]--
+ const id=bookId(key)
+ const from=owner??game.units.find(v=>!v.enemy&&v.bag.some(s=>s.key===id&&s.n>0))
+ const stack=copy??from?.bag.find(s=>s.key===id)
+ if(!from||from.enemy||!game.units.includes(from)||!from.bag.includes(stack)||stack?.key!==id||!Number.isSafeInteger(stack.n)||stack.n<1)return {error:'书册已移动'}
+ if(game.growth==='qionghua')u.spirit-=sourceById[byKey.get(key).id].points
+ if(!--stack.n)from.bag.splice(from.bag.indexOf(stack),1)
  u.known.push(key)
  const equipped=remember(u,key)
  game.say(u.name+' 习得「'+byKey.get(key).name+'」')
@@ -107,6 +122,7 @@ export const items={
  page:['残卷',8,3,'合成灵露的材料'],gold:['金钱',9,6,'队伍共享'],key:['铜钥匙',10,4,'琼华遗物'],
  rune:['雷纹石',11,3,'镶入凝神戒，雷系伤害 +5']
 }
+for(const t of texts)items[bookId(t.key)]=[t.name+'技能书',null,5,'需要'+schools[t.school]+'灵 '+t.rank+' 阶']
 export const folders=['装备','药剂','食物','材料','任务','仙术书','其他']
 export const recipes={tonic:{herb:2,fruit:1},dew:{herb:1,page:1}}
 export const statNames=['力量','敏捷','智力','体质','记忆','智慧']

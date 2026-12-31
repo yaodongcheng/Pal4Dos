@@ -2,6 +2,21 @@
 
 [剧情试玩](dist/QingLuanFeng.html) · [系统现状](docs/story/RUNTIME.md) · [全剧情进度](docs/story/README.md) · [DSFlash 生产说明](docs/DSFLASH.md) · [恢复与验证](docs/REBUILD.md) · [进展](docs/PROGRESS.md)
 
+## 战术战斗与角色成长 V1.0
+
+[设计总纲](docs/COMBAT-DESIGN.md) · [界面与重建说明](docs/COMBAT-UI.md) · [199 个画面的开发索引](docs/ui/V1-INDEX.md) · [琼华试玩操作](docs/BATTLE-UI.md)
+
+| 主题 | 主线设计目标 | 琼华试玩现状 |
+|---|---|---|
+| 战斗 | 每回合恢复 4 AP，最多 6。移动与出招共用行动点。精维持生命，气用于特技，神用于仙术。定力保护强控制。 | 已有 AP、移动、出招和地表互动。防护仍用物甲、法甲，精气神与定力尚未整体切换。 |
+| 成长 | 武、防、速、运、灵由等级、装备和状态计算。每人有三支感悟，专属特技按本人条件解锁，五灵仙术四人均可学。 | 四人各带六招主动特技。完整感悟树与主线升级投放仍在设计阶段。 |
+| 学书 | 从任务、战利品或商店获得实体书册。按 I 指定学习者，右键书册选「学习技能」。按 K 管理已学招式。 | 已实现跨背包读书、转交、扣书扣点、累计投入与前置检查。每人 10 仙灵点和剑匣两册书是琼华试值，仍保留记忆槽。 |
+| 界面 | 延续原人物窗、五个页签、物品格、技能书和战斗栏。术系投入在五灵页查看，学习入口留在物品栏。 | 图册含 176 个设计样稿和 23 张历史留档，覆盖 67 条技能记录。图册用于逐项开发和评阅。 |
+
+仓库提供代码、规则、图册生成工具和文字索引。引用 `dist/` 或 `docs/.local/` 的链接需要本机生成的资源和历史素材。验证背包学书可在构建琼华试玩后运行 `node tools/book_browser.mjs`，从标题菜单进入「前山阻击」。
+
+## 本机试玩
+
 青鸾峰 → 小木屋取弓与剑 → 石沉溪洞初遇菱纱。取弓后可去树屋。支持事件结束存档，继续限同版本、同浏览器入口。原版片头待接，当前主线在剧情值 10600 交还探索控制。琼华标题页「青鸾峰 · 新游戏开场」打开该主线包，「新的开始」仍试玩独立的琼华战斗样板。
 
 重建青鸾峰包：先有本机 `input/story`、`input/scene-original`、`input/original`、`input/ui-original` 与已构建的 `dist/atlas`、`dist/battle`，再运行 `npm run build:opening`；完整回归见 `npm run test:opening:full`。
@@ -14,7 +29,7 @@
 
 **战斗施法**　从「新的开始」进入前山，结束对白后选「化相真如剑」。移动鼠标瞄准虚凉，左键确认，右键或 Esc 取消。参看[蓄力](docs/.local/flow/sword-charge.jpg) · [释放](docs/.local/flow/sword-flight.jpg) · [命中](docs/.local/flow/sword-hit.jpg)。从本机原件重建时，先运行 `npm run build:atlas` 生成技能目录和依赖，再运行 `npm run build`。离线包不需要图鉴服务器。
 
-**五灵修习**　[离线战斗](dist/Pal4Dos.html) · [选书与加点](docs/.local/dos/study.jpg)。开局每人六招专属特技，仙术从零学起。按 I 选「仙术书」，选人、加点、选书、确认修习。按 K 管理记忆。重开会重置本局配置。
+**技能书学习**　[离线战斗](dist/Pal4Dos.html) · [悬停](docs/.local/books/hover.jpg) · [右键菜单](docs/.local/books/menu.jpg) · [学会后](docs/.local/books/learned.jpg)。从「旧的回忆」进「前山阻击」，对白期间按 I，选左侧学习者，右键任一队友背包中的书册，选「学习技能」。K 管理出战招式。琼华试玩每人 10 仙灵点，书册和点数在成功时扣除。进入战斗后不能学书。详见[操作说明](docs/BATTLE-UI.md)。
 
 [招式绘卷 · 查看四人头像和全部技能图标](docs/.local/dos/art.html)　战斗中按 K 看技能书，按 I 打开装备，按住人物左右拖动旋转，单击切换立绘与模型。构建需 `input/ui-original` 的原版立绘图集，可用 `python tools/extract_pal4_assets.py --archive ui.cpk --output input/ui-original` 提取。
 

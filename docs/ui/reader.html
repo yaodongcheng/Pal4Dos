@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仙剑四 · 战术与成长界面图册 V1.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:254px 1fr;background:#0c1114;color:#e6dfd0;font:15px/1.55 'Microsoft YaHei',sans-serif}aside{background:#151919;height:100dvh;position:sticky;top:0;border-right:1px solid #554831;display:flex;flex-direction:column}h1,h2{font:26px KaiTi;color:#f5d693;margin:0}h1{padding:22px 18px 0;font-size:31px}aside p,aside input{margin:8px 16px}aside p,small{color:#b6afa1;font-size:13px}input{background:#080d0d;border:1px solid #68543a;color:#eed9ae;font:inherit;padding:7px 10px}button{color:inherit;cursor:pointer;border:1px solid #635436;padding:6px 13px;background:#1b1c1b;font:inherit}button:hover,button:focus-visible{color:#ffe4b4;border-color:#b69965}nav{overflow:auto;scrollbar-width:thin;scrollbar-color:#67543f transparent}nav button{display:block;background:none;width:100%;padding:7px 17px;text-align:left;border:none;border-left:3px solid transparent;font-size:14px}nav button[aria-current=true]{background:linear-gradient(100deg,#60432788,#31281f33);border-left-color:#d7b773;color:#ffe5ad}nav b{display:block;color:#dcb675;margin:15px 14px 4px;padding-bottom:5px;border-bottom:1px solid #a389642f;font-size:14px}main{min-width:0;padding:0 1.4vw 12px}header,footer{display:flex;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}header h2{margin-right:auto}#view{position:relative;margin:auto;overflow:hidden;background:black;box-shadow:0 0 0 1px #6a5536}iframe{transform-origin:top left;position:absolute;top:0;left:0;border:none;width:1920px;height:1080px}footer{align-items:baseline}footer span{color:#8ad1c6}footer a{color:#ebc981;text-decoration:none;margin-right:8px}#note{margin:0;color:#d6d0c5}#links{display:flex;gap:5px;flex-wrap:wrap}body.full{display:block}body.full aside,body.full header,body.full footer{display:none}body.full main{padding:0;height:100vh;display:grid;align-items:center}#back{display:none}body.full #back{display:block;position:fixed;right:5px;top:5px;opacity:.15}body.full #back:hover{opacity:1}
+@media(max-width:880px){body{display:block}aside{height:auto;position:relative}aside h1{font-size:22px;padding:9px 16px 0}aside p{display:none}nav{height:125px}header{padding:10px 0}header h2{font-size:21px}button{padding:4px 8px}main{padding:0 8px}}
+</style>
+<aside><h1>仙剑四</h1><p id="count"></p><input id="query" placeholder="搜索界面、技能名或编号" aria-label="检索样稿"><nav></nav></aside>
+<main><header><h2></h2><small id="index"></small><button id="prev">‹ 上页</button><button id="next">下页 ›</button><button id="zoom">看大图</button></header>
+<div id="view"><iframe title="1920 × 1080 界面样稿"></iframe></div><footer><span id="kind"></span><small id="chapter"></small><p id="note"></p><div id="links"></div></footer></main><button id="back">退出大图　Esc</button>
+<script>
+/*CATALOG*/
+const css=/*ENGINE*/,render=/*RENDER*/
+const $=q=>document.querySelector(q),fr=$('iframe')
+let current=0
+function scale(){
+ const entire=document.body.classList.contains('full')
+ const width=Math.min($('main').clientWidth-(entire?0:parseFloat(getComputedStyle($('main')).paddingLeft)*2),Math.max(360,innerHeight-(entire?0:164))*16/9)
+ $('#view').style.cssText='width:'+width+'px;height:'+width*9/16+'px';fr.style.transform='scale('+width/1920+')'
+}
+function list(){
+ const term=$('#query').value.trim().toLowerCase()
+ let group=''
+ $('nav').innerHTML=cases.map((c,i)=>{
+  if(![c.id,c.name,c.group,c.note,c.chapter].join(' ').toLowerCase().includes(term))return ''
+  const head=group===c.group?'':'<b>'+c.group+'</b>';group=c.group
+  return head+'<button data-n="'+i+'" aria-current="'+(i===current)+'">'+c.name+'</button>'
+ }).join('')||'<p>没有匹配项</p>'
+}
+function go(id){if(!cases.some(c=>c.id===id))return;location.hash=id;show()}
+function show(){
+ const id=decodeURIComponent(location.hash.slice(1))
+ current=Math.max(0,cases.findIndex(c=>c.id===id))
+ const c=cases[current]
+ $('h2').textContent=c.name;$('#chapter').textContent='总纲　'+c.chapter
+ $('#index').textContent=(current+1)+' / '+cases.length
+ $('#kind').textContent=c.shot?'项目留档 · 静帧':'设计样稿 · 示例数据'
+ $('#note').textContent=c.note
+ $('#links').innerHTML=c.links.map(k=>'<a href="#'+k+'">↗ '+cases.find(v=>v.id===k).name+'</a>').join('')
+ list()
+ const el=$('nav button[aria-current=true]')
+ if(el){const y=el.getBoundingClientRect(),a=$('nav').getBoundingClientRect();if(y.top<a.top||y.bottom>a.bottom)$('nav').scrollTop+=y.top-a.top-a.height*.35}
+ if(fr.contentWindow.draw)fr.contentWindow.draw(c)
+ scale()
+}
+function turn(n){go(cases[(current+n+cases.length)%cases.length].id)}
+function full(){document.body.classList.toggle('full');scale()}
+function key(e){if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);if(e.key==='Escape'&&document.body.classList.contains('full'))full()}
+$('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);$('#zoom').onclick=$('#back').onclick=full
+$('nav').onclick=e=>{if(e.target.dataset.n)go(cases[+e.target.dataset.n].id)}
+$('#query').oninput=list
+$('#count').textContent='界面图册 V1.0　·　'+cases.length+' 个画面'
+onhashchange=show;onresize=scale;onkeydown=key
+fr.onload=show
+fr.srcdoc='<!doctype html><html lang="zh-CN"><meta charset=utf-8><style>'+css+'</style><body><script>'+render+'<\/script></body></html>'
+</script></html>

@@ -12,7 +12,7 @@ import {windows} from './windows.mjs'
 import {fieldProps} from './field.mjs'
 
 const V=T.Vector3
-const game=new Battle({chapter:true,explore:!new URLSearchParams(location.search).has('battle')}),scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.08,96)
+const game=new Battle({chapter:true,growth:'qionghua',explore:!new URLSearchParams(location.search).has('battle')}),scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.08,96)
 const fieldGroup=new T.Group()
 const floor=game.floor
 let story,stage,casting,field,openWindow,movingCask=false
@@ -792,7 +792,7 @@ function finish(){
 }
 function panel(history=false){
  paused=true
- $('book').innerHTML=history?'<h2>琼华战报</h2>'+game.log.map(l=>'<div>'+l+'</div>').join(''):'<h2>琼华终战 · 战法</h2><p>当前目标　'+game.objective+'。探路时点击头像主控，右键分队。踏入红色区域或出招开战。每回合获得 <b>4 AP</b>，除走位和近击外每招限用一次，点地走位，点敌近击。选招后再点目标。按头像查看角色，点战法可切换材质或托管。金条为物甲，青条为法甲。背刺 +50%，高地远攻 +25%。</p><p>按 <b>I</b> 打开背包中的仙术书，选人、加点、用书学习。按 <b>K</b> 管理出战招式。</p><p>水面接雷可传导，破法甲后麻痹。水遇寒气结冰，油遇火蔓延，火遇水生雾遮断视线。范围法术可波及同伴。敌人每轮能借机攻击一次。</p><p>左键拖动转镜，右键拖动平移，滚轮缩放。点头像近看。1–0 与 − 选招，右键或 Esc 取消，空格结束回合，R 全景，F 近景。按住 Alt 查看全部血条，点击小地图定位。原速下出手时镜头自动跟随。</p><button id="follow">'+(followAttacks?'关闭出手跟随':'开启出手跟随')+'</button> <button id="mat">'+(enhanced?'切换原材质':'切换增强材质')+'</button> <button id="auto">'+(auto?'停止托管':'自动对战')+'</button> <button id="pace">速度 ×'+pace+'</button> <button id="volume">音乐开关</button> <button id="cameraOption">'+story.cameraLabel()+' · 切换</button> <button id="again">返回标题</button>'
+ $('book').innerHTML=history?'<h2>琼华战报</h2>'+game.log.map(l=>'<div>'+l+'</div>').join(''):'<h2>琼华终战 · 战法</h2><p>当前目标　'+game.objective+'。探路时点击头像主控，右键分队。踏入红色区域或出招开战。每回合获得 <b>4 AP</b>，除走位和近击外每招限用一次，点地走位，点敌近击。选招后再点目标。按头像查看角色，点战法可切换材质或托管。金条为物甲，青条为法甲。背刺 +50%，高地远攻 +25%。</p><p>按 <b>I</b> 打开背包，选中学习者，右键书册选择「学习技能」，自动扣除仙灵点。按 <b>K</b> 管理出战招式。</p><p>水面接雷可传导，破法甲后麻痹。水遇寒气结冰，油遇火蔓延，火遇水生雾遮断视线。范围法术可波及同伴。敌人每轮能借机攻击一次。</p><p>左键拖动转镜，右键拖动平移，滚轮缩放。点头像近看。1–0 与 − 选招，右键或 Esc 取消，空格结束回合，R 全景，F 近景。按住 Alt 查看全部血条，点击小地图定位。原速下出手时镜头自动跟随。</p><button id="follow">'+(followAttacks?'关闭出手跟随':'开启出手跟随')+'</button> <button id="mat">'+(enhanced?'切换原材质':'切换增强材质')+'</button> <button id="auto">'+(auto?'停止托管':'自动对战')+'</button> <button id="pace">速度 ×'+pace+'</button> <button id="volume">音乐开关</button> <button id="cameraOption">'+story.cameraLabel()+' · 切换</button> <button id="again">返回标题</button>'
  if(!history){
   $('cameraOption').onclick=story.switchCamera
   $('volume').onclick=()=>{story.toggleMusic();$('volume').textContent=story.theme.muted?'开启音乐':'静音'}
@@ -888,6 +888,8 @@ function inputs(){
   const portrait=camera.aspect<.9
   resize()
   if(focusId<0&&portrait!==(camera.aspect<.9))home()
+  // Resizing clears the canvas while the inventory suspends the simulation.
+  if(paused&&$('titleScreen').hidden)renderer.render(scene,camera)
  })
 }
 function update(dt){

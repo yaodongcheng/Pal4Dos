@@ -3,6 +3,7 @@ import {createGridPlanner,smoothRoute} from '@astra/engine/navigation'
 import {createMeshQuery} from '@astra/engine/mesh-query'
 import {createSurface} from '@astra/engine/elements'
 import {prepare,register,items} from './party.mjs'
+import {bookId} from './party.mjs'
 import {setupGrowth,grant} from './growth.mjs'
 
 export const W=45,H=33, dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
@@ -143,6 +144,7 @@ export class Battle{
   this.units[0].acted=true
   this.gold=1200
   this.loot={bag:[{key:'key',n:1},{key:'fruit',n:4},{key:'coat',n:1},{key:'page',n:3},{key:'herb',n:5},{key:'tonic',n:3},{key:'dew',n:3},{key:'gold',n:100}]}
+  if(growth==='qionghua')this.loot.bag.push({key:bookId('5001'),n:1},{key:bookId('5019'),n:1})
   this.round=1;this.index=0;this.log=[];this.result='';this.events=[]
   this.surface=createSurface(W,H)
   cells.forEach(({x,z},i)=>{if(this.ford(x,z))this.surface.set(i,S.water)})

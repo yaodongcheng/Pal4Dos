@@ -6,7 +6,8 @@ import {allocate,craft,remember,transfer,wear,entries,items,texts,study,changeRa
 import {readFileSync} from 'node:fs'
 
 test('inventory and command sprites match the painted atlas bounds',()=>{
- const ids=Object.values(items).map(item=>item[1])
+ const ids=Object.values(items).filter(item=>item[2]!==5).map(item=>item[1])
+ assert.equal(Object.values(items).filter(item=>item[2]===5).length,30)
  assert.deepEqual([...ids].sort((a,b)=>a-b),Array.from({length:12},(_,i)=>i))
  for(const [sheet,count] of [['items',12],['commands',9],['silver',16]]){
   const png=readFileSync(new URL('../assets/battle/'+sheet+'.png',import.meta.url))
@@ -82,7 +83,7 @@ test('schools cost independent points and only uncommitted ranks can be refunded
  assert.ok(!changeRank(u,0,-1))
  assert.ok(remember(u,'5002'))
  assert.equal(b.books['5002'],3)
- b.books.ice=0
+ for(const v of b.units)v.bag=v.bag.filter(s=>s.key!=='book:ice')
  assert.ok(study(b,u,'ice').error)
  assert.ok(!u.known.includes('ice'))
 })
@@ -162,4 +163,65 @@ test('special requirements, escape and non-transferable cooldowns',()=>{
  b.index=2;b.gold=0
  assert.ok(b.plan('5510',v,v).error)
  assert.ok(!b.apply('5509',b.actor,b.actor).error);assert.equal(b.result,'撤离')
+})
+
+test('Qionghua stores actual tomes in bags and the coffer, only the selected reader learns',()=>{
+ const g=new Battle({growth:'qionghua',chapter:true,explore:true})
+ const [a,b]=g.units.filter(x=>!x.enemy)
+ assert.equal(Object.values(g.books).reduce((n,t)=>n+t,0),5)
+ assert.deepEqual(g.loot.bag.filter(x=>x.key.startsWith('book:')).map(x=>x.key),['book:5001','book:5019'])
+ const ice=a.bag.find(x=>x.key==='book:ice')
+ assert.equal(b.spirit,10)
+ assert.equal(changeRank(b,0,1),false)
+ g.explore=false
+ assert.ok(study(g,b,'ice',a,ice).error)
+ g.explore=true
+ assert.equal(g.books.ice,1)
+ assert.ok(transfer(a,b,ice,1))
+ assert.ok(study(g,b,'ice',a,ice).error)
+ assert.equal(g.books.ice,1)
+ assert.ok(study(g,b,'ice',b,b.bag.find(x=>x.key==='book:ice')).equipped)
+ assert.equal(g.books.ice,0)
+ assert.equal(b.spirit,5)
+ assert.ok(!a.known.includes('ice')&&b.known.includes('ice'))
+ const rain=g.loot.bag.find(x=>x.key==='book:5001')
+ assert.ok(transfer(g.loot,a,rain,1))
+ assert.equal(g.books['5001'],1)
+ assert.match(study(g,a,'5001').error,/水系尚差 5 点/)
+ assert.equal(a.spirit,10)
+ assert.ok(study(g,b,'5001',a,a.bag.find(x=>x.key==='book:5001')).equipped)
+ assert.equal(g.books['5001'],0)
+ assert.equal(b.spirit,0)
+ assert.match(study(g,b,'fire').error,/还差 5 仙灵点/)
+ assert.equal(g.books.fire,1)
+})
+
+test('original costs and prerequisites cover all five schools without cross-credit',()=>{
+ for(let i=0;i<5;i++){
+  const g=new Battle({growth:'qionghua',chapter:true,explore:true}),u=g.actor
+  const series=entries.filter(e=>e.kind==='Magic'&&e.source.element===i).sort((a,b)=>a.id-b.id)
+  u.spirit=36
+  for(const e of series.slice(1))u.bag.push({key:'book:'+e.key,n:1})
+  assert.match(study(g,u,series[2].key).error,/尚差 10 点/)
+  if(series[2].source.parent)assert.match(study(g,u,series[2].key).error,/需先学会/)
+  for(const e of series){
+   const before=u.spirit
+   assert.equal(study(g,u,e.key).error,undefined)
+   assert.equal(u.spirit,before-e.source.points)
+   assert.equal(g.books[e.key],0)
+  }
+  assert.equal(u.spirit,0)
+ }
+})
+test('full memory still learns once, duplicate copies survive and elemental costs stay separate',()=>{
+ const g=new Battle({growth:'qionghua',chapter:true,explore:true}),u=g.actor
+ u.capacity=u.memory.length
+ u.bag.push({key:'book:5001',n:1})
+ u.bag.find(s=>s.key==='book:fire').n=2
+ assert.equal(study(g,u,'fire').equipped,false)
+ assert.equal(study(g,u,'fire').error,'已学会')
+ assert.equal(g.books.fire,1)
+ assert.equal(u.spirit,5)
+ assert.ok(u.known.includes('fire')&&!u.bar.includes('fire'))
+ assert.match(study(g,u,'5001').error,/水系尚差 5 点/)
 })

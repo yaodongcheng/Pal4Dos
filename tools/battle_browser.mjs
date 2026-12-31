@@ -96,7 +96,12 @@ try{
  await page.waitForFunction(()=>battleView.game.index===2&&!battleView.state.busy,null,{timeout:55000})
  await page.click('#help');await page.click('#pace');await page.click('#pace');await page.click('#close')
  await page.keyboard.press('i')
- for(const code of ['cat/5','invest/1','book/fire','learn/fire'])await page.locator('[data-do="'+code+'"]').click()
+ // Direct battle fixture starts after preparation. Seed the loadout before testing fire.
+ await page.evaluate(async()=>{
+  const b=battleView.game,{study}=await import(window.localBattle['party.mjs'])
+  const before=b.explore
+  try{b.explore=true;if(!study(b,b.actor,'fire').equipped)throw Error('Missing fire book')}finally{b.explore=before}
+ })
  assert.equal(await page.evaluate(()=>battleView.game.actor.known.includes('fire')),true)
  await page.keyboard.press('Escape')
  await page.locator('#skills [data-key="fire"]').click()

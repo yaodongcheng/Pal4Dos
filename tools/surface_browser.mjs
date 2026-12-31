@@ -60,9 +60,10 @@ try{
  })
  await settle();await shot('surface-mix')
  await p.evaluate(async()=>{
-  const b=battleView.game,{changeRank,study}=await import(window.localBattle['party.mjs'])
-  changeRank(b.actor,1,1)
+  const b=battleView.game,{study}=await import(window.localBattle['party.mjs'])
+  const before=b.explore;b.explore=true
   if(!study(b,b.actor,'fire').equipped)throw Error('Missing fire book')
+  b.explore=before
  })
  await p.keyboard.press('9');await settle()
  assert.equal(await p.evaluate(()=>battleView.state.selected),'fire')

@@ -16,7 +16,7 @@ def pack(folder: Path):
               'three/build/three.core.js','three/examples/jsm/utils/BufferGeometryUtils.js',
               'three/examples/jsm/utils/SkeletonUtils.js','three/examples/jsm/loaders/GLTFLoader.js'}
     required.update(v.removeprefix('./') for v in names.values())
-    required.update(['party.mjs','growth.mjs','windows.mjs','HERO-SKILLS.json','items.png'])
+    required.update(['party.mjs','learning.mjs','growth.mjs','windows.mjs','HERO-SKILLS.json','items.png'])
     required.update(['walnut.png','paper.png','clasp.png','compass.png','silver.png','vitals.svg','target.svg'])
     required.update(['summit.mjs','m19.mjs','chapter.mjs','casting.mjs','skill-pack.json','skill-plans.json'])
     required.update(k+'.mjs' for k in ('fx','fx-kind','shots','pal4-frame','stunts','sound','direction','assets'))

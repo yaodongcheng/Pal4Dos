@@ -23,7 +23,7 @@
 .silkBook,.codex{background-size:100% 1220px}
 .silkPanel,.coffer{background:linear-gradient(#0f0a0b2b,#160f0e66),var(--walnut) center 64%/133% auto;box-shadow:var(--ridge)}
 .silkPanel:after,.coffer:after{content:'';position:absolute;inset:0;pointer-events:none;border-image:var(--clasp) 110 / 26px}
-.silkPanel.academy{background:var(--walnut) top/100% 118%}
+
 .panelHeading,.tabHeader,.sectionTitle,.bags h3,.nameRail,.controlRail,.headline{text-align:center;display:grid;align-items:center;color:#f8eee1;text-shadow:0 2px 2px #000,1px 0 2px #000;font:24px var(--brush)}
 .panelHeading{font:17px 'Microsoft YaHei';color:#fff9ec;letter-spacing:.05em}
 .nameRail,.controlRail{background:#0f0c0c;box-shadow:inset 0 1px #765e4b,inset 0 -1px #675247,inset 0 0 10px black}
@@ -55,46 +55,22 @@
 .noneLearned{text-align:center}
 .memoryCount{text-align:right;font:21px/38px 'Microsoft YaHei'}
 .note{font-size:20px}
-#desk .parchment .studyLink{height:46px;width:220px;color:#fddca2;font:22px var(--brush)}
-#desk .academy .plainSeal{color:#fce6bc}
-.academy{padding:35px 54px;color:#faefd4}
-.academy header,.academy nav,.academy nav button,.schoolSummary,.discipline>div{display:flex;align-items:center}
-.academy header{height:139px;border-bottom:1px solid var(--edge);gap:38px;font:39px var(--brush);color:#f5d18e}
-.academy header small{display:block;color:#dcceb1;font:19px/1.9 'Microsoft YaHei'}
-.academy nav{gap:14px}
-#desk .academy nav button{height:90px;width:172px;background:var(--plank);box-shadow:var(--ridge);position:relative;padding:5px;font-size:23px;gap:5px}
-#desk .academy nav .selected{outline:2px solid #f3ce90;background:linear-gradient(115deg,#0e0809,#61172a);color:#ffe4ad}
-.academy .face{width:65px}
-.academy nav button:after{content:'';position:absolute;inset:3px auto 3px 3px;width:69px;background:var(--clasp) center/100% 100%}
-.academy header>div{width:192px;flex-shrink:0}
-.academy nav small{font-size:17px}
-.schoolSummary{height:82px;gap:35px;font-size:22px}
-.schoolSummary b{font:27px var(--brush);color:#a6f1d8}
-.volumes{width:846px}
-.volumes section{display:grid;grid-template-columns:157px repeat(6,1fr);gap:5px;height:141px;align-items:center;border-bottom:1px solid #dbc4883d;background:linear-gradient(90deg,#1e1616b5,#150e0f6b),var(--silk) 50% 42%/cover;box-shadow:inset 0 0 28px #090607}
-.discipline{padding:7px;color:#fff1cb}
-.discipline .art{display:inline-block;width:43px;height:43px;margin:0 9px 0 14px;vertical-align:middle;border:1px solid var(--element)}
-.discipline b{font:25px var(--brush)}
-.discipline>div{justify-content:space-between;margin-top:11px;font:20px Georgia}
-#desk .discipline button{width:40px;height:38px;color:#f3d69c;background:var(--iron);box-shadow:var(--ridge);font:24px Arial}
-#desk .discipline button:disabled{opacity:.42}
-#desk .volume{height:128px;font:20px/1.4 'Microsoft YaHei';border:1px solid transparent}
-#desk .volume[aria-pressed=true]{background:linear-gradient(90deg,#1a0d0fe8,#682635dd,#1a0d0fe8);border-color:#c5a272;box-shadow:var(--ridge)}
-.volume .sigil{width:65px;height:65px;margin:3px auto}
-.volume small{display:block;font-size:17px;color:#edcd8c}
-.volume.sealed:not([aria-pressed=true]) .sigil{filter:saturate(.48) brightness(.73)}
-.volume.sealed small{color:#c4beb0}
-.volume.studied small{color:#9effd5}
-.academy aside{position:absolute;top:209px;right:53px;width:355px;height:742px;padding:42px 22px 22px;text-align:center;background:var(--paper) 7% 50%/240% 100%;color:#261b12;box-shadow:inset 0 0 44px #3c1c0fb0;outline:1px solid #8051386e;outline-offset:-12px;font:21px/1.65 'Microsoft YaHei'}
-.scrollArt{width:142px;height:142px;margin:auto;box-shadow:0 0 36px color-mix(in srgb,var(--element) 32%,transparent)}
-.academy h2{margin:23px 0 10px;color:#692418;font:37px var(--brush)}
-.requirement{color:#4f3825}
-.academy aside p{height:154px;text-align:left;padding:19px 7px;border-block:1px solid var(--edge);margin:22px 0}
-.academy aside b{color:#10596a;font-weight:400}
-.bookFacts{color:#3c271d;font-size:20px;line-height:1.8}
-#desk .academy .learn{width:274px;height:58px;font:27px var(--brush);margin:21px auto 13px;display:block;color:#ffe4a7;background:var(--enamel) center/100% 295% no-repeat;box-shadow:none;border:0}
-#desk .academy .learn:disabled{filter:grayscale(1);color:#d9d1c2}
-.academy aside small{color:#593821;font-size:18px}
+#desk .bookMenu{z-index:30;padding:7px 4px;background:#080708f7;box-shadow:0 4px 13px #000b;border:1px solid #80674c}
+#desk .bookMenu button{display:block;text-align:left;color:#f0dfc0;width:100%;height:38px;padding-left:20px;font:20px var(--brush)}
+#desk .bookMenu button:hover:not(:disabled){background:var(--plank);color:#ffe197}
+#desk .bookMenu button:disabled{color:#948b82}
+.tome{display:block;position:relative;width:78%;height:86%;margin:auto;transform:rotate(11deg);border:2px solid #b69862;border-left:5px ridge #95764f;background:var(--walnut);box-shadow:0 3px #d8bb86,1px 5px #261a14,inset 0 0 0 1px #392715}
+.tome .sigil{width:86%;height:74%;margin:12% auto;padding:0;display:block;outline:1px solid #b49560;background:#120f11;clip-path:none}
+.tome .sigil .art{mix-blend-mode:normal}
+.bookMenu small{float:right;font:16px var(--brush);color:#d5b982;margin-right:14px}
+.learnBlock{padding:5px 12px;color:#ec9d79;font:16px/1.45 'Microsoft YaHei';border-top:1px solid #80674c}
+#tooltip .bookSpell{display:flex;align-items:center;gap:14px;border-top:1px solid #ae906866;margin-top:8px;padding-top:12px;color:#c9b9a0;font-size:.92em}
+#tooltip .bookSpell b{font:22px var(--brush);color:#f8e8cf}
+#tooltip .studyFacts{white-space:pre-line;margin-top:10px;border-top:1px solid #ae906866;padding-top:10px}
+#tooltip .unavailable{color:#ff9c80}#tooltip .available{color:#a7e3bf}
+#desk .parchment .sigil{width:24px;height:24px;display:inline-block;vertical-align:middle;padding:0;margin-right:7px}
+#desk .parchment .sigil .art{margin:0}
+@media(max-height:600px){#tooltip:has(.bookSpell){font-size:12px;line-height:1.35}#tooltip:has(.bookSpell) section{padding:5px 0;margin:6px 0}}
 .passive{display:flex;align-items:center;gap:14px;margin-top:13px}
 .passive .sigil{width:60px;height:60px;--tint:#ce943c}
 #desk .empty{border:2px solid #76615199;background:#2e1f0d14;color:#74573766;display:grid;place-items:center;font-size:25px}
