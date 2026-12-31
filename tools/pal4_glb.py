@@ -279,6 +279,7 @@ def export_actor_glb(
     output_path: str | Path,
     *,
     animation_names: Sequence[str] | None = None,
+    preview_notes: list[str] | None = None,
 ) -> ExportStats:
     """Write one preview GLB and return data for the preview UI."""
     actor_directory = Path(actor_directory)
@@ -300,9 +301,15 @@ def export_actor_glb(
     doc = builder.doc
     frame_count = len(actor.frame_parents)
     for index, name in enumerate(actor.frame_names):
-        translation, rotation, scale = decompose_frame_matrix(
-            actor.frame_locals[index]
-        )
+        try:
+            translation, rotation, scale = decompose_frame_matrix(actor.frame_locals[index])
+        except ValueError:
+            if preview_notes is None or index not in actor.hierarchy or not selected_animations:
+                raise
+            # A glTF node animated with TRS cannot store a sheared rest matrix.
+            key = next(iter(selected_animations.values())).tracks[actor.hierarchy.index(index)][0]
+            translation, rotation, scale = list(key.translation), list(key.rotation), [1,1,1]
+            preview_notes.append(f"{name} 以首帧替代带剪切的静止姿势")
         node: dict = {"name": name or f"frame_{index}"}
         if max(abs(value) for value in translation) > 1e-8:
             node["translation"] = translation
@@ -347,7 +354,17 @@ def export_actor_glb(
     texture_to_index: dict[str, int] = {}
     textures_alpha: dict[str, bool] = {}
     for texture_name in visible_textures:
-        png_bytes, has_alpha = _texture_png(actor_directory, texture_name)
+        try:
+            png_bytes, has_alpha = _texture_png(actor_directory, texture_name)
+        except FileNotFoundError:
+            if preview_notes is None:
+                raise
+            shared = [p for p in actor_directory.parent.glob('*/*') if p.stem.lower()==texture_name.lower() and p.suffix.lower() in ('.dds','.png')]
+            if len(shared)!=1:
+                preview_notes.append(f"缺少贴图 {texture_name}，使用材质底色")
+                continue
+            preview_notes.append(f"{texture_name} 使用同名贴图 {shared[0].parent.name}")
+            png_bytes, has_alpha = _texture_png(shared[0].parent, texture_name)
         textures_alpha[texture_name] = has_alpha
         image_index = builder.add_image_png(texture_name, png_bytes)
         doc["textures"].append({"name": texture_name, "source": image_index, "sampler": 0})
@@ -369,7 +386,7 @@ def export_actor_glb(
             "pbrMetallicRoughness": pbr,
             "doubleSided": True,
         }
-        if material.texture:
+        if material.texture in texture_to_index:
             pbr["baseColorTexture"] = {"index": texture_to_index[material.texture]}
             # For preview, keep alpha cut-out stable on the many hair/skin sheets.
             if textures_alpha.get(material.texture):
@@ -388,10 +405,6 @@ def export_actor_glb(
     if first_skin.bone_count != len(actor.hierarchy):
         raise ValueError("skin bone count does not match HAnim hierarchy")
     inverse = np.asarray(first_skin.inverse_bind, dtype=np.float32)
-    for geometry_index in visible_geometries:
-        other = actor.geometries[geometry_index].skin
-        if other is not None and not np.array_equal(np.asarray(other.inverse_bind, dtype=np.float32), inverse):
-            raise ValueError("per-geometry inverse bind differs; exporter needs per-skin output")
     inverse_accessor = builder.add_accessor(inverse, _FLOAT, "MAT4")
     doc["skins"].append(
         {
@@ -402,9 +415,19 @@ def export_actor_glb(
         }
     )
 
+    skins = {inverse.tobytes(): 0}
     for geometry_index in visible_geometries:
         geometry = actor.geometries[geometry_index]
         draw_groups = [draw for draw in actor.draws if draw.geometry_index == geometry_index]
+        skin_id = None
+        if geometry.skin is not None:
+            inv = np.asarray(geometry.skin.inverse_bind, dtype=np.float32)
+            if inv.shape != inverse.shape:
+                raise ValueError("inconsistent inverse bind count")
+            if inv.tobytes() not in skins:
+                skins[inv.tobytes()] = len(doc["skins"])
+                doc["skins"].append(dict(doc["skins"][0],inverseBindMatrices=builder.add_accessor(inv,_FLOAT,"MAT4")))
+            skin_id = skins[inv.tobytes()]
         attributes: dict = {}
         position = np.asarray(geometry.points, dtype=np.float32)
         attributes["POSITION"] = builder.add_accessor(
@@ -424,16 +447,11 @@ def export_actor_glb(
             attributes["TEXCOORD_0"] = builder.add_accessor(
                 uvs, _FLOAT, "VEC2", target=_ARRAY_BUFFER
             )
-        if geometry.skin is None:
-            raise ValueError(f"visible geometry {geometry_index} has no skin")
-        joints = np.asarray(geometry.skin.indices, dtype=np.uint16).reshape((-1, 4))
-        weights = np.asarray(geometry.skin.weights, dtype=np.float32).reshape((-1, 4))
-        attributes["JOINTS_0"] = builder.add_accessor(
-            joints, _UNSIGNED_SHORT, "VEC4", target=_ARRAY_BUFFER
-        )
-        attributes["WEIGHTS_0"] = builder.add_accessor(
-            weights, _FLOAT, "VEC4", target=_ARRAY_BUFFER
-        )
+        if geometry.skin is not None:
+            joints = np.asarray(geometry.skin.indices, dtype=np.uint16).reshape((-1, 4))
+            weights = np.asarray(geometry.skin.weights, dtype=np.float32).reshape((-1, 4))
+            attributes["JOINTS_0"] = builder.add_accessor(joints, _UNSIGNED_SHORT, "VEC4", target=_ARRAY_BUFFER)
+            attributes["WEIGHTS_0"] = builder.add_accessor(weights, _FLOAT, "VEC4", target=_ARRAY_BUFFER)
 
         primitives: list[dict] = []
         for draw in draw_groups:
@@ -469,10 +487,14 @@ def export_actor_glb(
             {
                 "name": f"{model}_mesh_{geometry_index:03d}",
                 "mesh": len(doc["meshes"]) - 1,
-                "skin": 0,
             }
         )
-        doc["scenes"][0]["nodes"].append(node_index)
+        if skin_id is None:
+            frame = actor.atomics[draw_groups[0].atomic_index].frame
+            doc["nodes"][frame].setdefault("children", []).append(node_index)
+        else:
+            doc["nodes"][node_index]["skin"] = skin_id
+            doc["scenes"][0]["nodes"].append(node_index)
 
     # Animations: one rotation and one translation channel for each HAnim joint.
     for clip_name, clip in selected_animations.items():

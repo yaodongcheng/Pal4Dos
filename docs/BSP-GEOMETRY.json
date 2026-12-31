@@ -1,0 +1,1542 @@
+{
+ "schema": "pal4dos-bsp-geometry-validation-v1",
+ "bsp_count": 254,
+ "triangles": 3232906,
+ "grouped_vertices": 5139949,
+ "material_groups": 33843,
+ "uv0_group_arrays_checked": 33843,
+ "uv0_length_mismatches": 0,
+ "uv0_nonfinite_groups": 23,
+ "uv0_all_zero_groups": 123,
+ "uv1_group_arrays_checked": 33843,
+ "uv1_length_mismatches": 0,
+ "uv1_nonfinite_groups": 0,
+ "uv1_all_zero_groups": 3343,
+ "errors": [],
+ "records": [
+  {
+   "path": "combatworld/m01/M01/M01.bsp",
+   "triangles": 3041,
+   "grouped_vertices": 4668,
+   "material_groups": 92
+  },
+  {
+   "path": "combatworld/m02a/M02A/M02A.bsp",
+   "triangles": 4720,
+   "grouped_vertices": 7566,
+   "material_groups": 97
+  },
+  {
+   "path": "combatworld/m02c/M02C/M02C.bsp",
+   "triangles": 2042,
+   "grouped_vertices": 3217,
+   "material_groups": 54
+  },
+  {
+   "path": "combatworld/m03a/M03A/M03A.bsp",
+   "triangles": 2410,
+   "grouped_vertices": 3693,
+   "material_groups": 11
+  },
+  {
+   "path": "combatworld/m03b/M03B/M03B.bsp",
+   "triangles": 2410,
+   "grouped_vertices": 3693,
+   "material_groups": 11
+  },
+  {
+   "path": "combatworld/m03c/M03C/M03C.bsp",
+   "triangles": 11870,
+   "grouped_vertices": 18285,
+   "material_groups": 23
+  },
+  {
+   "path": "combatworld/m04/M04/M04.bsp",
+   "triangles": 830,
+   "grouped_vertices": 1221,
+   "material_groups": 16
+  },
+  {
+   "path": "combatworld/m05/M05/M05.bsp",
+   "triangles": 3512,
+   "grouped_vertices": 5397,
+   "material_groups": 46
+  },
+  {
+   "path": "combatworld/m06/M06/M06.bsp",
+   "triangles": 6733,
+   "grouped_vertices": 11230,
+   "material_groups": 173
+  },
+  {
+   "path": "combatworld/m07a/M07A/M07A.bsp",
+   "triangles": 5753,
+   "grouped_vertices": 8221,
+   "material_groups": 170
+  },
+  {
+   "path": "combatworld/m07b/M07B/M07B.bsp",
+   "triangles": 2052,
+   "grouped_vertices": 3464,
+   "material_groups": 104
+  },
+  {
+   "path": "combatworld/m07c/M07C/M07C.bsp",
+   "triangles": 4692,
+   "grouped_vertices": 7483,
+   "material_groups": 14
+  },
+  {
+   "path": "combatworld/m07d/M07D/M07D.bsp",
+   "triangles": 2400,
+   "grouped_vertices": 4392,
+   "material_groups": 165
+  },
+  {
+   "path": "combatworld/m07d/M07D/M07D_floor.bsp",
+   "triangles": 48,
+   "grouped_vertices": 96,
+   "material_groups": 3
+  },
+  {
+   "path": "combatworld/m08/M08/M08.bsp",
+   "triangles": 17674,
+   "grouped_vertices": 32070,
+   "material_groups": 795
+  },
+  {
+   "path": "combatworld/m09a/M09A/M09A.bsp",
+   "triangles": 1215,
+   "grouped_vertices": 1724,
+   "material_groups": 12
+  },
+  {
+   "path": "combatworld/m09b/M09B/M09B.bsp",
+   "triangles": 770,
+   "grouped_vertices": 1155,
+   "material_groups": 18
+  },
+  {
+   "path": "combatworld/m09c/M09C/M09C.bsp",
+   "triangles": 1981,
+   "grouped_vertices": 3779,
+   "material_groups": 17
+  },
+  {
+   "path": "combatworld/m10a/M10A/M10A.bsp",
+   "triangles": 8504,
+   "grouped_vertices": 12754,
+   "material_groups": 13
+  },
+  {
+   "path": "combatworld/m10c/M10C/M10C.bsp",
+   "triangles": 20000,
+   "grouped_vertices": 34171,
+   "material_groups": 27
+  },
+  {
+   "path": "combatworld/m11/M11/M11.bsp",
+   "triangles": 12988,
+   "grouped_vertices": 20408,
+   "material_groups": 101
+  },
+  {
+   "path": "combatworld/m12/M12/M12.bsp",
+   "triangles": 1437,
+   "grouped_vertices": 1979,
+   "material_groups": 45
+  },
+  {
+   "path": "combatworld/m13a/M13A/M13A.bsp",
+   "triangles": 2536,
+   "grouped_vertices": 4296,
+   "material_groups": 16
+  },
+  {
+   "path": "combatworld/m13b/M13B/M13B.bsp",
+   "triangles": 4225,
+   "grouped_vertices": 6655,
+   "material_groups": 12
+  },
+  {
+   "path": "combatworld/m14/M14/M14.bsp",
+   "triangles": 2827,
+   "grouped_vertices": 4362,
+   "material_groups": 21
+  },
+  {
+   "path": "combatworld/m15a/M15A/M15A.bsp",
+   "triangles": 3418,
+   "grouped_vertices": 5087,
+   "material_groups": 125
+  },
+  {
+   "path": "combatworld/m15b/M15B/M15B.bsp",
+   "triangles": 2051,
+   "grouped_vertices": 2915,
+   "material_groups": 54
+  },
+  {
+   "path": "combatworld/m15c/M15C/M15C.bsp",
+   "triangles": 1407,
+   "grouped_vertices": 1864,
+   "material_groups": 69
+  },
+  {
+   "path": "combatworld/m16/M16/M16.bsp",
+   "triangles": 12419,
+   "grouped_vertices": 18704,
+   "material_groups": 79
+  },
+  {
+   "path": "combatworld/m17a/M17A/M17A.bsp",
+   "triangles": 2898,
+   "grouped_vertices": 5170,
+   "material_groups": 30
+  },
+  {
+   "path": "combatworld/m17b/M17B/M17B.bsp",
+   "triangles": 1383,
+   "grouped_vertices": 2198,
+   "material_groups": 34
+  },
+  {
+   "path": "combatworld/m17c/M17C/M17C.bsp",
+   "triangles": 1076,
+   "grouped_vertices": 1687,
+   "material_groups": 18
+  },
+  {
+   "path": "combatworld/m17d/M17D/M17D.bsp",
+   "triangles": 1867,
+   "grouped_vertices": 2832,
+   "material_groups": 44
+  },
+  {
+   "path": "combatworld/m18/M18/M18.bsp",
+   "triangles": 23214,
+   "grouped_vertices": 35060,
+   "material_groups": 552
+  },
+  {
+   "path": "combatworld/m19a/M19A/M19A.bsp",
+   "triangles": 14743,
+   "grouped_vertices": 24195,
+   "material_groups": 52
+  },
+  {
+   "path": "combatworld/m19b/M19B/M19B.bsp",
+   "triangles": 4319,
+   "grouped_vertices": 5694,
+   "material_groups": 80
+  },
+  {
+   "path": "combatworld/m19c/M19C/M19C.bsp",
+   "triangles": 4339,
+   "grouped_vertices": 5748,
+   "material_groups": 6
+  },
+  {
+   "path": "combatworld/m20a/M20A/M20A.bsp",
+   "triangles": 6460,
+   "grouped_vertices": 9493,
+   "material_groups": 13
+  },
+  {
+   "path": "combatworld/m20b/M20B/M20B.bsp",
+   "triangles": 6460,
+   "grouped_vertices": 9193,
+   "material_groups": 13
+  },
+  {
+   "path": "combatworld/q02/Q02/Q02.bsp",
+   "triangles": 10654,
+   "grouped_vertices": 17805,
+   "material_groups": 46
+  },
+  {
+   "path": "world/m01/1/1.bsp",
+   "triangles": 14212,
+   "grouped_vertices": 21313,
+   "material_groups": 469
+  },
+  {
+   "path": "world/m01/2/2.bsp",
+   "triangles": 1750,
+   "grouped_vertices": 2340,
+   "material_groups": 68
+  },
+  {
+   "path": "world/m01/3/3.bsp",
+   "triangles": 26243,
+   "grouped_vertices": 46436,
+   "material_groups": 399
+  },
+  {
+   "path": "world/m02/1/1.bsp",
+   "triangles": 6912,
+   "grouped_vertices": 10748,
+   "material_groups": 45
+  },
+  {
+   "path": "world/m02/3/3.bsp",
+   "triangles": 7257,
+   "grouped_vertices": 13522,
+   "material_groups": 71
+  },
+  {
+   "path": "world/m03/1/1.bsp",
+   "triangles": 15869,
+   "grouped_vertices": 24381,
+   "material_groups": 65
+  },
+  {
+   "path": "world/m03/1Y/1Y.bsp",
+   "triangles": 15869,
+   "grouped_vertices": 24372,
+   "material_groups": 54
+  },
+  {
+   "path": "world/m03/3/3.bsp",
+   "triangles": 45549,
+   "grouped_vertices": 65896,
+   "material_groups": 356
+  },
+  {
+   "path": "world/m04/1/1.bsp",
+   "triangles": 46856,
+   "grouped_vertices": 77400,
+   "material_groups": 1071
+  },
+  {
+   "path": "world/m05/1/1.bsp",
+   "triangles": 58406,
+   "grouped_vertices": 91127,
+   "material_groups": 356
+  },
+  {
+   "path": "world/m06/1/1.bsp",
+   "triangles": 5125,
+   "grouped_vertices": 8836,
+   "material_groups": 20
+  },
+  {
+   "path": "world/m06/2/2.bsp",
+   "triangles": 7207,
+   "grouped_vertices": 11841,
+   "material_groups": 22
+  },
+  {
+   "path": "world/m06/3/3.bsp",
+   "triangles": 3296,
+   "grouped_vertices": 5524,
+   "material_groups": 19
+  },
+  {
+   "path": "world/m06/4/4.bsp",
+   "triangles": 3957,
+   "grouped_vertices": 6669,
+   "material_groups": 19
+  },
+  {
+   "path": "world/m07/1/1.bsp",
+   "triangles": 6816,
+   "grouped_vertices": 10093,
+   "material_groups": 57
+  },
+  {
+   "path": "world/m07/10/10.bsp",
+   "triangles": 5506,
+   "grouped_vertices": 7973,
+   "material_groups": 173
+  },
+  {
+   "path": "world/m07/11/11.bsp",
+   "triangles": 3158,
+   "grouped_vertices": 5236,
+   "material_groups": 42
+  },
+  {
+   "path": "world/m07/2/2.bsp",
+   "triangles": 15656,
+   "grouped_vertices": 23008,
+   "material_groups": 411
+  },
+  {
+   "path": "world/m07/3/3.bsp",
+   "triangles": 18555,
+   "grouped_vertices": 28882,
+   "material_groups": 280
+  },
+  {
+   "path": "world/m07/4/4.bsp",
+   "triangles": 16621,
+   "grouped_vertices": 24169,
+   "material_groups": 386
+  },
+  {
+   "path": "world/m07/5/5.bsp",
+   "triangles": 15977,
+   "grouped_vertices": 21762,
+   "material_groups": 383
+  },
+  {
+   "path": "world/m07/6/6.bsp",
+   "triangles": 1741,
+   "grouped_vertices": 3038,
+   "material_groups": 37
+  },
+  {
+   "path": "world/m07/7/7.bsp",
+   "triangles": 3282,
+   "grouped_vertices": 4889,
+   "material_groups": 8
+  },
+  {
+   "path": "world/m07/8/8.bsp",
+   "triangles": 4079,
+   "grouped_vertices": 6258,
+   "material_groups": 47
+  },
+  {
+   "path": "world/m07/9/9.bsp",
+   "triangles": 8952,
+   "grouped_vertices": 16514,
+   "material_groups": 49
+  },
+  {
+   "path": "world/m08/1/1.bsp",
+   "triangles": 19119,
+   "grouped_vertices": 31898,
+   "material_groups": 51
+  },
+  {
+   "path": "world/m08/2/2.bsp",
+   "triangles": 17128,
+   "grouped_vertices": 29887,
+   "material_groups": 28
+  },
+  {
+   "path": "world/m08/3/3.bsp",
+   "triangles": 24522,
+   "grouped_vertices": 40322,
+   "material_groups": 31
+  },
+  {
+   "path": "world/m08/4/4.bsp",
+   "triangles": 7432,
+   "grouped_vertices": 12965,
+   "material_groups": 22
+  },
+  {
+   "path": "world/m08/5/5.bsp",
+   "triangles": 7392,
+   "grouped_vertices": 12650,
+   "material_groups": 30
+  },
+  {
+   "path": "world/m09/1/1.bsp",
+   "triangles": 16565,
+   "grouped_vertices": 29812,
+   "material_groups": 392
+  },
+  {
+   "path": "world/m09/2/2.bsp",
+   "triangles": 18559,
+   "grouped_vertices": 32032,
+   "material_groups": 71
+  },
+  {
+   "path": "world/m09/3/3.bsp",
+   "triangles": 28109,
+   "grouped_vertices": 46827,
+   "material_groups": 150
+  },
+  {
+   "path": "world/m10/1/1.bsp",
+   "triangles": 42086,
+   "grouped_vertices": 58367,
+   "material_groups": 14
+  },
+  {
+   "path": "world/m10/10/10.bsp",
+   "triangles": 75977,
+   "grouped_vertices": 118908,
+   "material_groups": 47
+  },
+  {
+   "path": "world/m11/1/1.bsp",
+   "triangles": 23481,
+   "grouped_vertices": 37256,
+   "material_groups": 157
+  },
+  {
+   "path": "world/m12/1/1.bsp",
+   "triangles": 9035,
+   "grouped_vertices": 13190,
+   "material_groups": 50
+  },
+  {
+   "path": "world/m13/1/1.bsp",
+   "triangles": 17893,
+   "grouped_vertices": 30389,
+   "material_groups": 59
+  },
+  {
+   "path": "world/m14/1/1.bsp",
+   "triangles": 41087,
+   "grouped_vertices": 61339,
+   "material_groups": 90
+  },
+  {
+   "path": "world/m14/2/2.bsp",
+   "triangles": 5755,
+   "grouped_vertices": 7787,
+   "material_groups": 31
+  },
+  {
+   "path": "world/m14/3/3.bsp",
+   "triangles": 65955,
+   "grouped_vertices": 120853,
+   "material_groups": 486
+  },
+  {
+   "path": "world/m15/1/1.bsp",
+   "triangles": 42487,
+   "grouped_vertices": 66449,
+   "material_groups": 55
+  },
+  {
+   "path": "world/m15/2/2.bsp",
+   "triangles": 30796,
+   "grouped_vertices": 48463,
+   "material_groups": 667
+  },
+  {
+   "path": "world/m16/1/1.bsp",
+   "triangles": 44509,
+   "grouped_vertices": 71055,
+   "material_groups": 43
+  },
+  {
+   "path": "world/m17/1/1.bsp",
+   "triangles": 20928,
+   "grouped_vertices": 32027,
+   "material_groups": 341
+  },
+  {
+   "path": "world/m17/2/2.bsp",
+   "triangles": 6399,
+   "grouped_vertices": 10087,
+   "material_groups": 40
+  },
+  {
+   "path": "world/m17/3/3.bsp",
+   "triangles": 3139,
+   "grouped_vertices": 4639,
+   "material_groups": 13
+  },
+  {
+   "path": "world/m17/4/4.bsp",
+   "triangles": 1228,
+   "grouped_vertices": 1988,
+   "material_groups": 14
+  },
+  {
+   "path": "world/m17/5/5.bsp",
+   "triangles": 3664,
+   "grouped_vertices": 5741,
+   "material_groups": 32
+  },
+  {
+   "path": "world/m18/1/1.bsp",
+   "triangles": 48003,
+   "grouped_vertices": 70096,
+   "material_groups": 16
+  },
+  {
+   "path": "world/m19/1/1.bsp",
+   "triangles": 128233,
+   "grouped_vertices": 211877,
+   "material_groups": 1913
+  },
+  {
+   "path": "world/m19/2/2.bsp",
+   "triangles": 17972,
+   "grouped_vertices": 24289,
+   "material_groups": 194
+  },
+  {
+   "path": "world/m20/1/1.bsp",
+   "triangles": 13200,
+   "grouped_vertices": 19314,
+   "material_groups": 27
+  },
+  {
+   "path": "world/m20/1Y/1Y.bsp",
+   "triangles": 13200,
+   "grouped_vertices": 19314,
+   "material_groups": 27
+  },
+  {
+   "path": "world/q01/N01/N01.bsp",
+   "triangles": 6332,
+   "grouped_vertices": 11075,
+   "material_groups": 309
+  },
+  {
+   "path": "world/q01/N02/N02.bsp",
+   "triangles": 5982,
+   "grouped_vertices": 10474,
+   "material_groups": 305
+  },
+  {
+   "path": "world/q01/N02Y/N02Y.bsp",
+   "triangles": 5982,
+   "grouped_vertices": 10474,
+   "material_groups": 305
+  },
+  {
+   "path": "world/q01/N03/N03.bsp",
+   "triangles": 2176,
+   "grouped_vertices": 3878,
+   "material_groups": 12
+  },
+  {
+   "path": "world/q01/N03Y/N03Y.bsp",
+   "triangles": 2684,
+   "grouped_vertices": 4940,
+   "material_groups": 54
+  },
+  {
+   "path": "world/q01/Q01/Q01.bsp",
+   "triangles": 19764,
+   "grouped_vertices": 29365,
+   "material_groups": 139
+  },
+  {
+   "path": "world/q01/Q01Y/Q01Y.bsp",
+   "triangles": 19764,
+   "grouped_vertices": 29358,
+   "material_groups": 139
+  },
+  {
+   "path": "world/q02/N02/N02.bsp",
+   "triangles": 2750,
+   "grouped_vertices": 4293,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q02/N03/N03.bsp",
+   "triangles": 2887,
+   "grouped_vertices": 4602,
+   "material_groups": 15
+  },
+  {
+   "path": "world/q02/N05/N05.bsp",
+   "triangles": 5169,
+   "grouped_vertices": 8388,
+   "material_groups": 69
+  },
+  {
+   "path": "world/q02/N06/N06.bsp",
+   "triangles": 1810,
+   "grouped_vertices": 2817,
+   "material_groups": 43
+  },
+  {
+   "path": "world/q02/N07/N07.bsp",
+   "triangles": 3399,
+   "grouped_vertices": 5490,
+   "material_groups": 28
+  },
+  {
+   "path": "world/q02/N08/N08.bsp",
+   "triangles": 2390,
+   "grouped_vertices": 3434,
+   "material_groups": 44
+  },
+  {
+   "path": "world/q02/N10/N10.bsp",
+   "triangles": 3186,
+   "grouped_vertices": 5002,
+   "material_groups": 40
+  },
+  {
+   "path": "world/q02/Q02/Q02.bsp",
+   "triangles": 59384,
+   "grouped_vertices": 100568,
+   "material_groups": 785
+  },
+  {
+   "path": "world/q03/Q03S/Q03S.bsp",
+   "triangles": 68647,
+   "grouped_vertices": 113381,
+   "material_groups": 1639
+  },
+  {
+   "path": "world/q03/Q03X/Q03X.bsp",
+   "triangles": 46856,
+   "grouped_vertices": 77400,
+   "material_groups": 1071
+  },
+  {
+   "path": "world/q03/SN01/SN01.bsp",
+   "triangles": 2290,
+   "grouped_vertices": 3359,
+   "material_groups": 15
+  },
+  {
+   "path": "world/q03/SN03/SN03.bsp",
+   "triangles": 4645,
+   "grouped_vertices": 6841,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q03/SN05/SN05.bsp",
+   "triangles": 3258,
+   "grouped_vertices": 5590,
+   "material_groups": 16
+  },
+  {
+   "path": "world/q03/SN06/SN06.bsp",
+   "triangles": 7231,
+   "grouped_vertices": 11007,
+   "material_groups": 22
+  },
+  {
+   "path": "world/q03/SN07/SN07.bsp",
+   "triangles": 815,
+   "grouped_vertices": 1203,
+   "material_groups": 13
+  },
+  {
+   "path": "world/q03/SN08/SN08.bsp",
+   "triangles": 3772,
+   "grouped_vertices": 5741,
+   "material_groups": 13
+  },
+  {
+   "path": "world/q03/SN09/SN09.bsp",
+   "triangles": 2232,
+   "grouped_vertices": 3449,
+   "material_groups": 12
+  },
+  {
+   "path": "world/q03/SN10/SN10.bsp",
+   "triangles": 3217,
+   "grouped_vertices": 4804,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q03/SN11/SN11.bsp",
+   "triangles": 2362,
+   "grouped_vertices": 3587,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q03/XN01/XN01.bsp",
+   "triangles": 2938,
+   "grouped_vertices": 4582,
+   "material_groups": 84
+  },
+  {
+   "path": "world/q03/XN02/XN02.bsp",
+   "triangles": 1434,
+   "grouped_vertices": 2351,
+   "material_groups": 25
+  },
+  {
+   "path": "world/q03/XN03/XN03.bsp",
+   "triangles": 2152,
+   "grouped_vertices": 3095,
+   "material_groups": 41
+  },
+  {
+   "path": "world/q03/XN03Y/XN03Y.bsp",
+   "triangles": 2152,
+   "grouped_vertices": 3095,
+   "material_groups": 41
+  },
+  {
+   "path": "world/q03/XN03Y/XN03Y_1.bsp",
+   "triangles": 2156,
+   "grouped_vertices": 3097,
+   "material_groups": 41
+  },
+  {
+   "path": "world/q03/XN04/XN04.bsp",
+   "triangles": 4462,
+   "grouped_vertices": 6730,
+   "material_groups": 170
+  },
+  {
+   "path": "world/q03/XN04Y/XN04Y.bsp",
+   "triangles": 3593,
+   "grouped_vertices": 5371,
+   "material_groups": 16
+  },
+  {
+   "path": "world/q03/XN05/XN05.bsp",
+   "triangles": 2875,
+   "grouped_vertices": 4600,
+   "material_groups": 111
+  },
+  {
+   "path": "world/q03/XN06/XN06.bsp",
+   "triangles": 3862,
+   "grouped_vertices": 5982,
+   "material_groups": 127
+  },
+  {
+   "path": "world/q03/XN07/XN07.bsp",
+   "triangles": 6062,
+   "grouped_vertices": 9371,
+   "material_groups": 28
+  },
+  {
+   "path": "world/q03/XN08/XN08.bsp",
+   "triangles": 3401,
+   "grouped_vertices": 5120,
+   "material_groups": 77
+  },
+  {
+   "path": "world/q03/XN09/XN09.bsp",
+   "triangles": 4737,
+   "grouped_vertices": 7413,
+   "material_groups": 93
+  },
+  {
+   "path": "world/q04/CN01/CN01.bsp",
+   "triangles": 3801,
+   "grouped_vertices": 5904,
+   "material_groups": 78
+  },
+  {
+   "path": "world/q04/CN01Y/CN01Y.bsp",
+   "triangles": 3800,
+   "grouped_vertices": 5901,
+   "material_groups": 78
+  },
+  {
+   "path": "world/q04/CN02/CN02.bsp",
+   "triangles": 3856,
+   "grouped_vertices": 6166,
+   "material_groups": 11
+  },
+  {
+   "path": "world/q04/CN03/CN03.bsp",
+   "triangles": 9100,
+   "grouped_vertices": 14600,
+   "material_groups": 144
+  },
+  {
+   "path": "world/q04/CN03Y/CN03Y.bsp",
+   "triangles": 9112,
+   "grouped_vertices": 14636,
+   "material_groups": 144
+  },
+  {
+   "path": "world/q04/CN04/CN04.bsp",
+   "triangles": 1273,
+   "grouped_vertices": 2048,
+   "material_groups": 25
+  },
+  {
+   "path": "world/q04/CN04Y/CN04Y.bsp",
+   "triangles": 1273,
+   "grouped_vertices": 2048,
+   "material_groups": 25
+  },
+  {
+   "path": "world/q04/CN05/CN05.bsp",
+   "triangles": 3118,
+   "grouped_vertices": 4972,
+   "material_groups": 63
+  },
+  {
+   "path": "world/q04/CN05Y/CN05Y.bsp",
+   "triangles": 3060,
+   "grouped_vertices": 4921,
+   "material_groups": 63
+  },
+  {
+   "path": "world/q04/CN06/CN06.bsp",
+   "triangles": 9204,
+   "grouped_vertices": 14564,
+   "material_groups": 169
+  },
+  {
+   "path": "world/q04/CN07/CN07.bsp",
+   "triangles": 3043,
+   "grouped_vertices": 5235,
+   "material_groups": 98
+  },
+  {
+   "path": "world/q04/CN08/CN08.bsp",
+   "triangles": 3973,
+   "grouped_vertices": 5904,
+   "material_groups": 28
+  },
+  {
+   "path": "world/q04/CN08Y/CN08Y.bsp",
+   "triangles": 3973,
+   "grouped_vertices": 5904,
+   "material_groups": 28
+  },
+  {
+   "path": "world/q04/CN09/CN09.bsp",
+   "triangles": 3713,
+   "grouped_vertices": 5824,
+   "material_groups": 25
+  },
+  {
+   "path": "world/q04/CN09Y/CN09Y.bsp",
+   "triangles": 3713,
+   "grouped_vertices": 5824,
+   "material_groups": 25
+  },
+  {
+   "path": "world/q04/CN101/CN101.bsp",
+   "triangles": 3135,
+   "grouped_vertices": 5410,
+   "material_groups": 36
+  },
+  {
+   "path": "world/q04/CN102/CN102.bsp",
+   "triangles": 1666,
+   "grouped_vertices": 2882,
+   "material_groups": 24
+  },
+  {
+   "path": "world/q04/CN11/CN11.bsp",
+   "triangles": 9288,
+   "grouped_vertices": 13602,
+   "material_groups": 22
+  },
+  {
+   "path": "world/q04/CN11Y/CN11Y.bsp",
+   "triangles": 9288,
+   "grouped_vertices": 13602,
+   "material_groups": 22
+  },
+  {
+   "path": "world/q04/CN12/CN12.bsp",
+   "triangles": 1357,
+   "grouped_vertices": 2148,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q04/CN13/CN13.bsp",
+   "triangles": 6536,
+   "grouped_vertices": 9996,
+   "material_groups": 31
+  },
+  {
+   "path": "world/q04/CN14/CN14.bsp",
+   "triangles": 2848,
+   "grouped_vertices": 4345,
+   "material_groups": 45
+  },
+  {
+   "path": "world/q04/CN22/CN22.bsp",
+   "triangles": 6327,
+   "grouped_vertices": 9699,
+   "material_groups": 30
+  },
+  {
+   "path": "world/q04/HN01/HN01.bsp",
+   "triangles": 9126,
+   "grouped_vertices": 11161,
+   "material_groups": 29
+  },
+  {
+   "path": "world/q04/HN03/HN03.bsp",
+   "triangles": 612,
+   "grouped_vertices": 918,
+   "material_groups": 11
+  },
+  {
+   "path": "world/q04/HN04/HN04.bsp",
+   "triangles": 3750,
+   "grouped_vertices": 5734,
+   "material_groups": 49
+  },
+  {
+   "path": "world/q04/Q04C/Q04C.bsp",
+   "triangles": 85703,
+   "grouped_vertices": 145572,
+   "material_groups": 409
+  },
+  {
+   "path": "world/q04/Q04CY/Q04CY.bsp",
+   "triangles": 82088,
+   "grouped_vertices": 139284,
+   "material_groups": 394
+  },
+  {
+   "path": "world/q04/Q04H/Q04H.bsp",
+   "triangles": 32209,
+   "grouped_vertices": 52578,
+   "material_groups": 358
+  },
+  {
+   "path": "world/q04/Q04HY/Q04HY.bsp",
+   "triangles": 23328,
+   "grouped_vertices": 38334,
+   "material_groups": 202
+  },
+  {
+   "path": "world/q05/N01/N01.bsp",
+   "triangles": 1564,
+   "grouped_vertices": 2270,
+   "material_groups": 19
+  },
+  {
+   "path": "world/q05/N02/N02.bsp",
+   "triangles": 4948,
+   "grouped_vertices": 8308,
+   "material_groups": 46
+  },
+  {
+   "path": "world/q05/N03/N03.bsp",
+   "triangles": 6420,
+   "grouped_vertices": 9802,
+   "material_groups": 42
+  },
+  {
+   "path": "world/q05/N04/N04.bsp",
+   "triangles": 2945,
+   "grouped_vertices": 4456,
+   "material_groups": 24
+  },
+  {
+   "path": "world/q05/N05/N05.bsp",
+   "triangles": 969,
+   "grouped_vertices": 1548,
+   "material_groups": 29
+  },
+  {
+   "path": "world/q05/N06/N06.bsp",
+   "triangles": 1451,
+   "grouped_vertices": 2309,
+   "material_groups": 52
+  },
+  {
+   "path": "world/q05/Q05/Q05.bsp",
+   "triangles": 59848,
+   "grouped_vertices": 102418,
+   "material_groups": 864
+  },
+  {
+   "path": "world/q05/Q05P/Q05P.bsp",
+   "triangles": 59848,
+   "grouped_vertices": 102418,
+   "material_groups": 864
+  },
+  {
+   "path": "world/q06/Q06H/Q06H.bsp",
+   "triangles": 7986,
+   "grouped_vertices": 12174,
+   "material_groups": 117
+  },
+  {
+   "path": "world/q06/Q06J/Q06J.bsp",
+   "triangles": 14527,
+   "grouped_vertices": 21553,
+   "material_groups": 195
+  },
+  {
+   "path": "world/q06/Q06JH/Q06JH.bsp",
+   "triangles": 14419,
+   "grouped_vertices": 21309,
+   "material_groups": 194
+  },
+  {
+   "path": "world/q06/Q06Q/Q06Q.bsp",
+   "triangles": 107964,
+   "grouped_vertices": 192806,
+   "material_groups": 415
+  },
+  {
+   "path": "world/q06/Q06QY/Q06QY.bsp",
+   "triangles": 106997,
+   "grouped_vertices": 190262,
+   "material_groups": 412
+  },
+  {
+   "path": "world/q06/Q06S/Q06S.bsp",
+   "triangles": 1062,
+   "grouped_vertices": 1773,
+   "material_groups": 17
+  },
+  {
+   "path": "world/q06/Q06SY/Q06SY.bsp",
+   "triangles": 1062,
+   "grouped_vertices": 1773,
+   "material_groups": 17
+  },
+  {
+   "path": "world/q06/QN01/QN01.bsp",
+   "triangles": 668,
+   "grouped_vertices": 981,
+   "material_groups": 12
+  },
+  {
+   "path": "world/q06/QN02/QN02.bsp",
+   "triangles": 834,
+   "grouped_vertices": 1189,
+   "material_groups": 14
+  },
+  {
+   "path": "world/q06/QN03/QN03.bsp",
+   "triangles": 6795,
+   "grouped_vertices": 9246,
+   "material_groups": 23
+  },
+  {
+   "path": "world/q06/QN04/QN04.bsp",
+   "triangles": 2854,
+   "grouped_vertices": 4350,
+   "material_groups": 63
+  },
+  {
+   "path": "world/q06/QN05/QN05.bsp",
+   "triangles": 1415,
+   "grouped_vertices": 2307,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q06/QN05Y/QN05Y.bsp",
+   "triangles": 1415,
+   "grouped_vertices": 2307,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q06/QN06/QN06.bsp",
+   "triangles": 4117,
+   "grouped_vertices": 5765,
+   "material_groups": 26
+  },
+  {
+   "path": "world/q06/QN07/QN07.bsp",
+   "triangles": 2620,
+   "grouped_vertices": 3901,
+   "material_groups": 29
+  },
+  {
+   "path": "world/q06/QN08/QN08.bsp",
+   "triangles": 1191,
+   "grouped_vertices": 1882,
+   "material_groups": 8
+  },
+  {
+   "path": "world/q06/QN09/QN09.bsp",
+   "triangles": 1762,
+   "grouped_vertices": 2883,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q06/QN10/QN10.bsp",
+   "triangles": 6219,
+   "grouped_vertices": 9502,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q06/QN11/QN11.bsp",
+   "triangles": 3913,
+   "grouped_vertices": 6009,
+   "material_groups": 58
+  },
+  {
+   "path": "world/q06/QN11Y/QN11Y.bsp",
+   "triangles": 3913,
+   "grouped_vertices": 6009,
+   "material_groups": 58
+  },
+  {
+   "path": "world/q06/QN12/QN12.bsp",
+   "triangles": 3818,
+   "grouped_vertices": 5307,
+   "material_groups": 41
+  },
+  {
+   "path": "world/q06/QN12Y/QN12Y.bsp",
+   "triangles": 3818,
+   "grouped_vertices": 5307,
+   "material_groups": 41
+  },
+  {
+   "path": "world/q06/QN13/QN13.bsp",
+   "triangles": 4814,
+   "grouped_vertices": 6126,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q06/QN14/QN14.bsp",
+   "triangles": 4814,
+   "grouped_vertices": 6126,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q06/QN15/QN15.bsp",
+   "triangles": 4814,
+   "grouped_vertices": 6126,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q06/QN16/QN16.bsp",
+   "triangles": 4814,
+   "grouped_vertices": 6126,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q06/QN17/QN17.bsp",
+   "triangles": 4814,
+   "grouped_vertices": 6126,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q06/QN18/QN18.bsp",
+   "triangles": 3126,
+   "grouped_vertices": 3228,
+   "material_groups": 15
+  },
+  {
+   "path": "world/q06/QN19/QN19.bsp",
+   "triangles": 5081,
+   "grouped_vertices": 6937,
+   "material_groups": 78
+  },
+  {
+   "path": "world/q06/QN20/QN20.bsp",
+   "triangles": 3142,
+   "grouped_vertices": 4973,
+   "material_groups": 21
+  },
+  {
+   "path": "world/q06/QN21/QN21.bsp",
+   "triangles": 10797,
+   "grouped_vertices": 15291,
+   "material_groups": 100
+  },
+  {
+   "path": "world/q06/QN22/QN22.bsp",
+   "triangles": 4009,
+   "grouped_vertices": 5761,
+   "material_groups": 25
+  },
+  {
+   "path": "world/q07/N02/N02.bsp",
+   "triangles": 1194,
+   "grouped_vertices": 1951,
+   "material_groups": 43
+  },
+  {
+   "path": "world/q07/N03/N03.bsp",
+   "triangles": 769,
+   "grouped_vertices": 1210,
+   "material_groups": 33
+  },
+  {
+   "path": "world/q07/Q07/Q07.bsp",
+   "triangles": 46913,
+   "grouped_vertices": 73818,
+   "material_groups": 709
+  },
+  {
+   "path": "world/q08/Q08/Q08.bsp",
+   "triangles": 31530,
+   "grouped_vertices": 37098,
+   "material_groups": 47
+  },
+  {
+   "path": "world/q09/N01/N01.bsp",
+   "triangles": 3425,
+   "grouped_vertices": 5593,
+   "material_groups": 33
+  },
+  {
+   "path": "world/q09/N02/N02.bsp",
+   "triangles": 1769,
+   "grouped_vertices": 2943,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q09/N03/N03.bsp",
+   "triangles": 1835,
+   "grouped_vertices": 2944,
+   "material_groups": 23
+  },
+  {
+   "path": "world/q09/N05/N05.bsp",
+   "triangles": 3639,
+   "grouped_vertices": 5435,
+   "material_groups": 33
+  },
+  {
+   "path": "world/q09/N06/N06.bsp",
+   "triangles": 5134,
+   "grouped_vertices": 7289,
+   "material_groups": 42
+  },
+  {
+   "path": "world/q09/N09/N09.bsp",
+   "triangles": 1376,
+   "grouped_vertices": 2304,
+   "material_groups": 45
+  },
+  {
+   "path": "world/q09/N10/N10.bsp",
+   "triangles": 1428,
+   "grouped_vertices": 1964,
+   "material_groups": 24
+  },
+  {
+   "path": "world/q09/N11/N11.bsp",
+   "triangles": 1094,
+   "grouped_vertices": 1739,
+   "material_groups": 13
+  },
+  {
+   "path": "world/q09/Q09/Q09.bsp",
+   "triangles": 68084,
+   "grouped_vertices": 112255,
+   "material_groups": 211
+  },
+  {
+   "path": "world/q09/Q09Y/Q09Y.bsp",
+   "triangles": 65294,
+   "grouped_vertices": 110326,
+   "material_groups": 206
+  },
+  {
+   "path": "world/q10/N01/N01.bsp",
+   "triangles": 3427,
+   "grouped_vertices": 5978,
+   "material_groups": 24
+  },
+  {
+   "path": "world/q10/N02/N02.bsp",
+   "triangles": 5416,
+   "grouped_vertices": 8037,
+   "material_groups": 22
+  },
+  {
+   "path": "world/q10/N03/N03.bsp",
+   "triangles": 4123,
+   "grouped_vertices": 5951,
+   "material_groups": 28
+  },
+  {
+   "path": "world/q10/N04/N04.bsp",
+   "triangles": 3211,
+   "grouped_vertices": 4638,
+   "material_groups": 24
+  },
+  {
+   "path": "world/q10/N05/N05.bsp",
+   "triangles": 3710,
+   "grouped_vertices": 4989,
+   "material_groups": 25
+  },
+  {
+   "path": "world/q10/N06/N06.bsp",
+   "triangles": 1269,
+   "grouped_vertices": 1706,
+   "material_groups": 15
+  },
+  {
+   "path": "world/q10/N07/N07.bsp",
+   "triangles": 1817,
+   "grouped_vertices": 2677,
+   "material_groups": 21
+  },
+  {
+   "path": "world/q10/Q10/Q10.bsp",
+   "triangles": 34878,
+   "grouped_vertices": 58781,
+   "material_groups": 131
+  },
+  {
+   "path": "world/q11/Q11W/Q11W.bsp",
+   "triangles": 65251,
+   "grouped_vertices": 106377,
+   "material_groups": 900
+  },
+  {
+   "path": "world/q11/Q11Z/Q11Z.bsp",
+   "triangles": 3156,
+   "grouped_vertices": 5619,
+   "material_groups": 14
+  },
+  {
+   "path": "world/q11/WN01/WN01.bsp",
+   "triangles": 3643,
+   "grouped_vertices": 4939,
+   "material_groups": 27
+  },
+  {
+   "path": "world/q11/WN02/WN02.bsp",
+   "triangles": 3953,
+   "grouped_vertices": 5552,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q11/WN03/WN03.bsp",
+   "triangles": 10601,
+   "grouped_vertices": 15732,
+   "material_groups": 26
+  },
+  {
+   "path": "world/q11/WN04/WN04.bsp",
+   "triangles": 5811,
+   "grouped_vertices": 8952,
+   "material_groups": 27
+  },
+  {
+   "path": "world/q11/WN05/WN05.bsp",
+   "triangles": 5126,
+   "grouped_vertices": 7376,
+   "material_groups": 23
+  },
+  {
+   "path": "world/q12/Q12/Q12.bsp",
+   "triangles": 919,
+   "grouped_vertices": 933,
+   "material_groups": 11
+  },
+  {
+   "path": "world/q13/N01/N01.bsp",
+   "triangles": 2582,
+   "grouped_vertices": 4260,
+   "material_groups": 28
+  },
+  {
+   "path": "world/q13/N02/N02.bsp",
+   "triangles": 3859,
+   "grouped_vertices": 5401,
+   "material_groups": 44
+  },
+  {
+   "path": "world/q13/N03/N03.bsp",
+   "triangles": 3158,
+   "grouped_vertices": 4785,
+   "material_groups": 35
+  },
+  {
+   "path": "world/q13/N041/N041.bsp",
+   "triangles": 4567,
+   "grouped_vertices": 7239,
+   "material_groups": 38
+  },
+  {
+   "path": "world/q13/N042/N042.bsp",
+   "triangles": 930,
+   "grouped_vertices": 1399,
+   "material_groups": 13
+  },
+  {
+   "path": "world/q13/N05/N05.bsp",
+   "triangles": 3434,
+   "grouped_vertices": 5968,
+   "material_groups": 46
+  },
+  {
+   "path": "world/q13/N06/N06.bsp",
+   "triangles": 3270,
+   "grouped_vertices": 5091,
+   "material_groups": 91
+  },
+  {
+   "path": "world/q13/N07/N07.bsp",
+   "triangles": 1247,
+   "grouped_vertices": 2097,
+   "material_groups": 29
+  },
+  {
+   "path": "world/q13/N08/N08.bsp",
+   "triangles": 2859,
+   "grouped_vertices": 4550,
+   "material_groups": 44
+  },
+  {
+   "path": "world/q13/Q13/Q13.bsp",
+   "triangles": 46172,
+   "grouped_vertices": 77999,
+   "material_groups": 1633
+  },
+  {
+   "path": "world/q14/BN01/BN01.bsp",
+   "triangles": 6738,
+   "grouped_vertices": 9634,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q14/BN02/BN02.bsp",
+   "triangles": 8131,
+   "grouped_vertices": 11545,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q14/BN03/BN03.bsp",
+   "triangles": 6811,
+   "grouped_vertices": 9137,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q14/BN04/BN04.bsp",
+   "triangles": 3391,
+   "grouped_vertices": 4912,
+   "material_groups": 31
+  },
+  {
+   "path": "world/q14/BN05/BN05.bsp",
+   "triangles": 6058,
+   "grouped_vertices": 8888,
+   "material_groups": 62
+  },
+  {
+   "path": "world/q14/BN06/BN06.bsp",
+   "triangles": 5307,
+   "grouped_vertices": 8148,
+   "material_groups": 20
+  },
+  {
+   "path": "world/q14/BN07/BN07.bsp",
+   "triangles": 3971,
+   "grouped_vertices": 6178,
+   "material_groups": 16
+  },
+  {
+   "path": "world/q14/BN08/BN08.bsp",
+   "triangles": 8517,
+   "grouped_vertices": 11381,
+   "material_groups": 12
+  },
+  {
+   "path": "world/q14/LN01/LN01.bsp",
+   "triangles": 4567,
+   "grouped_vertices": 6836,
+   "material_groups": 18
+  },
+  {
+   "path": "world/q14/Q14B/Q14B.bsp",
+   "triangles": 109753,
+   "grouped_vertices": 146715,
+   "material_groups": 1821
+  },
+  {
+   "path": "world/q14/Q14L/Q14L.bsp",
+   "triangles": 24036,
+   "grouped_vertices": 26925,
+   "material_groups": 908
+  },
+  {
+   "path": "world/q14/Q14W/Q14W.bsp",
+   "triangles": 48003,
+   "grouped_vertices": 70096,
+   "material_groups": 16
+  }
+ ]
+}

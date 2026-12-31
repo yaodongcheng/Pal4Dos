@@ -1,0 +1,74 @@
+{
+  "schema": "pal4dos-pathway-inventory-v1",
+  "files": 123,
+  "records": 1018,
+  "points": 2893,
+  "empty_marker_records": 0,
+  "samples": [
+    {
+      "file": "M01/1/pathway.pwy",
+      "name": "m01-02",
+      "grid_marker": 1,
+      "radius": 0.0,
+      "kind": 0,
+      "points": 1,
+      "first_point": [
+        149.07063,
+        18.65637,
+        871.93695
+      ]
+    },
+    {
+      "file": "M01/1/pathway.pwy",
+      "name": "m01-03",
+      "grid_marker": 1,
+      "radius": 0.0,
+      "kind": 0,
+      "points": 1,
+      "first_point": [
+        671.70251,
+        38.69385,
+        401.74179
+      ]
+    },
+    {
+      "file": "M01/1/pathway.pwy",
+      "name": "m01-04",
+      "grid_marker": 1,
+      "radius": 0.0,
+      "kind": 0,
+      "points": 8,
+      "first_point": [
+        -189.28543,
+        29.23779,
+        346.26196
+      ]
+    },
+    {
+      "file": "M01/1/pathway.pwy",
+      "name": "m01-05",
+      "grid_marker": 1,
+      "radius": 0.0,
+      "kind": 0,
+      "points": 1,
+      "first_point": [
+        -1064.88818,
+        41.05521,
+        -6.79752
+      ]
+    },
+    {
+      "file": "M01/1/pathway.pwy",
+      "name": "m01-06",
+      "grid_marker": 1,
+      "radius": 0.0,
+      "kind": 0,
+      "points": 3,
+      "first_point": [
+        -118.0296,
+        -21.50641,
+        -612.81897
+      ]
+    }
+  ]
+}

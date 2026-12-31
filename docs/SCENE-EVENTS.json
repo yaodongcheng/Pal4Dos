@@ -1,0 +1,63 @@
+{
+  "schema": "pal4dos-event-inventory-v1",
+  "files": 287,
+  "files_ok": 287,
+  "records": 1419,
+  "property_rows": 9455,
+  "clumps": 1419,
+  "effect_types": {
+    "1": 801,
+    "0": 468,
+    "2": 32,
+    "5": 27,
+    "3": 71,
+    "4": 20
+  },
+  "errors": [],
+  "samples": [
+    {
+      "file": "M01/1/1.evf",
+      "name": "ev_M01_1_4",
+      "shape": 0,
+      "effect_type": 1,
+      "effect": "",
+      "world": "M01",
+      "scene": "1",
+      "script": "func1004",
+      "properties": 4
+    },
+    {
+      "file": "M01/1/1.evf",
+      "name": "ev_M01_1_5",
+      "shape": 0,
+      "effect_type": 1,
+      "effect": "",
+      "world": "M01",
+      "scene": "1",
+      "script": "func1001",
+      "properties": 4
+    },
+    {
+      "file": "M01/1/1.evf",
+      "name": "ev_M01_1_6",
+      "shape": 0,
+      "effect_type": 1,
+      "effect": "",
+      "world": "M01",
+      "scene": "1",
+      "script": "func2002",
+      "properties": 4
+    },
+    {
+      "file": "M01/1/1.evf",
+      "name": "ev_M01_1_7",
+      "shape": 0,
+      "effect_type": 1,
+      "effect": "",
+      "world": "M01",
+      "scene": "1",
+      "script": "func2003",
+      "properties": 4
+    }
+  ]
+}

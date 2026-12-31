@@ -13,13 +13,13 @@ const build = path.join(root, 'dist', 'preview');
 const local = path.join(root, 'docs', '.local');
 const { chromium } = createRequire(path.join(local, 'browser-test', 'package.json'))('playwright-core');
 const sha = b => createHash('sha256').update(b).digest('hex');
-const archive = path.join(root, 'vendor', 'astra-engine-0.27.0.tgz');
+const archive = path.join(root, 'vendor', 'astra-engine-0.33.0.tgz');
 const hash = sha(readFileSync(archive));
-assert.equal(hash, 'b5532b093cf20a9720816623261f6d98ac8497397d01795e8b24917816a93f62');
+assert.equal(hash, '0d3fa200ca58c9067b270e45f100783372245bd6dd40cd587ddbdcf271969205');
 const member = name => execFileSync('tar', ['-xOf', archive, 'package/' + name]);
 const pkg = JSON.parse(member('package.json'));
 assert.equal(pkg.name, '@astra/engine');
-assert.equal(pkg.version, '0.27.0');
+assert.equal(pkg.version, '0.33.0');
 const animation = member(pkg.exports['./animation'].replace(/^\.\//, ''));
 const origin = 'http://127.0.0.1';
 const browser = await chromium.launch({

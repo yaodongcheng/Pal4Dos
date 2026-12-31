@@ -1,0 +1,17 @@
+{
+  "schema": "pal4dos-collision-dff-inventory-v1",
+  "files": 453,
+  "by_kind": {
+    "floor": {
+      "files": 227,
+      "triangles": 230768,
+      "geometries": 227
+    },
+    "wall": {
+      "files": 226,
+      "triangles": 214638,
+      "geometries": 226
+    }
+  },
+  "errors": []
+}

@@ -1,35 +1,40 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>松溪渡 · 仙山试剑</title><link rel="icon" href="data:,">
+<title>卷云台 · 琼华终战</title><link rel="icon" href="data:,">
 <link rel="stylesheet" href="battle.css">
 <script type="importmap">
-{"imports":{"@astra/engine/core":"./core.js","three":"./three/build/three.module.js","@astra/engine/animation":"./animation.js","@astra/engine/navigation":"./navigation.js","@astra/engine/mesh-query":"./mesh-query.js","@astra/engine/elements":"./elements.js","@astra/engine/terrain":"./terrain.js","@astra/engine/abilities":"./abilities.js","@astra/engine/surface-fx":"./surface-fx.js"}}
+{"imports":{"@astra/engine/audio":"./audio.js","@astra/engine/core":"./core.js","three":"./three/build/three.module.js","@astra/engine/animation":"./animation.js","@astra/engine/navigation":"./navigation.js","@astra/engine/mesh-query":"./mesh-query.js","@astra/engine/elements":"./elements.js","@astra/engine/terrain":"./terrain.js","@astra/engine/abilities":"./abilities.js","@astra/engine/surface-fx":"./surface-fx.js"}}
 </script>
 </head>
 <body>
-<canvas id="world" aria-label="松溪渡战场"></canvas>
+<canvas id="world" aria-label="卷云台战场"></canvas>
 <div id="shade"></div><div id="marks"></div>
 <section id="target" aria-live="polite" hidden></section>
 <nav id="order" aria-label="行动顺序"></nav>
 <aside id="party"></aside>
 <section id="radar">
- <button id="chart" aria-label="松溪渡小地图，点击定位战场" title="点击小地图平移镜头"><canvas id="map" width="400" height="400"></canvas></button>
- <span class="north">北</span><span id="locale">松溪渡</span>
- <button id="center" aria-label="全景" title="全景 (R)">⌖</button>
- <button id="near" aria-label="近景" title="近景 (F)">◎</button>
- <button id="help" aria-label="战法" title="战法 · 设置">?</button>
+ <button id="chart" aria-label="卷云台小地图，点击定位战场" title="点击小地图平移镜头"><canvas id="map" width="400" height="400"></canvas></button>
+ <span class="north"><b>北</b></span><span id="locale">卷云台</span>
+ <button id="center" aria-label="全景" title="全景 (R)"><span>⌖</span></button>
+ <button id="near" aria-label="近景" title="近景 (F)"><span>◎</span></button>
+ <button id="help" aria-label="战法" title="战法 · 设置"><span>?</span></button>
 </section>
 <div id="tipBox"><div id="tip"></div></div><div id="pop"></div>
+<div id="sceneMenu" hidden></div>
+<div id="fieldNote" hidden></div>
+<div id="encounter" hidden>卷云台　·　交战</div>
 <section id="info"><button id="history" title="查看战报">战报</button><span id="round"></span><span id="objective"></span><div id="last"></div></section>
 <footer>
 <div id="hint"><span id="turn"></span></div>
 <div id="ap" aria-label="行动点"></div>
 <div id="readout"><div id="meter"></div><button id="end" title="空格"><span>结束回合</span></button></div>
-<div id="tray"><div id="skills"></div></div>
+<div id="tray"><div id="tools"></div><div id="skills"></div></div>
 </footer>
+<div id="veil" hidden><div id="desk"></div></div>
+<div id="tooltip" hidden></div>
 <div id="toastBox"><div id="toast"></div></div>
 <dialog id="panel"><button id="close" aria-label="关闭">×</button><div id="book"></div></dialog>
-<div id="loading"><b>松溪渡</b><p>山 风 入 谷　·　剑 气 横 溪</p><progress max="10" value="0"></progress><span id="status">正在布置战场</span></div>
+<section id="titleScreen" hidden></section><section id="sceneTalk" hidden></section><div id="loading"><b>仙剑奇侠传四</b><p>琼 华 派　·　双 剑 之 战</p><progress max="10" value="0"></progress><span id="status">正在布置战场</span></div>
 <script type="module" src="main.mjs"></script>
 </body></html>

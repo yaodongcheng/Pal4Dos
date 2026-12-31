@@ -1,0 +1,23 @@
+{
+  "schema": "pal4dos-cam-npc-inventory-v1",
+  "cameras": {
+    "files": 286,
+    "files_ok": 284,
+    "records": 2364,
+    "errors": [
+      {
+        "file": "Q02/N10b/npc01.cam",
+        "error": "truncated GameObjs"
+      },
+      {
+        "file": "Q05/Q05/NPC002.cam",
+        "error": "truncated GameObjs"
+      }
+    ]
+  },
+  "npcs": {
+    "files": 195,
+    "records": 1054,
+    "scenes_with_npcs": 183
+  }
+}

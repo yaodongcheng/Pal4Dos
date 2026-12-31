@@ -1,0 +1,5625 @@
+{
+ "schema": "pal4dos-action-metadata-inventory-v1",
+ "amf_files": 624,
+ "amf_valid_signature": 624,
+ "amf_bytes": 316664,
+ "amd_files": 131,
+ "amd_files_with_bindings": 129,
+ "bindings": 178,
+ "resolved_effect": 178,
+ "unresolved_effect_strings": {},
+ "nameless_bind_occurrences": 1,
+ "hook_counts": {
+  "hook_ef_pos": 124,
+  "hook_ef_rhand": 25,
+  "hook_ef_lhand": 11,
+  "hook_RHWeapon": 6,
+  "hook_ef_mouth": 6,
+  "hook_LHWeapon": 2,
+  "hook_ef_chest": 2,
+  "hook_ef_eye": 1,
+  "hook_ef_head": 1
+ },
+ "amf": [
+  {
+   "path": "PALActor/101/C02.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/C03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/C04.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/C05.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/C06_2.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J08.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J09.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J10.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J11.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J13.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J17.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J18.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J19.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J20.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J21.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J22.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J23.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J30.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/J31.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/T05.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/Z05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/Z07.amf",
+   "bytes": 2060,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/Z08.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/Z09.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/Z14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/Z15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101/Z16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101J25_J26/J26.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/101J25_J26/J32.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/101T01/T01.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/101T02/T02.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/101T03/T03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/101T04/T04.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/101T06/T06.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/C02.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/C03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/C04.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/C05.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/C06_2.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J09.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J13.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J17.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J18.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J19.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/J20.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/T05.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/Z05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/Z07.amf",
+   "bytes": 2060,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/Z08.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/Z09.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/Z14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/Z15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102/Z16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/102T01/T01.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/102T02/T02.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/102T03/T03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/102T04/T04.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/102T06/T06.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/C02.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/C03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/C04.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/C05.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/C06_2.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J06.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J10.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J11.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J13.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J17.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J18.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J19.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/J20.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/T01.amf",
+   "bytes": 1728,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/T02.amf",
+   "bytes": 2392,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/T03.amf",
+   "bytes": 1728,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/T04.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/T05.amf",
+   "bytes": 2060,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/T06.amf",
+   "bytes": 4384,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/Z05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/Z07.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/Z08.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/Z09.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/Z11.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/Z14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/Z15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/103/Z16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/C02.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/C03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/C04.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/C05.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/C06_2.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J06.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J10.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J11.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J13.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/J17.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/T01.amf",
+   "bytes": 1728,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/T02.amf",
+   "bytes": 2392,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/T03.amf",
+   "bytes": 1728,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/T04.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/T05.amf",
+   "bytes": 2060,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/T06.amf",
+   "bytes": 1728,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/Z05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/Z07.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/Z08.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/Z09.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/Z11.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/Z14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/Z15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/104/Z16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/C02.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/C03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/C04.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/C05.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/C06_2.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/J07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/J08.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/J09.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/J13.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/J15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/J31.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/T01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/T02.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/T03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/T04.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/T05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/T06.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/Z05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/Z07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/Z08.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/Z09.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/Z14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/Z15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/105/Z16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/C02.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/C03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/C04.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/C05.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/C06_2.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/J07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/J10.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/J12.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/J13.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/J14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/T01.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/T02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/T03.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/T04.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/T05.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/T06.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/Z05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/Z07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/Z08.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/Z09.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/Z14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/Z15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106/Z16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/106J15/J15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/C02.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/C03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/C04.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/C05.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/C06_2.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/J07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/J12.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/J14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/T01.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/T02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/T03.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/T04.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/T05.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/T06.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/Z05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/Z07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/Z08.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/Z09.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/Z14.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/Z15.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/107/Z16.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/202/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/202/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/202/J04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/202/J05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/203/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/203/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/203/J04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/204/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/204J/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/211/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/212/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/212/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/213/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/213/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/213/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/213/J03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/213/J04.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/214/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/214/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/215/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/216J03/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/217/C01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/217/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/218/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/218/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/220/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/221/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/221/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/221/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/222/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/222/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/222/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/223/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/223/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/227/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/229/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/230/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/230/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/231/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/235/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/239/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/261/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/263/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/265/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/265/J02.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/279/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/282/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/282/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/292/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/292/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/293/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/300/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/304/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/304/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/310/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/310/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/312/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/317/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/330/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/330/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/332/J03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/338/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/338/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/340/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/340/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/340/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/401/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/401/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/402/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/402/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/403/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/403/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/404/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/404/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/405/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/405/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/407/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/408/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/408/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/409/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/410/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/410/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/411/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/411/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/412/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/413/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/415/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/415/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/416/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/416/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/417/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/419/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/419/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/421/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/421/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/422/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/422/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/423/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/423/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/423/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/424/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/426/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/426/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/427/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/427/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/428/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/428/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/428/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/429/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/429/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/430/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/430/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/430/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/432/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/432/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/432/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/433/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/433/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/433/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/435/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/435/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/436/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/436/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/437/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/437/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/437/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/438/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/438/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/438/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/439/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/439/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/439/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/440/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/440/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/440/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/442/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/442/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/443/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/443/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/443/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/446/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/447/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/448/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/449/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/449/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/450/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/450/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/451/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/451/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/452/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/452/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/453/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/453/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/453/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/455/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/455/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/456/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/456/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/456/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/458/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/458/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/459/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/459/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/460/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/460/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/460/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/461/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/461/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/461/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/462/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/462/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/462/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/463/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/463/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/464/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/464/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/464/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/465/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/465/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/466/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/466/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/468/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/468/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/468/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/470/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/470/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/470/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/471/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/471/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/472/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/472/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/472/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/473/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/473/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/474/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/474/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/474/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/475/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/475/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/475/Z02.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/475/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/477/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/477/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/477/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/480/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/480/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/480/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/481/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/481/Z03.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/482/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/482/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/482/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/483/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/483/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/483/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/484/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/484/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/484/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/484/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/485/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/485/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/485Z/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/485Z/J02.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/485Z/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/485Z/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/485Z/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/486/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/486/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/486Z/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/486Z/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/486Z/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/487Z/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/487Z/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/487Z/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/488/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/488Z/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/488Z/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/488Z/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/489Z/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/489Z/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/489Z/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/490Z/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/490Z/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/490Z/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/491/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/491/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/492/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/493/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/494/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/494/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/495/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/495/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/496/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/496/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/497/X01.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/497/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/501/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/501/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/502/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/502/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/503/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/503/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/504/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/505/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/505/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/506/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/506/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/507/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/507/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/508/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/508/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/509/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/509/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/510/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/510/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/511/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/511/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/511/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/512/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/512/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/513/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/513/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/513/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/514/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/514/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/514/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/515/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/515/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/515/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/516/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/516/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/516/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/517/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/517/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/518/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/518/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/519/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/519/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/519/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/520/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/520/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/521/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/521/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/522/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/522/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B01/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B01/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B01/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B02/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B02/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B03/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B03/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B03/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B04/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B04/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B04/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B05/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B05/X02.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B05/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B05/X04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B05/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B06/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B06/X02.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B06/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B06/X04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B06/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B07/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B07/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B07/X03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/B07/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B08/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B09/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B09/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B09/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B09/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B09/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B10/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B11/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B11/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B11/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B11/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B11/X04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B11/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/B12/X01.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B12/X02.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/B12/X03.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B12/Z03.amf",
+   "bytes": 1396,
+   "header": true
+  },
+  {
+   "path": "PALActor/B13/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B13/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B13/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B13/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B14/X01.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B14/X02.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B14/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B15/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B15/X02.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B15/X03.amf",
+   "bytes": 2060,
+   "header": true
+  },
+  {
+   "path": "PALActor/B15/Z01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/B15/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B16/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B16/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B16/X03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/B16/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B17/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B17/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B17/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B17/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B18/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B18/X01.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B18/X02.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B18/Z03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B19/C07.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B19/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B19/J04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B19/X01.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/B19/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B19/X04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B19/X05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B19/Z03.amf",
+   "bytes": 1064,
+   "header": true
+  },
+  {
+   "path": "PALActor/B20/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B20/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B20/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B20/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/C01.amf",
+   "bytes": 68,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/J01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/J02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/J04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/J05.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/X04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B21/Z03.amf",
+   "bytes": 732,
+   "header": true
+  },
+  {
+   "path": "PALActor/B22/X01.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B22/X02.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B22/X03.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B22/X04.amf",
+   "bytes": 400,
+   "header": true
+  },
+  {
+   "path": "PALActor/B22/Z03.amf",
+   "bytes": 732,
+   "header": true
+  }
+ ],
+ "amd": [
+  {
+   "path": "PALActor/101/T05.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TY05.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY05.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/101/Z03.amd",
+   "bytes": 31,
+   "strings": [
+    "type"
+   ],
+   "bindings": []
+  },
+  {
+   "path": "PALActor/101/Z05.amd",
+   "bytes": 56,
+   "strings": [
+    "EFF4",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "EFF4",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/101/Z07.amd",
+   "bytes": 102,
+   "strings": [
+    "bind",
+    "hook_ef_lhand",
+    "bind",
+    "hook_ef_lhand"
+   ],
+   "bindings": []
+  },
+  {
+   "path": "PALActor/101T01/T01.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TY01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/101T02/T02.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TY02.1",
+    "bind",
+    "hook_ef_lhand",
+    "H_TY02.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY02.1",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TY02.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/101T03/T03.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TY03.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY03.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/101T04/T04.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TY04.2",
+    "bind",
+    "hook_ef_lhand",
+    "H_TY04.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY04.2",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TY04.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/101T06/T06.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TY06.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY06.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/102/T05.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TY05.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY05.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/102/Z05.amd",
+   "bytes": 56,
+   "strings": [
+    "EFF4",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "EFF4",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/102T01/T01.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TY01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/102T02/T02.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TY02.1",
+    "bind",
+    "hook_ef_lhand",
+    "H_TY02.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY02.1",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TY02.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/102T03/T03.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TY03.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY03.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/102T04/T04.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TY04.2",
+    "bind",
+    "hook_ef_lhand",
+    "H_TY04.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY04.2",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TY04.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/102T06/T06.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TY06.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TY06.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/103/T01.amd",
+   "bytes": 112,
+   "strings": [
+    "H_TH01",
+    "bind",
+    "hook_ef_rhand",
+    "H_TH01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/103/T02.amd",
+   "bytes": 217,
+   "strings": [
+    "H_TH01",
+    "bind",
+    "hook_ef_rhand",
+    "H_TH02.1",
+    "bind",
+    "hook_ef_pos",
+    "efs3",
+    "H_TH01",
+    "bind",
+    "hook_ef_lhand",
+    "H_TH01",
+    "bind",
+    "hook_ef_lhand"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/103/T03.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TH01",
+    "bind",
+    "hook_ef_rhand"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/103/T04.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TH04.2",
+    "bind",
+    "hook_ef_rhand",
+    "H_TH04.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH04.2",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH04.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/103/T05.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TH05_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_TH05_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH05_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH05_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/103/T06.amd",
+   "bytes": 166,
+   "strings": [
+    "H_TH06.1",
+    "bind",
+    "hook_RHWeapon",
+    "H_TH06.1",
+    "bind",
+    "hook_LHWeapon",
+    "H_TH06",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH06.1",
+     "hook": "hook_RHWeapon",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH06.1",
+     "hook": "hook_LHWeapon",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH06",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/103/Z05.amd",
+   "bytes": 56,
+   "strings": [
+    "EFF4",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "EFF4",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/104/T01.amd",
+   "bytes": 112,
+   "strings": [
+    "H_TH01",
+    "bind",
+    "hook_ef_rhand",
+    "H_TH01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/104/T02.amd",
+   "bytes": 217,
+   "strings": [
+    "H_TH01",
+    "bind",
+    "hook_ef_rhand",
+    "H_TH02.1",
+    "bind",
+    "hook_ef_pos",
+    "efs3",
+    "H_TH01",
+    "bind",
+    "hook_ef_lhand",
+    "H_TH01",
+    "bind",
+    "hook_ef_lhand"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/104/T03.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TH01",
+    "bind",
+    "hook_ef_rhand"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH01",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/104/T04.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TH04.2",
+    "bind",
+    "hook_ef_rhand",
+    "H_TH04.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH04.2",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH04.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/104/T05.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TH05_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_TH05_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH05_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH05_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/104/T06.amd",
+   "bytes": 166,
+   "strings": [
+    "H_TH06.1",
+    "bind",
+    "hook_RHWeapon",
+    "H_TH06.1",
+    "bind",
+    "hook_LHWeapon",
+    "H_TH06",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TH06.1",
+     "hook": "hook_RHWeapon",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH06.1",
+     "hook": "hook_LHWeapon",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TH06",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/104/Z05.amd",
+   "bytes": 56,
+   "strings": [
+    "EFF4",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "EFF4",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/105/T01.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TM01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TM01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/105/T02.amd",
+   "bytes": 112,
+   "strings": [
+    "H_TM02",
+    "bind",
+    "hook_ef_pos",
+    "H_TM04.2",
+    "bind",
+    "hook_RHWeapon"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TM02",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TM04.2",
+     "hook": "hook_RHWeapon",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/105/T03.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TM03.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TM03.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/105/T04.amd",
+   "bytes": 112,
+   "strings": [
+    "H_TM04",
+    "bind",
+    "hook_ef_pos",
+    "H_TM04.2",
+    "bind",
+    "hook_RHWeapon"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TM04",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TM04.2",
+     "hook": "hook_RHWeapon",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/105/T05.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TM05.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TM05.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/105/T06.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TM06.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TM06.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/105/Z05.amd",
+   "bytes": 56,
+   "strings": [
+    "EFF4",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "EFF4",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/106/T01.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TL01_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_TL01.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL01_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TL01.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/106/T02.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TL02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/106/T03.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TL03.2",
+    "bind",
+    "hook_ef_rhand",
+    "H_TL03_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL03.2",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TL03_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/106/T04.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TL01_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_TL04_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL01_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TL04_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/106/T05.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TL05_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_TL05_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL05_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TL05_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/106/T06.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TL06.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL06.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/106/Z03.amd",
+   "bytes": 57,
+   "strings": [
+    "EFF18",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "EFF18",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/106/Z05.amd",
+   "bytes": 56,
+   "strings": [
+    "EFF4",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "EFF4",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/107/T01.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TL01_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_TL01.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL01_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TL01.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/107/T02.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TL02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/107/T03.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TL03.2",
+    "bind",
+    "hook_ef_rhand",
+    "H_TL03_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL03.2",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TL03_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/107/T04.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TL01_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_TL04_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL01_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TL04_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/107/T05.amd",
+   "bytes": 114,
+   "strings": [
+    "H_TL05_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_TL05_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL05_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_TL05_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/107/T06.amd",
+   "bytes": 60,
+   "strings": [
+    "H_TL06.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_TL06.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/107/Z03.amd",
+   "bytes": 57,
+   "strings": [
+    "EFF18",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "EFF18",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/107/Z05.amd",
+   "bytes": 56,
+   "strings": [
+    "EFF4",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "EFF4",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/408/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_408_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_408_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/411/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_411_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_411_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/423/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_423_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_423_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/426/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_426_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_426_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/429/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_429_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_429_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/430/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_430_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_430_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/432/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_432_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_432_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/432/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_432_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_432_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/435/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_435_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_435_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/436/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_436_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_436_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/437/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_437_X01.2",
+    "bind",
+    "hook_ef_eye"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_437_X01.2",
+     "hook": "hook_ef_eye",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/452/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_452_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_452_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/459/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_459_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_459_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/460/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_460_X01.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_460_X01.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/472/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_472_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_472_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/472/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_472_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_472_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/474/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_474_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_474_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/474/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_474_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_474_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/475/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_475_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_475_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/477/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_477_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_477_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/482/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_482_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_482_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/482/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_482_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_482_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/483/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_483_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_483_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/494/Z03.amd",
+   "bytes": 61,
+   "strings": [
+    "H_494_Z03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_494_Z03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/495/Z03.amd",
+   "bytes": 61,
+   "strings": [
+    "H_495_Z03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_495_Z03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/496/X01.amd",
+   "bytes": 65,
+   "strings": [
+    "H_496_X01_2.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_496_X01_2.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/496/Z03.amd",
+   "bytes": 61,
+   "strings": [
+    "H_496_Z03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_496_Z03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/497/X01.amd",
+   "bytes": 64,
+   "strings": [
+    "H_497_X01.2",
+    "bind",
+    "hook_ef_head"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_497_X01.2",
+     "hook": "hook_ef_head",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/497/Z03.amd",
+   "bytes": 61,
+   "strings": [
+    "H_497_Z03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_497_Z03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/514/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_423_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_423_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/515/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_432_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_432_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/515/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_432_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_432_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/518/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_452_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_452_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/519/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_519_X01.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_519_X01.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/520/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_435_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_435_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B03/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B03_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B03_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B03/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B03_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B03_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B04/X01.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B04_X01",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B04_X01",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B05/X01.amd",
+   "bytes": 65,
+   "strings": [
+    "H_B05_X01.1_2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B05_X01.1_2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B05/X02.amd",
+   "bytes": 126,
+   "strings": [
+    "H_B05_X02.1.1",
+    "bind",
+    "hook_ef_lhand",
+    "H_B05_X02.1.1",
+    "bind",
+    "hook_ef_rhand"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B05_X02.1.1",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B05_X02.1.1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B05/X03.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B05_X03.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B05_X03.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B06/X01.amd",
+   "bytes": 65,
+   "strings": [
+    "H_B05_X01.1_2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B05_X01.1_2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B06/X02.amd",
+   "bytes": 126,
+   "strings": [
+    "H_B05_X02.1.1",
+    "bind",
+    "hook_ef_lhand",
+    "H_B05_X02.1.1",
+    "bind",
+    "hook_ef_rhand"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B05_X02.1.1",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B05_X02.1.1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B06/X03.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B06_X03.2",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B06_X03.2",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B07/X01.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B07_X01",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B07_X01",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B07/X02.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B07_X01",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B07_X01",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B07/X03.amd",
+   "bytes": 114,
+   "strings": [
+    "H_B07_X01",
+    "bind",
+    "hook_ef_pos",
+    "H_B07_X03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B07_X01",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B07_X03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B09/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B09_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B09_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B09/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B09_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B09_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B09/X03.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B09_X03.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B09_X03.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B12/X01.amd",
+   "bytes": 181,
+   "strings": [
+    "H_B12_X01_1.1",
+    "bind",
+    "hook_ef_mouth",
+    "H_B12_X01_2.1",
+    "bind",
+    "hook_ef_mouth",
+    "H_B12_X03_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B12_X01_1.1",
+     "hook": "hook_ef_mouth",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B12_X01_2.1",
+     "hook": "hook_ef_mouth",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B12_X03_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B12/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B12_X02",
+    "bind",
+    "hook_ef_mouth"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B12_X02",
+     "hook": "hook_ef_mouth",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B12/X03.amd",
+   "bytes": 120,
+   "strings": [
+    "H_B12_X03.1",
+    "bind",
+    "hook_ef_mouth",
+    "H_B12_X03_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B12_X03.1",
+     "hook": "hook_ef_mouth",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B12_X03_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B12/Z03.amd",
+   "bytes": 118,
+   "strings": [
+    "H_B12_Z03",
+    "bind",
+    "hook_ef_rhand",
+    "H_B12_Z03_1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B12_Z03",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B12_Z03_1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B13/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B13_X01.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B13_X01.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B14/X01.amd",
+   "bytes": 120,
+   "strings": [
+    "H_B14_X02_1",
+    "bind",
+    "hook_ef_mouth",
+    "H_B14_X01_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B14_X02_1",
+     "hook": "hook_ef_mouth",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B14_X01_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B14/X02.amd",
+   "bytes": 120,
+   "strings": [
+    "H_B14_X02_1",
+    "bind",
+    "hook_ef_mouth",
+    "H_B14_X02_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B14_X02_1",
+     "hook": "hook_ef_mouth",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B14_X02_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B15/X02.amd",
+   "bytes": 175,
+   "strings": [
+    "H_B15_X02_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_B15_X02",
+    "bind",
+    "hook_ef_chest",
+    "H_B15_X02_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B15_X02_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B15_X02",
+     "hook": "hook_ef_chest",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B15_X02_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B15/X03.amd",
+   "bytes": 232,
+   "strings": [
+    "H_B15_X03_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_B15_X03_1",
+    "bind",
+    "hook_ef_lhand",
+    "H_B15_X03",
+    "bind",
+    "hook_ef_chest",
+    "H_B15_X03_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B15_X03_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B15_X03_1",
+     "hook": "hook_ef_lhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B15_X03",
+     "hook": "hook_ef_chest",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B15_X03_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B16/X03.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B16_X03_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B16_X03_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B17/X01.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B16_X03_J",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B16_X03_J",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B17/X02.amd",
+   "bytes": 63,
+   "strings": [
+    "H_B17_X02.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B17_X02.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B18/X01.amd",
+   "bytes": 118,
+   "strings": [
+    "H_B18_X01_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_B18_X01",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B18_X01_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B18_X01",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B18/X02.amd",
+   "bytes": 118,
+   "strings": [
+    "H_B18_X02_1",
+    "bind",
+    "hook_ef_rhand",
+    "H_B18_X02",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B18_X02_1",
+     "hook": "hook_ef_rhand",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B18_X02",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B19/X01.amd",
+   "bytes": 118,
+   "strings": [
+    "H_B19_X01",
+    "bind",
+    "hook_ef_pos",
+    "H_B19_X01_1",
+    "bind",
+    "hook_RHWeapon"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B19_X01",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B19_X01_1",
+     "hook": "hook_RHWeapon",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B19/X03.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B19_X03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B19_X03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B19/X04.amd",
+   "bytes": 116,
+   "strings": [
+    "H_B19_X04",
+    "bind",
+    "hook_ef_pos",
+    "H_B19_X04.1",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B19_X04",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B19_X04.1",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B19/X05.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B19_X05",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B19_X05",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B19/Z03.amd",
+   "bytes": 118,
+   "strings": [
+    "H_B19_X02_1",
+    "bind",
+    "hook_RHWeapon",
+    "H_B19_X02",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B19_X02_1",
+     "hook": "hook_RHWeapon",
+     "resolved_effect": true
+    },
+    {
+     "effect_string": "H_B19_X02",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B20/X01.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B20_X01",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B20_X01",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B20/X02.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B20_X02",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B20_X02",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B20/X03.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B20_X03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B20_X03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B20/Z03.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B20_Z03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B20_Z03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B21/X01.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B21_X01",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B21_X01",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B21/X02.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B21_X02",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B21_X02",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B21/X03.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B21_X03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B21_X03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B21/X04.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B21_X04",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B21_X04",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  },
+  {
+   "path": "PALActor/B21/Z03.amd",
+   "bytes": 61,
+   "strings": [
+    "H_B21_Z03",
+    "bind",
+    "hook_ef_pos"
+   ],
+   "bindings": [
+    {
+     "effect_string": "H_B21_Z03",
+     "hook": "hook_ef_pos",
+     "resolved_effect": true
+    }
+   ]
+  }
+ ],
+ "scope": "AMF signature/header only (not command-stream decoded); AMD string triple extraction only, not full binary decoder"
+}

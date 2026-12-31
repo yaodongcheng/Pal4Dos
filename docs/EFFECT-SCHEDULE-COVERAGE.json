@@ -1,0 +1,4302 @@
+{
+ "schema": "pal4dos-effect-schedule-coverage-v1",
+ "files": 599,
+ "effect_groups": 1919,
+ "finite": 1255,
+ "unbounded_negative_expect": 664,
+ "other_failures": 0,
+ "maximum_finite_frames_at_60hz": {
+  "file": "M_011.eft",
+  "label": "",
+  "frames": 6032,
+  "seconds": 100.533333
+ },
+ "top_longest_finite": [
+  {
+   "file": "M_011.eft",
+   "label": "",
+   "frames": 6032,
+   "seconds": 100.533333
+  },
+  {
+   "file": "M_011.eft",
+   "label": "",
+   "frames": 3602,
+   "seconds": 60.033333
+  },
+  {
+   "file": "H_B14_X02_J.eft",
+   "label": "",
+   "frames": 904,
+   "seconds": 15.066667
+  },
+  {
+   "file": "H_B14_X02_J.eft",
+   "label": "",
+   "frames": 903,
+   "seconds": 15.05
+  },
+  {
+   "file": "H_113.eft",
+   "label": "",
+   "frames": 873,
+   "seconds": 14.55
+  },
+  {
+   "file": "H_113.eft",
+   "label": "",
+   "frames": 873,
+   "seconds": 14.55
+  },
+  {
+   "file": "H_B19_X04.1.eft",
+   "label": "",
+   "frames": 754,
+   "seconds": 12.566667
+  },
+  {
+   "file": "H_B14_X02.eft",
+   "label": "",
+   "frames": 724,
+   "seconds": 12.066667
+  },
+  {
+   "file": "H_B20_X02.1.eft",
+   "label": "",
+   "frames": 723,
+   "seconds": 12.05
+  },
+  {
+   "file": "H_B20_X02.eft",
+   "label": "",
+   "frames": 723,
+   "seconds": 12.05
+  },
+  {
+   "file": "H_B20_X03.eft",
+   "label": "",
+   "frames": 723,
+   "seconds": 12.05
+  },
+  {
+   "file": "H_B21_X02.eft",
+   "label": "",
+   "frames": 723,
+   "seconds": 12.05
+  },
+  {
+   "file": "H_B21_X03.eft",
+   "label": "",
+   "frames": 723,
+   "seconds": 12.05
+  },
+  {
+   "file": "H_TY04.1.eft",
+   "label": "",
+   "frames": 717,
+   "seconds": 11.95
+  },
+  {
+   "file": "H_TY04.1.eft",
+   "label": "",
+   "frames": 691,
+   "seconds": 11.516667
+  }
+ ],
+ "per_file": [
+  {
+   "file": "404.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "419.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "439.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "443.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "453.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "462.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "463.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "464.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "471.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "473.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "491.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "492.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "506.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "510.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "522.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "B01.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "B02.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "B05.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "B06.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "B14.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "B15.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA1.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA10.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA11.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA12.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA13.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA14.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA15.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA16.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA17.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA18.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA19.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA2.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA20.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA21.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA22.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA23.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA24.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA3.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA4.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA43.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA44.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA45.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA46.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA47.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA49.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA5.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA50.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "CA6.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA7.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA8.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "CA9.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-01.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-04.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-05.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-06.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-07.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-08.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-09.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-10.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-11.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-12.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-13.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-14.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-15.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-16.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-17.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-18.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-19.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-20.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-21.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-22.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-23.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-24.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-25.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-26.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "DG-27.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF13.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF14.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF15.eft",
+   "effect_groups": 11,
+   "finite": 11,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF17.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF18.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF20.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF21.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF22.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF23.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF24.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF3.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF4.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF6.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "EFF7.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "Enthrall.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "foot_0.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "foot_1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "foot_2.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_003.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_004.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_005.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_006.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_008.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_009.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_010.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_011.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_012.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_013.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_014.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_015.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_016.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_018.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_019.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_021.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_022.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_026.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_027.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_028.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_033.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_034.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_035.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_036.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_046.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_051.eft",
+   "effect_groups": 6,
+   "finite": 2,
+   "unbounded_negative_expect": 4,
+   "other_failures": 0
+  },
+  {
+   "file": "H_055.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_057.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_058.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_059.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_060.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_061.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_062.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_063.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_064.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_065.eft",
+   "effect_groups": 4,
+   "finite": 1,
+   "unbounded_negative_expect": 3,
+   "other_failures": 0
+  },
+  {
+   "file": "H_066.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_067.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_068.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_069.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_070.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_071.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_075.eft",
+   "effect_groups": 4,
+   "finite": 2,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_076.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_077.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_078.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_079.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_080.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_081.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_082.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_083.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_085.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_086.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_087.eft",
+   "effect_groups": 7,
+   "finite": 7,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_089.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_090.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_091.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_094.eft",
+   "effect_groups": 25,
+   "finite": 16,
+   "unbounded_negative_expect": 9,
+   "other_failures": 0
+  },
+  {
+   "file": "H_095.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_096.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_097.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_098.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_099.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_100.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_102.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_103.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_104.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_105.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_106.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_107.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_108.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_109.eft",
+   "effect_groups": 4,
+   "finite": 2,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_110.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_111.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_112.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_113.eft",
+   "effect_groups": 6,
+   "finite": 2,
+   "unbounded_negative_expect": 4,
+   "other_failures": 0
+  },
+  {
+   "file": "H_114.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_115.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_116.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_117.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_121.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_122.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_125.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_126.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_127.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_130.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_131.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_132.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_133.eft",
+   "effect_groups": 2,
+   "finite": 0,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_134.1.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_134.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_136.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_137.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_138.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_138_1.eft",
+   "effect_groups": 2,
+   "finite": 0,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_139.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_140.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_141.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_142.eft",
+   "effect_groups": 47,
+   "finite": 47,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_143.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_144.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_145.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_163.eft",
+   "effect_groups": 4,
+   "finite": 1,
+   "unbounded_negative_expect": 3,
+   "other_failures": 0
+  },
+  {
+   "file": "H_164.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_165.eft",
+   "effect_groups": 7,
+   "finite": 4,
+   "unbounded_negative_expect": 3,
+   "other_failures": 0
+  },
+  {
+   "file": "H_166.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_167.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_168.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_169.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_172.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_187.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_188.eft",
+   "effect_groups": 10,
+   "finite": 10,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_189.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_190.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_191.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_192.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_192.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_193.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_194.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_195.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_196.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_197.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_198.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_199.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_200.eft",
+   "effect_groups": 4,
+   "finite": 1,
+   "unbounded_negative_expect": 3,
+   "other_failures": 0
+  },
+  {
+   "file": "H_201.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_202.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_203.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_204.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_205.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_211.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_212.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_213.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_214.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_215.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_216.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_217.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_218.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_219.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_220.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_221.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_222.eft",
+   "effect_groups": 4,
+   "finite": 1,
+   "unbounded_negative_expect": 3,
+   "other_failures": 0
+  },
+  {
+   "file": "H_223.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_224.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_225.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_401_X01_1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_404_X01.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_408_X01.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_410_X01.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_411_X01.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_421_X01_1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_422_X01_1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_423_X01.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_426_X01.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_429_X01.1.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_430_X02.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_432_X01.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_432_X02.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_432_X02_1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_435_X01.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_436_X01.1.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_437_X01.2.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_440_X01.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_442_X01.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_443_X01.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_452_X01.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_456_X01.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_458_X01_1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_459_X01.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_460_X01.1.eft",
+   "effect_groups": 13,
+   "finite": 13,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_460_X01.2.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_465_X01.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_466_X01.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_472_X01.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_472_X02.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_474_X01.1.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_474_X02.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_475_X01.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_477_X02.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_482_X01.1.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_482_X01.2.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_482_X02.1.eft",
+   "effect_groups": 12,
+   "finite": 12,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_483_X01.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_484_X01.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_494_Z03.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_495_X01.eft",
+   "effect_groups": 11,
+   "finite": 11,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_495_Z03.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_496_X01.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_496_X01_2.1.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_496_Z03.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_497_X01.2.eft",
+   "effect_groups": 7,
+   "finite": 6,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_497_X01.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_497_Z03.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_519_X01.1.eft",
+   "effect_groups": 13,
+   "finite": 13,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_519_X01.2.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B03_X01.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B03_X02.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B04_X01.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B05_X01.1.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B05_X01.1_2.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B05_X02.1.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B05_X02.1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B05_X03.2.eft",
+   "effect_groups": 6,
+   "finite": 6,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B05_X04.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B06_X02.1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B06_X03.2.eft",
+   "effect_groups": 6,
+   "finite": 6,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B07_X01.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B07_X01_1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B07_X02_1.eft",
+   "effect_groups": 9,
+   "finite": 9,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B07_X03.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B09_X01.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B09_X02.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B09_X02.2.eft",
+   "effect_groups": 16,
+   "finite": 16,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B09_X03.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B09_X03_1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B11_X01.1.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B11_X04.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_X01_1.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_X01_2.1.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_X01_4.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_X01_J.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_X02.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_X03.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_X03_2.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_X03_J.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_Z03.eft",
+   "effect_groups": 5,
+   "finite": 0,
+   "unbounded_negative_expect": 5,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B12_Z03_1.eft",
+   "effect_groups": 6,
+   "finite": 1,
+   "unbounded_negative_expect": 5,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B13_X01.1.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B14_X01.eft",
+   "effect_groups": 9,
+   "finite": 9,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B14_X01_1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B14_X01_J.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B14_X02.eft",
+   "effect_groups": 56,
+   "finite": 46,
+   "unbounded_negative_expect": 10,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B14_X02_1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B14_X02_J.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B15_X02.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B15_X02_1.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B15_X02_J.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B15_X03.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B15_X03_1.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B15_X03_J.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B16_X02.eft",
+   "effect_groups": 10,
+   "finite": 10,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B16_X03.eft",
+   "effect_groups": 10,
+   "finite": 10,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B16_X03_J.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B17_X01.1.eft",
+   "effect_groups": 6,
+   "finite": 6,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B17_X02.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B17_X02_2.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B17_X03_2.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B18_X01.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B18_X01_1.eft",
+   "effect_groups": 4,
+   "finite": 2,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B18_X02.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B18_X02_1.eft",
+   "effect_groups": 4,
+   "finite": 2,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X01.1.eft",
+   "effect_groups": 25,
+   "finite": 5,
+   "unbounded_negative_expect": 20,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X01.eft",
+   "effect_groups": 26,
+   "finite": 6,
+   "unbounded_negative_expect": 20,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X01_1.eft",
+   "effect_groups": 4,
+   "finite": 3,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X02.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X02.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X02_1.eft",
+   "effect_groups": 4,
+   "finite": 3,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X03.1.eft",
+   "effect_groups": 31,
+   "finite": 0,
+   "unbounded_negative_expect": 31,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X03.eft",
+   "effect_groups": 32,
+   "finite": 1,
+   "unbounded_negative_expect": 31,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X04.1.eft",
+   "effect_groups": 30,
+   "finite": 2,
+   "unbounded_negative_expect": 28,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X04.2.eft",
+   "effect_groups": 9,
+   "finite": 9,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X04.eft",
+   "effect_groups": 31,
+   "finite": 3,
+   "unbounded_negative_expect": 28,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X05.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B19_X06.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B20.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B20_X01.1.eft",
+   "effect_groups": 28,
+   "finite": 5,
+   "unbounded_negative_expect": 23,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B20_X01.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B20_X02.1.eft",
+   "effect_groups": 10,
+   "finite": 1,
+   "unbounded_negative_expect": 9,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B20_X02.eft",
+   "effect_groups": 13,
+   "finite": 3,
+   "unbounded_negative_expect": 10,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B20_X02_1.eft",
+   "effect_groups": 11,
+   "finite": 2,
+   "unbounded_negative_expect": 9,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B20_X03.1.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B20_X03.eft",
+   "effect_groups": 4,
+   "finite": 2,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B20_Z03.eft",
+   "effect_groups": 5,
+   "finite": 4,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21_X01.1.eft",
+   "effect_groups": 29,
+   "finite": 6,
+   "unbounded_negative_expect": 23,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21_X01.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21_X02.eft",
+   "effect_groups": 13,
+   "finite": 3,
+   "unbounded_negative_expect": 10,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21_X02_1.eft",
+   "effect_groups": 11,
+   "finite": 2,
+   "unbounded_negative_expect": 9,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21_X03.1.eft",
+   "effect_groups": 4,
+   "finite": 4,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21_X03.eft",
+   "effect_groups": 4,
+   "finite": 2,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21_X04.1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21_X04.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_B21_Z03.eft",
+   "effect_groups": 5,
+   "finite": 4,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_M04_A.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_M04_B.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_M04_C.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH01.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH01.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH02.1.eft",
+   "effect_groups": 5,
+   "finite": 3,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH03.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH04.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH04.2.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH04_2.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH05.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH05_1.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH05_J.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH06.1.eft",
+   "effect_groups": 4,
+   "finite": 3,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TH06.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL01.2.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL01.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL01_1.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL02.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL02_1.eft",
+   "effect_groups": 6,
+   "finite": 6,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL03.2.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL03.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL03_J.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL04.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL04_J.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL05.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL05_1.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL05_J.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL06.2.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TL06_3.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM01.1.eft",
+   "effect_groups": 4,
+   "finite": 3,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM01_4.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM02.eft",
+   "effect_groups": 22,
+   "finite": 14,
+   "unbounded_negative_expect": 8,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM02_3.eft",
+   "effect_groups": 21,
+   "finite": 21,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM03.1.eft",
+   "effect_groups": 13,
+   "finite": 9,
+   "unbounded_negative_expect": 4,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM03.2.eft",
+   "effect_groups": 7,
+   "finite": 0,
+   "unbounded_negative_expect": 7,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM04.2.eft",
+   "effect_groups": 2,
+   "finite": 0,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM04.eft",
+   "effect_groups": 13,
+   "finite": 7,
+   "unbounded_negative_expect": 6,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM04_3.eft",
+   "effect_groups": 46,
+   "finite": 8,
+   "unbounded_negative_expect": 38,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM05.2.eft",
+   "effect_groups": 14,
+   "finite": 11,
+   "unbounded_negative_expect": 3,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM05.3.eft",
+   "effect_groups": 20,
+   "finite": 5,
+   "unbounded_negative_expect": 15,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM05.eft",
+   "effect_groups": 13,
+   "finite": 11,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM06.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TM06.2.eft",
+   "effect_groups": 6,
+   "finite": 6,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY01.1.eft",
+   "effect_groups": 7,
+   "finite": 7,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY01_2.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY02.1.eft",
+   "effect_groups": 33,
+   "finite": 33,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY02.2.eft",
+   "effect_groups": 36,
+   "finite": 36,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY02_3.1.eft",
+   "effect_groups": 29,
+   "finite": 29,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY03.1.eft",
+   "effect_groups": 6,
+   "finite": 6,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY03_2.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY04.1.eft",
+   "effect_groups": 41,
+   "finite": 31,
+   "unbounded_negative_expect": 10,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY04.2.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY04.3.eft",
+   "effect_groups": 11,
+   "finite": 11,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY05.1.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY05_1.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY06.1.eft",
+   "effect_groups": 7,
+   "finite": 7,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_TY06_3.1.eft",
+   "effect_groups": 6,
+   "finite": 6,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS001.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS002.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS003.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS004.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS005.eft",
+   "effect_groups": 13,
+   "finite": 3,
+   "unbounded_negative_expect": 10,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS006.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS007.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS008.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS009.eft",
+   "effect_groups": 13,
+   "finite": 12,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS010.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS011.eft",
+   "effect_groups": 28,
+   "finite": 24,
+   "unbounded_negative_expect": 4,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS012.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS013.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS014.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS015.eft",
+   "effect_groups": 6,
+   "finite": 6,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS016.eft",
+   "effect_groups": 4,
+   "finite": 3,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS017.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS018.eft",
+   "effect_groups": 18,
+   "finite": 18,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS019.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS020.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS021.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS022.eft",
+   "effect_groups": 8,
+   "finite": 8,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS023.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS025.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS026.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS027.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS028.eft",
+   "effect_groups": 12,
+   "finite": 12,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS029.eft",
+   "effect_groups": 8,
+   "finite": 8,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "H_XS030.eft",
+   "effect_groups": 21,
+   "finite": 21,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_102.eft",
+   "effect_groups": 5,
+   "finite": 5,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_103.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_134.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_B17_X02.1.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_TH03.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_TL02.1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_TL02_1.eft",
+   "effect_groups": 6,
+   "finite": 6,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_TM01.1.eft",
+   "effect_groups": 4,
+   "finite": 3,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_XS013.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "HW_XS027.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "invincible.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "jdg.1.eft",
+   "effect_groups": 1,
+   "finite": 1,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "jdg.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "lh.1.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "lh.eft",
+   "effect_groups": 2,
+   "finite": 0,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "M_001.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_002.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_003.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_006.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_007.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_009.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "M_011.eft",
+   "effect_groups": 3,
+   "finite": 2,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_012.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "M_012_1.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "M_013.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_014.eft",
+   "effect_groups": 4,
+   "finite": 0,
+   "unbounded_negative_expect": 4,
+   "other_failures": 0
+  },
+  {
+   "file": "M_015.eft",
+   "effect_groups": 4,
+   "finite": 1,
+   "unbounded_negative_expect": 3,
+   "other_failures": 0
+  },
+  {
+   "file": "M_017.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_018.eft",
+   "effect_groups": 3,
+   "finite": 1,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "M_019.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_021.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "M_023.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "OM03.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "pick.1.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "pick.eft",
+   "effect_groups": 2,
+   "finite": 0,
+   "unbounded_negative_expect": 2,
+   "other_failures": 0
+  },
+  {
+   "file": "pick_1.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "Signpost.eft",
+   "effect_groups": 2,
+   "finite": 1,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "TX1.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "TX2.eft",
+   "effect_groups": 3,
+   "finite": 3,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "TX3.eft",
+   "effect_groups": 2,
+   "finite": 2,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "w_flower_rain.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_fog_L.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_fog_L2.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_fog_L3.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_fog_M.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_fog_S.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_rain_L.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_rain_S.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_sandStorm.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_snow_S.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_snowStorm.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "w_snowStorm2.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "Y_001.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "Y_002.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "Y_003.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "Y_004.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "Y_005.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "Y_006.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "ZJM.eft",
+   "effect_groups": 1,
+   "finite": 0,
+   "unbounded_negative_expect": 1,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-01.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-02.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-03.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-04.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-05.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-06.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-07.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-08.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-09.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-10.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-11.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-12.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-13.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-14.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-15.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-16.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-17.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-18.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-19.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-20.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-21.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-22.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-23.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-24.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-25.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-26.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-27.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-27_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-28.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-28_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-29.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-29_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-30.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZL-30_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-11.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-12.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-13.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-14.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-15.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-16.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-17.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-18.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-19.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-20.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-27.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-27_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-28.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-28_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-29.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-29_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-30.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLQ-30_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-01.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-02.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-03.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-04.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-05.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-11.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-12.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-13.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-14.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-15.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-16.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-17.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-18.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-19.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-20.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-27.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-27_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-28.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-28_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-29.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-29_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-30.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  },
+  {
+   "file": "ZLS-30_1.hef",
+   "effect_groups": 0,
+   "finite": 0,
+   "unbounded_negative_expect": 0,
+   "other_failures": 0
+  }
+ ],
+ "scope": "phase/timing only from TaskParamList; no object state, particle, RNG, attachment, hit or rendering"
+}

@@ -1,0 +1,263 @@
+{
+  "schema": "pal4dos-bsp-texture-coverage-v1",
+  "bsp_count": 254,
+  "per_bsp_unique_name_entries": 7113,
+  "resolved": 7098,
+  "missing": 15,
+  "distinct_names": 2980,
+  "distinct_missing_names": 13,
+  "missing_names": [
+    "101_3",
+    "bu 01",
+    "deng 01",
+    "di",
+    "di mian 02",
+    "fz02",
+    "louti_1",
+    "qiang mian 01",
+    "qiangbi",
+    "side 04",
+    "wall 01",
+    "wall01",
+    "wj05"
+  ],
+  "missing_records": [
+    {
+      "bsp": "world/m04/1/1.bsp",
+      "names": 105,
+      "missing": [
+        "louti_1"
+      ]
+    },
+    {
+      "bsp": "world/m09/3/3.bsp",
+      "names": 45,
+      "missing": [
+        "wj05"
+      ]
+    },
+    {
+      "bsp": "world/q01/N03/N03.bsp",
+      "names": 8,
+      "missing": [
+        "qiangbi"
+      ]
+    },
+    {
+      "bsp": "world/q01/N03Y/N03Y.bsp",
+      "names": 13,
+      "missing": [
+        "fz02",
+        "qiangbi"
+      ]
+    },
+    {
+      "bsp": "world/q03/Q03X/Q03X.bsp",
+      "names": 105,
+      "missing": [
+        "louti_1"
+      ]
+    },
+    {
+      "bsp": "world/q03/SN08/SN08.bsp",
+      "names": 6,
+      "missing": [
+        "101_3"
+      ]
+    },
+    {
+      "bsp": "world/q04/CN06/CN06.bsp",
+      "names": 47,
+      "missing": [
+        "di"
+      ]
+    },
+    {
+      "bsp": "world/q06/QN21/QN21.bsp",
+      "names": 17,
+      "missing": [
+        "bu 01",
+        "deng 01",
+        "qiang mian 01"
+      ]
+    },
+    {
+      "bsp": "world/q10/N04/N04.bsp",
+      "names": 24,
+      "missing": [
+        "di mian 02"
+      ]
+    },
+    {
+      "bsp": "world/q14/BN02/BN02.bsp",
+      "names": 19,
+      "missing": [
+        "wall 01"
+      ]
+    },
+    {
+      "bsp": "world/q14/BN08/BN08.bsp",
+      "names": 12,
+      "missing": [
+        "side 04",
+        "wall01"
+      ]
+    }
+  ],
+  "elsewhere": {
+    "101_3": [],
+    "bu 01": [
+      "world\\q05\\N03\\bu 01.dds",
+      "world\\q06\\QN03\\bu 01.dds",
+      "world\\q10\\N01\\bu 01.dds",
+      "world\\q10\\N05\\bu 01.dds",
+      "world\\q10\\N07\\bu 01.dds",
+      "world\\q13\\N01\\bu 01.dds"
+    ],
+    "deng 01": [
+      "world\\q06\\QN03\\deng 01.dds",
+      "world\\q06\\QN06\\deng 01.dds",
+      "world\\q06\\QN07\\deng 01.dds",
+      "world\\q06\\QN19\\deng 01.dds",
+      "world\\q06\\QN22\\deng 01.dds",
+      "world\\q10\\N04\\deng 01.dds",
+      "world\\q10\\N06\\deng 01.dds"
+    ],
+    "di": [
+      "combatworld\\m09c\\M09C\\di.dds",
+      "combatworld\\m17c\\M17C\\di.dds",
+      "world\\m09\\3\\di.dds",
+      "world\\m17\\1\\di.dds",
+      "world\\m17\\2\\di.dds",
+      "world\\m17\\4\\di.dds",
+      "world\\q04\\CN02\\di.dds",
+      "world\\q04\\Q04CY\\di.dds",
+      "world\\q04\\Q04C\\di.dds",
+      "world\\q06\\QN02\\di.dds",
+      "world\\q06\\QN06\\di.dds",
+      "world\\q06\\QN09\\di.dds",
+      "world\\q08\\Q08\\di.dds",
+      "world\\q10\\N04\\di.dds",
+      "world\\q10\\N06\\di.dds",
+      "world\\q10\\N07\\di.dds",
+      "world\\q11\\Q11W\\di.dds"
+    ],
+    "di mian 02": [
+      "world\\q04\\HN01\\di mian 02.dds",
+      "world\\q05\\N01\\di mian 02.dds",
+      "world\\q05\\N02\\di mian 02.dds",
+      "world\\q05\\N03\\di mian 02.dds",
+      "world\\q06\\QN03\\di mian 02.dds",
+      "world\\q06\\QN06\\di mian 02.dds",
+      "world\\q09\\N01\\di mian 02.dds",
+      "world\\q09\\N11\\di mian 02.dds",
+      "world\\q10\\N02\\di mian 02.dds",
+      "world\\q10\\N06\\di mian 02.dds",
+      "world\\q10\\N07\\di mian 02.dds",
+      "world\\q11\\WN01\\di mian 02.dds",
+      "world\\q11\\WN02\\di mian 02.dds",
+      "world\\q11\\WN04\\di mian 02.dds",
+      "world\\q11\\WN05\\di mian 02.dds",
+      "world\\q13\\N03\\di mian 02.dds",
+      "world\\q13\\N041\\di mian 02.dds"
+    ],
+    "fz02": [
+      "world\\q01\\Q01Y\\fz02.dds",
+      "world\\q01\\Q01\\fz02.dds"
+    ],
+    "louti_1": [
+      "world\\q03\\Q03S\\louti_1.dds"
+    ],
+    "qiang mian 01": [
+      "world\\q04\\HN01\\qiang mian 01.dds",
+      "world\\q05\\N01\\qiang mian 01.dds",
+      "world\\q05\\N02\\qiang mian 01.dds",
+      "world\\q05\\N03\\qiang mian 01.dds",
+      "world\\q05\\N04\\qiang mian 01.dds",
+      "world\\q06\\QN02\\qiang mian 01.dds",
+      "world\\q06\\QN03\\qiang mian 01.dds",
+      "world\\q06\\QN05Y\\qiang mian 01.dds",
+      "world\\q06\\QN05\\qiang mian 01.dds",
+      "world\\q06\\QN06\\qiang mian 01.dds",
+      "world\\q06\\QN07\\qiang mian 01.dds",
+      "world\\q06\\QN11Y\\qiang mian 01.dds",
+      "world\\q06\\QN11\\qiang mian 01.dds",
+      "world\\q06\\QN12Y\\qiang mian 01.dds",
+      "world\\q06\\QN12\\qiang mian 01.dds",
+      "world\\q06\\QN19\\qiang mian 01.dds",
+      "world\\q06\\QN20\\qiang mian 01.dds",
+      "world\\q06\\QN22\\qiang mian 01.dds",
+      "world\\q09\\N01\\qiang mian 01.dds",
+      "world\\q09\\N02\\qiang mian 01.dds",
+      "world\\q09\\N05\\qiang mian 01.dds",
+      "world\\q09\\N10\\qiang mian 01.dds",
+      "world\\q10\\N03\\qiang mian 01.dds",
+      "world\\q10\\N04\\qiang mian 01.dds",
+      "world\\q10\\N06\\qiang mian 01.dds",
+      "world\\q10\\N07\\qiang mian 01.dds",
+      "world\\q11\\WN01\\qiang mian 01.dds",
+      "world\\q11\\WN02\\qiang mian 01.dds",
+      "world\\q11\\WN04\\qiang mian 01.dds",
+      "world\\q11\\WN05\\qiang mian 01.dds",
+      "world\\q13\\N01\\qiang mian 01.dds",
+      "world\\q13\\N02\\qiang mian 01.dds",
+      "world\\q13\\N03\\qiang mian 01.dds",
+      "world\\q13\\N041\\qiang mian 01.dds",
+      "world\\q13\\N042\\qiang mian 01.dds"
+    ],
+    "qiangbi": [
+      "world\\q11\\WN01\\qiangbi.dds"
+    ],
+    "side 04": [
+      "world\\q14\\BN01\\side 04.dds",
+      "world\\q14\\BN02\\side 04.dds",
+      "world\\q14\\BN03\\side 04.dds",
+      "world\\q14\\BN04\\side 04.dds",
+      "world\\q14\\BN05\\side 04.dds",
+      "world\\q14\\BN06\\side 04.dds",
+      "world\\q14\\BN07\\side 04.dds",
+      "world\\q14\\LN01\\side 04.dds"
+    ],
+    "wall 01": [
+      "world\\q10\\N01\\wall 01.dds",
+      "world\\q10\\N05\\wall 01.dds",
+      "world\\q11\\WN03\\wall 01.dds",
+      "world\\q14\\BN01\\wall 01.dds"
+    ],
+    "wall01": [
+      "world\\q03\\XN07\\wall01.dds",
+      "world\\q04\\CN101\\wall01.dds",
+      "world\\q04\\CN102\\wall01.dds",
+      "world\\q04\\HN03\\wall01.dds",
+      "world\\q09\\N03\\wall01.dds",
+      "world\\q09\\N06\\wall01.dds",
+      "world\\q13\\N05\\wall01.dds",
+      "world\\q13\\N06\\wall01.dds",
+      "world\\q14\\BN04\\wall01.dds"
+    ],
+    "wj05": [
+      "world\\m19\\1\\wj05.dds",
+      "world\\q06\\Q06QY\\wj05.dds",
+      "world\\q06\\Q06Q\\wj05.dds",
+      "world\\q06\\QN21\\wj05.dds"
+    ]
+  },
+  "actor_candidates": {
+    "101_3": [
+      "PALActor\\101J09\\101_3.png",
+      "PALActor\\101J25_J26\\101_3.png",
+      "PALActor\\101J28\\101_3.png",
+      "PALActor\\101J33\\101_3.png",
+      "PALActor\\101T01\\101_3.png",
+      "PALActor\\101T02\\101_3.png",
+      "PALActor\\101T03\\101_3.png",
+      "PALActor\\101T04\\101_3.png",
+      "PALActor\\101T06\\101_3.png",
+      "PALActor\\101\\101_3.png",
+      "PALActor\\236J01\\101_3.dds",
+      "PALActor\\236\\101_3.dds",
+      "PALActor\\255\\101_3.dds"
+    ]
+  },
+  "scope": "diffuse texture names checked against same extracted scene directory; mask/lightmap/UV animation not checked"
+}

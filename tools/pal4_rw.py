@@ -437,7 +437,7 @@ def _read_geometry(data: bytes, chunk: Chunk, index: int) -> Geometry:
     )
 
 
-def parse_actor_dff(data: bytes) -> ActorDff:
+def parse_actor_dff(data: bytes, *, skipped_nonfinite: list[int] | None = None) -> ActorDff:
     """Parse the visible actor data and HAnim hierarchy from one original DFF."""
     root_chunks = _chunks(data, 12, len(data))
     root_id, root_size = struct.unpack_from("<II", data, 0)
@@ -515,10 +515,17 @@ def parse_actor_dff(data: bytes) -> ActorDff:
     geometry_chunks = [chunk for chunk in geometry_contents if chunk.id == 0x0F]
     if geometry_count != len(geometry_chunks):
         raise RwFormatError("DFF geometry count mismatch")
-    geometries = [
-        _read_geometry(data, chunk, index)
-        for index, chunk in enumerate(geometry_chunks)
-    ]
+    geometries = []
+    for index, chunk in enumerate(geometry_chunks):
+        try:
+            geometries.append(_read_geometry(data, chunk, index))
+        except RwFormatError as exc:
+            if skipped_nonfinite is None or not str(exc).startswith("non-finite float at "):
+                raise
+            # An optional effect preview can omit a broken submesh. Keep the
+            # atomic -> geometry indexing intact without making up vertices.
+            skipped_nonfinite.append(index)
+            geometries.append(Geometry(index, 0, [], [], None, [], [], None, True))
 
     atomics: list[Atomic] = []
     for chunk in root_chunks:

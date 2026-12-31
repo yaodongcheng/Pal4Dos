@@ -1,0 +1,539 @@
+{
+ "schema": "pal4dos-spell-schedule-coverage-v1",
+ "groups": {
+  "magic": {
+   "totals": {
+    "effect_groups": 366,
+    "finite": 273,
+    "unbounded_negative_expect": 93,
+    "targets": 45,
+    "targets_with_unbounded": 9,
+    "targets_all_finite": 36
+   },
+   "targets": [
+    {
+     "target_effect": "H_442_X01",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_465_X01",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B05_X02.1",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B05_X04",
+     "finite": 5,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B11_X04",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B12_X01_4",
+     "finite": 4,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B12_X03_2",
+     "finite": 5,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B14_X01",
+     "finite": 9,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B14_X02",
+     "finite": 46,
+     "unbounded_negative_expect": 10
+    },
+    {
+     "target_effect": "H_B16_X02",
+     "finite": 10,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B16_X03",
+     "finite": 10,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B17_X01.1",
+     "finite": 6,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B19_X01.1",
+     "finite": 5,
+     "unbounded_negative_expect": 20
+    },
+    {
+     "target_effect": "H_B20_X01.1",
+     "finite": 5,
+     "unbounded_negative_expect": 23
+    },
+    {
+     "target_effect": "H_B21_X01.1",
+     "finite": 6,
+     "unbounded_negative_expect": 23
+    },
+    {
+     "target_effect": "H_TM01_4",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS001",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS002",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS003",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS004",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS005",
+     "finite": 3,
+     "unbounded_negative_expect": 10
+    },
+    {
+     "target_effect": "H_XS006",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS007",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS008",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS009",
+     "finite": 12,
+     "unbounded_negative_expect": 1
+    },
+    {
+     "target_effect": "H_XS010",
+     "finite": 2,
+     "unbounded_negative_expect": 1
+    },
+    {
+     "target_effect": "H_XS011",
+     "finite": 24,
+     "unbounded_negative_expect": 4
+    },
+    {
+     "target_effect": "H_XS012",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS013",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS014",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS015",
+     "finite": 6,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS016",
+     "finite": 3,
+     "unbounded_negative_expect": 1
+    },
+    {
+     "target_effect": "H_XS017",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS018",
+     "finite": 18,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS019",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS020",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS021",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS022",
+     "finite": 8,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS023",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS025",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS026",
+     "finite": 5,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS027",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS028",
+     "finite": 12,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS029",
+     "finite": 8,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS030",
+     "finite": 21,
+     "unbounded_negative_expect": 0
+    }
+   ]
+  },
+  "stunt": {
+   "totals": {
+    "effect_groups": 301,
+    "finite": 245,
+    "unbounded_negative_expect": 56,
+    "targets": 57,
+    "targets_with_unbounded": 3,
+    "targets_all_finite": 54
+   },
+   "targets": [
+    {
+     "target_effect": "H_401_X01_1",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_404_X01",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_410_X01",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_421_X01_1",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_422_X01_1",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_432_X02_1",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_442_X01",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_443_X01",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_456_X01",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_458_X01_1",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_460_X01.1",
+     "finite": 13,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_465_X01",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_466_X01",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_482_X01.2",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_495_X01",
+     "finite": 11,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_496_X01",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_497_X01",
+     "finite": 3,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_519_X01.1",
+     "finite": 13,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B05_X01.1",
+     "finite": 5,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B05_X02.1",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B06_X02.1",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B07_X01_1",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B07_X02_1",
+     "finite": 9,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B09_X02.2",
+     "finite": 16,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B09_X03_1",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B11_X01.1",
+     "finite": 4,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B17_X01.1",
+     "finite": 6,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B17_X02_2",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B17_X03_2",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B19_X02.1",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B19_X04.2",
+     "finite": 9,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B19_X06.1",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B20_X02_1",
+     "finite": 2,
+     "unbounded_negative_expect": 9
+    },
+    {
+     "target_effect": "H_B20_X03.1",
+     "finite": 4,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B21_X02_1",
+     "finite": 2,
+     "unbounded_negative_expect": 9
+    },
+    {
+     "target_effect": "H_B21_X03.1",
+     "finite": 4,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_B21_X04.1",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TH03.1",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TH04_2",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TH05",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TL01",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TL02_1",
+     "finite": 6,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TL03",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TL04",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TL05",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TL06_3.1",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TM01_4",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TM02_3",
+     "finite": 21,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TM04_3",
+     "finite": 8,
+     "unbounded_negative_expect": 38
+    },
+    {
+     "target_effect": "H_TM06.2",
+     "finite": 6,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TY01_2",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TY02_3.1",
+     "finite": 29,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TY03_2",
+     "finite": 2,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TY04.3",
+     "finite": 11,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_TY06_3.1",
+     "finite": 6,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS006",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    },
+    {
+     "target_effect": "H_XS021",
+     "finite": 1,
+     "unbounded_negative_expect": 0
+    }
+   ]
+  }
+ }
+}

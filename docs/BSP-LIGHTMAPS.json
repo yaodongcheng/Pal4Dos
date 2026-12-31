@@ -1,0 +1,80 @@
+{
+ "schema": "pal4dos-bsp-lightmap-inventory-v1",
+ "bsp_count": 254,
+ "bps_with_lightmap_names": 250,
+ "per_bsp_name_entries": 971,
+ "distinct_names": 511,
+ "resolved_same_directory": 883,
+ "missing_entries": 88,
+ "distinct_missing_names": 20,
+ "missing_names": [
+  "01LightingMap",
+  "02LightingMap",
+  "03LightingMap",
+  "15LightingMap",
+  "3188LightingMap",
+  "Box18LightingMap",
+  "Box424LightingMap",
+  "Box42s14LightingMap",
+  "Box71LightingMap",
+  "LightingMap",
+  "Plane01LightingMap",
+  "chi01LightingMap",
+  "kuai01LightingMap",
+  "mian01LightingMap",
+  "shanLightingMap",
+  "tai01LightingMap",
+  "xiang01LightingMap",
+  "zhu03LightingMap",
+  "zhu04LightingMap",
+  "zi11LightingMap"
+ ],
+ "elsewhere_any_scene": {
+  "01LightingMap": [
+   "combatworld\\m02a\\M02A\\01LightingMap.dds",
+   "combatworld\\m03c\\M03C\\01LightingMap.dds",
+   "combatworld\\m07d\\M07D\\01LightingMap.dds",
+   "combatworld\\m19a\\M19A\\01LightingMap.dds",
+   "combatworld\\m19b\\M19B\\01LightingMap.dds",
+   "combatworld\\q02\\Q02\\01LightingMap.dds",
+   "world\\q09\\N01\\01LightingMap.dds"
+  ],
+  "02LightingMap": [
+   "combatworld\\m05\\M05\\02LightingMap.dds",
+   "world\\q06\\QN03\\02LightingMap.dds"
+  ],
+  "Box424LightingMap": [
+   "world\\q01\\N01\\Box424LightingMap.png"
+  ],
+  "Box71LightingMap": [
+   "world\\m01\\1\\Box71LightingMap.dds"
+  ],
+  "Plane01LightingMap": [
+   "world\\m06\\3\\Plane01LightingMap.dds",
+   "world\\m07\\11\\Plane01LightingMap.dds",
+   "world\\m07\\7\\Plane01LightingMap.dds",
+   "world\\m08\\5\\Plane01LightingMap.dds",
+   "world\\m14\\2\\Plane01LightingMap.dds",
+   "world\\m15\\1\\Plane01LightingMap.dds",
+   "world\\m18\\1\\Plane01LightingMap.dds",
+   "world\\m19\\2\\Plane01LightingMap.png",
+   "world\\q04\\CN01Y\\Plane01LightingMap.dds",
+   "world\\q04\\CN01\\Plane01LightingMap.dds",
+   "world\\q04\\HN04\\Plane01LightingMap.dds",
+   "world\\q04\\Q04HY\\Plane01LightingMap.dds",
+   "world\\q04\\Q04H\\Plane01LightingMap.dds",
+   "world\\q06\\Q06JH\\Plane01LightingMap.dds",
+   "world\\q06\\Q06J\\Plane01LightingMap.dds",
+   "world\\q07\\N02\\Plane01LightingMap.dds",
+   "world\\q07\\Q07\\Plane01LightingMap.dds",
+   "world\\q11\\WN04\\Plane01LightingMap.dds",
+   "world\\q14\\Q14W\\Plane01LightingMap.dds"
+  ],
+  "shanLightingMap": [
+   "world\\q06\\Q06QY\\shanLightingMap.dds",
+   "world\\q09\\Q09Y\\shanLightingMap.dds",
+   "world\\q09\\Q09\\shanLightingMap.dds"
+  ]
+ },
+ "scope": "material lightmap names checked against same-directory DDS; elsewhere candidates are not automatically resolved; lightmap rendering not implemented"
+}

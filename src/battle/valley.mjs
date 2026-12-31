@@ -241,6 +241,14 @@ export function valley(scene){
  const drops=new T.BufferGeometry(),drift=Float32Array.from({length:330},(_,i)=>i%3===1?rand(.6,5):rand(-12,12))
  drops.setAttribute('position',new T.BufferAttribute(drift,3))
  const motes=new T.Points(drops,new T.PointsMaterial({color:0xffe383,size:.047,transparent:true,opacity:.75}));scene.add(motes)
+ const layers=surfaceLayers(scene,detail,water.uniforms.time,floor,ford,rnd)
+ return {ground,updateSurface:layers,tick(t,distance){
+  water.uniforms.time.value=t;motes.position.set(Math.sin(t*.27),Math.cos(t*.47)*.48,t%32*.08)
+  cut.value=distance<10?distance-.7:distance*.65
+ }}
+}
+export function surfaceLayers(scene,detail,time,floor,ford,rnd,reflection={}){
+ const d=new T.Object3D(),rockGeo=new T.IcosahedronGeometry(1,1)
  const walls=new T.InstancedMesh(rockGeo,new T.MeshStandardMaterial({color:'#ab8359',flatShading:true}),W*H)
  walls.count=0;walls.frustumCulled=false;walls.castShadow=true;scene.add(walls)
  function surfaceMap(){
@@ -248,15 +256,20 @@ export function valley(scene){
   tex.minFilter=tex.magFilter=T.LinearFilter
   return tex
  }
- const coat=surfaceMap(),heat=surfaceMap()
+ const coat=surfaceMap(),heat=surfaceMap(),hot={value:false},impact=new T.Vector4(0,0,-10,0)
  const turbulence=new T.Data3DTexture(Uint8Array.from({length:48**3},()=>rnd()*255),48,48,48)
  turbulence.format=T.RedFormat;turbulence.minFilter=turbulence.magFilter=T.LinearFilter
  turbulence.wrapR=turbulence.wrapS=turbulence.wrapT=T.RepeatWrapping;turbulence.needsUpdate=true
  const surface=new T.ShaderMaterial({transparent:true,depthWrite:false,
-  uniforms:{time:water.uniforms.time,coatMap:{value:coat},heatMap:{value:heat},flow:{value:turbulence},noiseTex:{value:detail}},
+  uniforms:{time,hot,coatMap:{value:coat},heatMap:{value:heat},flow:{value:turbulence},noiseTex:{value:detail},
+   mirrorMap:{value:reflection.map||detail},cloudMap:{value:reflection.clouds||detail},
+   mirrorVP:{value:reflection.vp||new T.Matrix4()},impact:{value:impact}},
   vertexShader:`varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
   fragmentShader:`varying vec3 v;
-   uniform sampler2D coatMap,heatMap,noiseTex;
+   uniform sampler2D coatMap,heatMap,noiseTex,mirrorMap,cloudMap;
+   uniform mat4 mirrorVP;
+   uniform vec4 impact;
+   uniform bool hot;
    uniform highp sampler3D flow;
    uniform float time;
    ${surfaceFilmGLSL}
@@ -265,25 +278,76 @@ export function valley(scene){
      vec2 p=v.xz;
      vec4 bounds=vec4(-11.25,-8.25,22.5,16.5);
      vec2 uv=(p-bounds.xy)/bounds.zw;
-     vec4 q=texture2D(coatMap,uv);
-     vec2 h=texture2D(heatMap,uv).rg;
-     float strength=max(max(q.r,q.g),max(q.b,q.a));
-     if(max(strength,max(h.x,h.y))<.045) discard;
-     float noise=texture2D(noiseTex,p*.33).r;
-     float alpha=smoothstep(.08,.72,strength+.38*(noise-.5))*.84;
-     vec3 shade=vec3(.008,.25,.37)*(.54+noise);
-     shade=mix(shade,vec3(.14,.073,.02)+vec3(.27,.13,.0)*noise,q.r);
-     if(q.b>.01||q.a>.01){
-       vec2 plate=astraIcePlates(p*1.76+(q.a>.1?sin(p.yx*3.+time*6.)*.2:vec2(0.)));
-       float rim=1.-smoothstep(.008,.065,plate.x);
-       vec3 ice=mix(vec3(.32,.65,.85), vec3(.174,.048,.48),q.a);
-       shade=mix(shade,ice*(.64+plate.y*.45)+vec3(.67,.86,1.)*rim,q.b+q.a);
+     vec4 coarse=texture2D(coatMap,uv),heat=texture2D(heatMap,uv);
+     vec3 eye=normalize((cameraPosition-v).xzy);
+     // Steam and flames can project beyond their ground footprint. Reject
+     // rays away from the plume before running the more costly integration.
+     float volume=max(heat.r,heat.g);
+     if(hot&&volume<.04){
+       for(int j=1;j<=7;j++){
+         float z=float(j)*.28;
+         vec2 coord=uv+(eye.xy*z/max(.05,eye.z)-vec2(.086,.022)*z*z)/bounds.zw;
+         vec2 m=texture2D(heatMap,coord).rg;
+         volume=max(volume,max(m.r,m.g));
+       }
      }
-     if(max(h.x,h.y)>.04){
-       vec3 eye=normalize((cameraPosition-v).xzy);
+     if(volume<.04&&dot(coarse+heat,vec4(1.))<.004)discard;
+     vec3 grain=texture2D(noiseTex,p*.276).rgb;
+     vec2 bend=texture2D(noiseTex,p*.107).gb-.5;
+     vec2 jag=.21*bend+.13*(grain.gb-.5);
+     vec2 edge=uv+jag/bounds.zw;
+     vec4 q=texture2D(coatMap,edge);
+     vec4 h=texture2D(heatMap,edge);
+     float cover=dot(q,vec4(1.))+h.a;
+     float noise=grain.r;
+     vec4 clip=mirrorVP*vec4(v,1.);
+     vec2 screen=.5+.5*clip.xy/max(clip.w,.001);
+     vec2 sky=reflect(-eye,vec3(bend*.1,1.)).xy*.45+.5;
+     vec3 cloud=texture2D(cloudMap,sky+p*.016).rgb;
+     float age=max(time-impact.z,0.);
+     vec2 delta=p-impact.xy;
+     float d=length(delta);
+     float wave=d-2.65*age;
+     float amp=exp(-4.*wave*wave-2.*age)*smoothstep(0.,.15,age)*(1.-smoothstep(impact.w,impact.w+1.,d));
+     vec2 impulse=delta/max(d,.001)*amp*cos(18.*wave)*.15;
+     vec2 current=texture2D(noiseTex,p*vec2(.16,.29)+time*vec2(.016,-.028)).gb-.5;
+     vec3 base=vec3(.006,.098,.147)*(.72+.61*noise)+cloud*.038;
+     vec3 shade=astraFilm(noiseTex,mirrorMap,screen,p+jag*.67,eye,base,q,impulse,time);
+     float rim=1.-smoothstep(.0,.30,abs(cover-.54));
+     float mask=smoothstep(.27,.65,cover+.20*(grain.g-.5));
+     float alpha=mask*(.70+.19*q.b+.16*q.r+.11*q.a);
+     if(q.g+q.b>.05){
+       vec2 distortion=(current*.012+impulse*.18)*q.g+jag*.014;
+       vec3 refl=texture2D(mirrorMap,screen+distortion).rgb;
+       float silhouette=1.-smoothstep(.15,.56,dot(refl,vec3(.18,.65,.17)));
+       float grainLight=smoothstep(.59,.83,grain.b+current.x*.32);
+       float frost=smoothstep(.18,.60,q.b)*(1.-smoothstep(.58,1.,q.b));
+       shade+=vec3(.36,.79,.98)*(.23*frost+.11*rim+.15*amp*q.g+.045*grainLight);
+       shade+=cloud*(.08+.14*grainLight)*q.g;
+       shade=mix(shade,refl*vec3(.42,.72,.89),silhouette*(.56*q.g+.19*q.b));
+       if(h.b>.02){
+         vec2 wire=astraIcePlates(p*1.84+jag*3.1+current*.47+floor(time*7.)*.29);
+         float flash=exp(-52.*wire.x)*smoothstep(.21,.69,wire.y);
+         shade=mix(shade,shade*vec3(.46,.49,1.03)+vec3(.018,.006,.061)+vec3(1.3,1.45,2.)*flash,h.b);
+       }
+     }
+     if(h.a>.01){
+       vec2 chip=astraIcePlates(p*6.4+jag*2.3);
+       float relief=chip.x+.14*grain.g;
+       float grit=smoothstep(.12,.24,relief)*smoothstep(.16,.39,chip.y+noise*.16);
+       float light=.5+.5*clamp((dFdx(relief)-dFdy(relief))*6.,-1.,1.);
+       vec3 gravel=mix(vec3(.058,.043,.037),vec3(.32,.22,.135)*(.52+.64*light),grit);
+       shade=mix(shade,gravel*(.4+chip.y)*(.5+noise),h.a);
+       alpha=max(alpha,smoothstep(.32,.68,h.a)*.86);
+     }
+     if(volume>.04||h.x>.04){
        vec4 pl=astraPlume(heatMap,flow,bounds,vec3(p,0.),eye,time,noise,18);
-       shade=pl.rgb+(1.-pl.a)*vec3(.54,.09,.01)*h.x;
-       alpha=max(alpha,max(pl.a,.75*h.x));
+       // astraPlume supplies premultiplied linear radiance. Three blends
+       // straight alpha after tone mapping, so retain the film underneath.
+       float embers=.74*h.x;
+       vec3 rgb=pl.rgb+(1.-pl.a)*(vec3(.62,.082,.009)*embers+shade*alpha*(1.-embers));
+       alpha=pl.a+(1.-pl.a)*(embers+alpha*(1.-embers));
+       shade=rgb/max(alpha,.0001);
      }
      gl_FragColor=vec4(shade,alpha);
      #include <tonemapping_fragment>
@@ -292,13 +356,21 @@ export function valley(scene){
  const layer=new T.PlaneGeometry(22.5,16.5,180,132)
  layer.rotateX(-Math.PI/2)
  const vertices=layer.attributes.position
- for(let i=0;i<vertices.count;i++){
-  const x=vertices.getX(i),z=vertices.getZ(i)
-  vertices.setY(i,Math.max(.02,floor(x,z))+.074)
- }
+ let previousSurface
  const film=new T.Mesh(layer,surface);film.renderOrder=1;scene.add(film)
  function updateSurface(s){
-  walls.count=0;coat.image.data.fill(0);heat.image.data.fill(0)
+  if(previousSurface!==s){
+   previousSurface=s
+   for(let i=0;i<vertices.count;i++){
+    const x=vertices.getX(i),z=vertices.getZ(i)
+    vertices.setY(i,Math.max(.02,floor(x,z))+.074)
+   }
+   vertices.needsUpdate=true
+  }
+  let level=0,count=0
+  const pulse=new T.Vector2()
+  let changed=0
+  hot.value=false;walls.count=0;coat.image.data.fill(0);heat.image.data.fill(0)
   for(const i of s.active){
    const k=s.kind[i],p=point(i),{x,z}=p
    if(k===S.water&&ford(x,z))continue
@@ -306,17 +378,23 @@ export function valley(scene){
     d.position.set(x,floor(x,z)+.61,z);d.scale.set(.44,1.26+.22*Math.sin(i),.4)
     d.rotation.set(.06,i,.03);d.updateMatrix();walls.setMatrixAt(walls.count++,d.matrix)
    }else if(k===S.fire||k===S.steam){
-    heat.image.data[i*4+(k===S.fire?0:1)]=255
+    hot.value=true;heat.image.data[i*4+(k===S.fire?0:1)]=255
    }else{
-    const ch=[S.oil,S.water,S.ice,S.charge].indexOf(k)
+    if(k===S.rubble){heat.image.data[i*4+3]=255;continue}
+    if(k===S.charge)heat.image.data[i*4+2]=255
+    const ch=[S.oil,S.water,S.ice,S.poison].indexOf(k===S.charge?S.water:k)
+    if(ch!==-1){
+     count++;level+=floor(x,z)
+     if(s.dirty.has(i)&&s.sources.has(i)){pulse.x+=x;pulse.y+=z;changed++}
+    }
     if(ch!==-1)coat.image.data[i*4+ch]=255
    }
   }
+  updateSurface.wet=count>0
+  updateSurface.level=count?level/count+.074:0
+  if(changed)impact.set(pulse.x/changed,pulse.y/changed,time.value,Math.sqrt(changed)*.28)
   walls.instanceMatrix.needsUpdate=true;coat.needsUpdate=heat.needsUpdate=true
   s.dirty.clear()
  }
- return {ground,updateSurface,tick(t,distance){
-  water.uniforms.time.value=t;motes.position.set(Math.sin(t*.27),Math.cos(t*.47)*.48,t%32*.08)
-  cut.value=distance<10?distance-.7:distance*.65
- }}
+ return updateSurface
 }

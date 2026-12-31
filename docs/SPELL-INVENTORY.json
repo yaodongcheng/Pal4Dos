@@ -1,0 +1,1385 @@
+{
+  "schema": "pal4dos-spell-inventory-v1",
+  "scope": "entry references only; EFT/HEF playback and skill resolution not implemented",
+  "effect_script_files": 599,
+  "magic": {
+    "rows": 143,
+    "ANIMATION": {
+      "nonempty": 135,
+      "unique": 31
+    },
+    "EFFECT": {
+      "nonempty": 0,
+      "unique": 0,
+      "resolved": 0,
+      "missing": []
+    },
+    "TARGET_EF": {
+      "nonempty": 126,
+      "unique": 45,
+      "resolved": 126,
+      "missing": []
+    },
+    "TARGET_BIND": {
+      "nonempty": 126,
+      "unique": 2
+    },
+    "rows_data": [
+      {
+        "ID": 5000,
+        "NAME": "冰咒",
+        "ATTACHED_SKILL": 7500,
+        "ANIMATION": "H_XS001",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5001,
+        "NAME": "雨润",
+        "ATTACHED_SKILL": 7501,
+        "ANIMATION": "H_XS002",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS002",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5002,
+        "NAME": "烟水还魂",
+        "ATTACHED_SKILL": 7502,
+        "ANIMATION": "H_XS003",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS003",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5003,
+        "NAME": "无相化法",
+        "ATTACHED_SKILL": 7503,
+        "ANIMATION": "H_XS004",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS004",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5004,
+        "NAME": "风雪冰天",
+        "ATTACHED_SKILL": 7504,
+        "ANIMATION": "H_XS006",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS005",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5005,
+        "NAME": "五气连波",
+        "ATTACHED_SKILL": 7505,
+        "ANIMATION": "H_XS006",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS006",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5006,
+        "NAME": "炎咒",
+        "ATTACHED_SKILL": 7506,
+        "ANIMATION": "H_XS007",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS007",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5007,
+        "NAME": "火暖魄",
+        "ATTACHED_SKILL": 7507,
+        "ANIMATION": "H_XS008",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS008",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5008,
+        "NAME": "三昧真火",
+        "ATTACHED_SKILL": 7508,
+        "ANIMATION": "H_XS009",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS009",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5009,
+        "NAME": "魔焰熔金",
+        "ATTACHED_SKILL": 7509,
+        "ANIMATION": "H_XS010",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS010",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5010,
+        "NAME": "流星火雨",
+        "ATTACHED_SKILL": 7510,
+        "ANIMATION": "H_XS011",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS011",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5011,
+        "NAME": "炼狱火海",
+        "ATTACHED_SKILL": 7511,
+        "ANIMATION": "H_XS009",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS012",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5012,
+        "NAME": "雷咒",
+        "ATTACHED_SKILL": 7512,
+        "ANIMATION": "H_XS013",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS013",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5013,
+        "NAME": "天罡战气",
+        "ATTACHED_SKILL": 7513,
+        "ANIMATION": "H_XS014",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS014",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5014,
+        "NAME": "惊雷闪",
+        "ATTACHED_SKILL": 7514,
+        "ANIMATION": "H_XS015",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS015",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5015,
+        "NAME": "天雷空破",
+        "ATTACHED_SKILL": 7515,
+        "ANIMATION": "H_XS016",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS016",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5016,
+        "NAME": "电擎雷界",
+        "ATTACHED_SKILL": 7516,
+        "ANIMATION": "H_XS017",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS017",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5017,
+        "NAME": "雷动九天",
+        "ATTACHED_SKILL": 7517,
+        "ANIMATION": "H_XS018",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS018",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5018,
+        "NAME": "风咒",
+        "ATTACHED_SKILL": 7518,
+        "ANIMATION": "H_XS019",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5019,
+        "NAME": "仙风云体",
+        "ATTACHED_SKILL": 7519,
+        "ANIMATION": "H_XS020",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS020",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5020,
+        "NAME": "刃风壁",
+        "ATTACHED_SKILL": 7520,
+        "ANIMATION": "H_XS022",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS022",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5021,
+        "NAME": "风卷尘生",
+        "ATTACHED_SKILL": 7521,
+        "ANIMATION": "H_XS021",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS021",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5022,
+        "NAME": "如沐春风",
+        "ATTACHED_SKILL": 7522,
+        "ANIMATION": "H_XS023",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS023",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5023,
+        "NAME": "风归云隐",
+        "ATTACHED_SKILL": 7523,
+        "ANIMATION": "H_XS023",
+        "EFFECT": "",
+        "TARGET_EF": "H_442_X01",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5024,
+        "NAME": "土咒",
+        "ATTACHED_SKILL": 7524,
+        "ANIMATION": "H_XS025",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS025",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5025,
+        "NAME": "真元护体",
+        "ATTACHED_SKILL": 7525,
+        "ANIMATION": "H_XS026",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS026",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5026,
+        "NAME": "承天载物",
+        "ATTACHED_SKILL": 7526,
+        "ANIMATION": "H_XS027",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS027",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5027,
+        "NAME": "流砂袭",
+        "ATTACHED_SKILL": 7527,
+        "ANIMATION": "H_XS028",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS028",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5028,
+        "NAME": "艮山壁障",
+        "ATTACHED_SKILL": 7528,
+        "ANIMATION": "H_XS029",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS029",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5029,
+        "NAME": "星沉地动",
+        "ATTACHED_SKILL": 7529,
+        "ANIMATION": "H_XS030",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS030",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5030,
+        "NAME": "冰刺",
+        "ATTACHED_SKILL": 7628,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5031,
+        "NAME": "云之幻境",
+        "ATTACHED_SKILL": 7629,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5032,
+        "NAME": "业火",
+        "ATTACHED_SKILL": 7630,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS007",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5033,
+        "NAME": "怒炎",
+        "ATTACHED_SKILL": 7631,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS007",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5034,
+        "NAME": "爆烈袭",
+        "ATTACHED_SKILL": 7632,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS011",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5035,
+        "NAME": "离火",
+        "ATTACHED_SKILL": 7633,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS009",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5036,
+        "NAME": "轰雷",
+        "ATTACHED_SKILL": 7634,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS015",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5037,
+        "NAME": "定电",
+        "ATTACHED_SKILL": 7635,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS013",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5038,
+        "NAME": "狂雷",
+        "ATTACHED_SKILL": 7636,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS015",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5039,
+        "NAME": "晴岚击",
+        "ATTACHED_SKILL": 7637,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5040,
+        "NAME": "风声鹤唳",
+        "ATTACHED_SKILL": 7638,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5041,
+        "NAME": "掷岩",
+        "ATTACHED_SKILL": 7639,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS025",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5042,
+        "NAME": "流沙袭",
+        "ATTACHED_SKILL": 7640,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS026",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5043,
+        "NAME": "陷空",
+        "ATTACHED_SKILL": 7641,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS026",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5701,
+        "NAME": "混元风",
+        "ATTACHED_SKILL": 7701,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS021",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5702,
+        "NAME": "旋风咒",
+        "ATTACHED_SKILL": 7702,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5703,
+        "NAME": "邪风术",
+        "ATTACHED_SKILL": 7703,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS021",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5704,
+        "NAME": "魔炎闪空",
+        "ATTACHED_SKILL": 7704,
+        "ANIMATION": "X04",
+        "EFFECT": "",
+        "TARGET_EF": "H_B05_X04",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5705,
+        "NAME": "离魂咒",
+        "ATTACHED_SKILL": 7705,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B05_X02.1",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5706,
+        "NAME": "醉梦引",
+        "ATTACHED_SKILL": 7706,
+        "ANIMATION": "X03",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5707,
+        "NAME": "风露饮",
+        "ATTACHED_SKILL": 7707,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS006",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5708,
+        "NAME": "裂岩击",
+        "ATTACHED_SKILL": 7708,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS025",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5709,
+        "NAME": "泰山压顶",
+        "ATTACHED_SKILL": 7709,
+        "ANIMATION": "X04",
+        "EFFECT": "",
+        "TARGET_EF": "H_B11_X04",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5710,
+        "NAME": "炙焰吼",
+        "ATTACHED_SKILL": 7710,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_B12_X01_4",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5711,
+        "NAME": "魔焰焚",
+        "ATTACHED_SKILL": 17095,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_465_X01",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5712,
+        "NAME": "焚天灭地",
+        "ATTACHED_SKILL": 7712,
+        "ANIMATION": "X03",
+        "EFFECT": "",
+        "TARGET_EF": "H_B12_X03_2",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5713,
+        "NAME": "风羽袭",
+        "ATTACHED_SKILL": 7713,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5714,
+        "NAME": "扬羽流风",
+        "ATTACHED_SKILL": 7714,
+        "ANIMATION": "X03",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS021",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5715,
+        "NAME": "五灵空转",
+        "ATTACHED_SKILL": 7715,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5716,
+        "NAME": "五灵空转",
+        "ATTACHED_SKILL": 7716,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5717,
+        "NAME": "五灵空转",
+        "ATTACHED_SKILL": 7717,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5718,
+        "NAME": "五灵空转",
+        "ATTACHED_SKILL": 7718,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5719,
+        "NAME": "五灵空转",
+        "ATTACHED_SKILL": 7719,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5720,
+        "NAME": "五灵空转",
+        "ATTACHED_SKILL": 7720,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5721,
+        "NAME": "五灵正法",
+        "ATTACHED_SKILL": 7721,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X01",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5722,
+        "NAME": "五灵正法",
+        "ATTACHED_SKILL": 7722,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X01",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5723,
+        "NAME": "五灵正法",
+        "ATTACHED_SKILL": 7723,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X01",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5724,
+        "NAME": "五灵正法",
+        "ATTACHED_SKILL": 7724,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X01",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5725,
+        "NAME": "五灵正法",
+        "ATTACHED_SKILL": 7725,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X01",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5726,
+        "NAME": "五灵正法",
+        "ATTACHED_SKILL": 7726,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X01",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5727,
+        "NAME": "五芒镇邪破",
+        "ATTACHED_SKILL": 7727,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X02",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5728,
+        "NAME": "五芒镇邪破",
+        "ATTACHED_SKILL": 7728,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X02",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5729,
+        "NAME": "五芒镇邪破",
+        "ATTACHED_SKILL": 7729,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X02",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5730,
+        "NAME": "五芒镇邪破",
+        "ATTACHED_SKILL": 7730,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X02",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5731,
+        "NAME": "五芒镇邪破",
+        "ATTACHED_SKILL": 7731,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X02",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5732,
+        "NAME": "五芒镇邪破",
+        "ATTACHED_SKILL": 7732,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B14_X02",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5733,
+        "NAME": "凝露",
+        "ATTACHED_SKILL": 7733,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS002",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5734,
+        "NAME": "长烟落瘴",
+        "ATTACHED_SKILL": 7734,
+        "ANIMATION": "X03",
+        "EFFECT": "",
+        "TARGET_EF": "H_TM01_4",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5735,
+        "NAME": "句芒",
+        "ATTACHED_SKILL": 7735,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5736,
+        "NAME": "奔雷击",
+        "ATTACHED_SKILL": 7736,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_B16_X02",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5737,
+        "NAME": "瞳幽",
+        "ATTACHED_SKILL": 7737,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5738,
+        "NAME": "焚天雷",
+        "ATTACHED_SKILL": 7738,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B16_X03",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5739,
+        "NAME": "瞳幽",
+        "ATTACHED_SKILL": 7739,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5740,
+        "NAME": "雷鸣恸天",
+        "ATTACHED_SKILL": 7740,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_B16_X03",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5741,
+        "NAME": "御风",
+        "ATTACHED_SKILL": 7741,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_B17_X01.1",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 5742,
+        "NAME": "雨恨云愁",
+        "ATTACHED_SKILL": 7742,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_B19_X01.1",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5743,
+        "NAME": "玄霄",
+        "ATTACHED_SKILL": 7743,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5744,
+        "NAME": "燃冰焚炎",
+        "ATTACHED_SKILL": 7744,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_B21_X01.1",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5745,
+        "NAME": "雪舞冰封",
+        "ATTACHED_SKILL": 7745,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_B20_X01.1",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5746,
+        "NAME": "燃冰焚焰",
+        "ATTACHED_SKILL": 7746,
+        "ANIMATION": "",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5747,
+        "NAME": "废除仙术5747",
+        "ATTACHED_SKILL": 7747,
+        "ANIMATION": "X03",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS005",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5748,
+        "NAME": "废除仙术5748",
+        "ATTACHED_SKILL": 7748,
+        "ANIMATION": "",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS012",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 5749,
+        "NAME": "废除仙术5749",
+        "ATTACHED_SKILL": 7749,
+        "ANIMATION": "",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5750,
+        "NAME": "废除仙术5750",
+        "ATTACHED_SKILL": 7750,
+        "ANIMATION": "",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5751,
+        "NAME": "废除仙术5751",
+        "ATTACHED_SKILL": 7751,
+        "ANIMATION": "",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5752,
+        "NAME": "废除仙术5752",
+        "ATTACHED_SKILL": 7752,
+        "ANIMATION": "",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 5753,
+        "NAME": "废除仙术5753",
+        "ATTACHED_SKILL": 7753,
+        "ANIMATION": "",
+        "EFFECT": "",
+        "TARGET_EF": "",
+        "TARGET_BIND": ""
+      },
+      {
+        "ID": 13001,
+        "NAME": "晴岚击",
+        "ATTACHED_SKILL": 7637,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13002,
+        "NAME": "掷岩",
+        "ATTACHED_SKILL": 7639,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS025",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13003,
+        "NAME": "掷岩",
+        "ATTACHED_SKILL": 7639,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS025",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13004,
+        "NAME": "业火",
+        "ATTACHED_SKILL": 7630,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS007",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13005,
+        "NAME": "狂雷",
+        "ATTACHED_SKILL": 7636,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS015",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 13006,
+        "NAME": "冰刺",
+        "ATTACHED_SKILL": 7628,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13007,
+        "NAME": "云之幻境",
+        "ATTACHED_SKILL": 7629,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13008,
+        "NAME": "五气连波",
+        "ATTACHED_SKILL": 7505,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS006",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13009,
+        "NAME": "冰刺",
+        "ATTACHED_SKILL": 7628,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13010,
+        "NAME": "云之幻境",
+        "ATTACHED_SKILL": 7629,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13011,
+        "NAME": "冰刺",
+        "ATTACHED_SKILL": 7628,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13012,
+        "NAME": "定电",
+        "ATTACHED_SKILL": 7635,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS013",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13013,
+        "NAME": "狂雷",
+        "ATTACHED_SKILL": 7636,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS015",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 13014,
+        "NAME": "旋风咒",
+        "ATTACHED_SKILL": 7702,
+        "ANIMATION": "",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13015,
+        "NAME": "旋风咒",
+        "ATTACHED_SKILL": 7702,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13016,
+        "NAME": "旋风咒",
+        "ATTACHED_SKILL": 7702,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13017,
+        "NAME": "旋风咒",
+        "ATTACHED_SKILL": 7702,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13018,
+        "NAME": "风声鹤唳",
+        "ATTACHED_SKILL": 7638,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13019,
+        "NAME": "冰刺",
+        "ATTACHED_SKILL": 7628,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13020,
+        "NAME": "冰刺",
+        "ATTACHED_SKILL": 7628,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13021,
+        "NAME": "云之幻境",
+        "ATTACHED_SKILL": 7629,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13022,
+        "NAME": "邪风术",
+        "ATTACHED_SKILL": 7703,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS021",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 13023,
+        "NAME": "业火",
+        "ATTACHED_SKILL": 7630,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS007",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13024,
+        "NAME": "怒炎",
+        "ATTACHED_SKILL": 7631,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS007",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13025,
+        "NAME": "业火",
+        "ATTACHED_SKILL": 7630,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS007",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13026,
+        "NAME": "爆烈袭",
+        "ATTACHED_SKILL": 7632,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS011",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13027,
+        "NAME": "爆烈袭",
+        "ATTACHED_SKILL": 7632,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS011",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13028,
+        "NAME": "怒炎",
+        "ATTACHED_SKILL": 7631,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS007",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13029,
+        "NAME": "狂雷",
+        "ATTACHED_SKILL": 7636,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS015",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 13030,
+        "NAME": "爆烈袭",
+        "ATTACHED_SKILL": 7632,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS011",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13031,
+        "NAME": "狂雷",
+        "ATTACHED_SKILL": 7636,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS015",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 13032,
+        "NAME": "离火",
+        "ATTACHED_SKILL": 7633,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS009",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13033,
+        "NAME": "离火",
+        "ATTACHED_SKILL": 7633,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS009",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13034,
+        "NAME": "风归云隐",
+        "ATTACHED_SKILL": 7523,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_442_X01",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13035,
+        "NAME": "风声鹤唳",
+        "ATTACHED_SKILL": 7638,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13036,
+        "NAME": "艮山壁障",
+        "ATTACHED_SKILL": 7528,
+        "ANIMATION": "X03",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS029",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13037,
+        "NAME": "炎咒",
+        "ATTACHED_SKILL": 7506,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS007",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13038,
+        "NAME": "三昧真火",
+        "ATTACHED_SKILL": 7508,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS009",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13039,
+        "NAME": "承天载物",
+        "ATTACHED_SKILL": 7526,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS027",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13040,
+        "NAME": "土咒",
+        "ATTACHED_SKILL": 7524,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS025",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13041,
+        "NAME": "雷咒",
+        "ATTACHED_SKILL": 7512,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS013",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13042,
+        "NAME": "惊雷闪",
+        "ATTACHED_SKILL": 7514,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS015",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 13043,
+        "NAME": "如沐春风",
+        "ATTACHED_SKILL": 7522,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS023",
+        "TARGET_BIND": "hook_area"
+      },
+      {
+        "ID": 13044,
+        "NAME": "冰咒",
+        "ATTACHED_SKILL": 7500,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS001",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13045,
+        "NAME": "风咒",
+        "ATTACHED_SKILL": 7518,
+        "ANIMATION": "X02",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      },
+      {
+        "ID": 13046,
+        "NAME": "风咒",
+        "ATTACHED_SKILL": 7518,
+        "ANIMATION": "X01",
+        "EFFECT": "",
+        "TARGET_EF": "H_XS019",
+        "TARGET_BIND": "hook_ef_pos"
+      }
+    ]
+  },
+  "stunt": {
+    "rows": 218,
+    "ANIMATION": {
+      "nonempty": 158,
+      "unique": 11
+    },
+    "EFFECT": {
+      "nonempty": 0,
+      "unique": 0,
+      "resolved": 0,
+      "missing": []
+    },
+    "TARGET_EF": {
+      "nonempty": 121,
+      "unique": 58,
+      "resolved": 120,
+      "missing": [
+        "H_483_X01"
+      ]
+    },
+    "TARGET_BIND": {
+      "nonempty": 121,
+      "unique": 2
+    },
+    "MODEL": {
+      "nonempty": 5,
+      "unique": 4
+    },
+    "ai_cmd_type_counts": {
+      "3": 24,
+      "0": 84,
+      "1": 84,
+      "2": 16,
+      "4": 4,
+      "5": 6
+    }
+  },
+  "skill": {
+    "rows": 700,
+    "EF": {
+      "nonempty": 4,
+      "unique": 4,
+      "resolved": 3,
+      "missing": [
+        "H_TY05_3"
+      ]
+    },
+    "EF1": {
+      "nonempty": 22,
+      "unique": 22,
+      "resolved": 22,
+      "missing": []
+    },
+    "BIND": {
+      "nonempty": 4,
+      "unique": 2
+    },
+    "BIND1": {
+      "nonempty": 22,
+      "unique": 2
+    }
+  },
+  "similar_file_candidates": {
+    "H_483_X01": [
+      "H_483_X01.1.eft"
+    ],
+    "H_TY05_3": []
+  }
+}

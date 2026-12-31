@@ -1,0 +1,2254 @@
+{
+  "summary": {
+    "definitions": 55,
+    "active": 54,
+    "passive": 1,
+    "clips": 28,
+    "effects": 83,
+    "wav": 105,
+    "cues": 259
+  },
+  "heroes": [
+    {
+      "id": "101",
+      "name": "云天河",
+      "cast": "101~Z07",
+      "releaseSeconds": 1.2068970203399658
+    },
+    {
+      "id": "103",
+      "name": "韩菱纱",
+      "cast": "103~Z07",
+      "releaseSeconds": 2.4827589988708496
+    },
+    {
+      "id": "106",
+      "name": "柳梦璃",
+      "cast": "106~Z07",
+      "releaseSeconds": 2.2413790225982666
+    },
+    {
+      "id": "105",
+      "name": "慕容紫英",
+      "cast": "105~Z07",
+      "releaseSeconds": 2.5862069129943848
+    }
+  ],
+  "skills": [
+    {
+      "id": 5500,
+      "name": "猎兽",
+      "kind": "Stunt",
+      "passive": true,
+      "eligibleHeroes": [
+        "101"
+      ],
+      "source": {
+        "level": 2,
+        "rage": 0,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "提高对野兽的伤害（被动技能）",
+        "attachedSkill": 7400,
+        "targetEffect": "",
+        "targetBind": ""
+      },
+      "preview": null
+    },
+    {
+      "id": 5501,
+      "name": "飞羽箭",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "101"
+      ],
+      "source": {
+        "level": 7,
+        "rage": 10,
+        "money": 0,
+        "requiredProp": 3103,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方单体，减精，需要长弓",
+        "attachedSkill": 7401,
+        "targetEffect": "H_TY01_2",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101T01~T01",
+        "effects": [
+          "H_TY01.1",
+          "H_TY01_2"
+        ],
+        "wav": [
+          "WE174.wav",
+          "WE176.wav",
+          "WE177.wav",
+          "WE100.wav"
+        ],
+        "cueCount": 4,
+        "frames": [
+          0,
+          92
+        ]
+      }
+    },
+    {
+      "id": 5502,
+      "name": "落星式",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "101"
+      ],
+      "source": {
+        "level": 0,
+        "rage": 30,
+        "money": 0,
+        "requiredProp": 3106,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方全体，减精，需要玉腰弓",
+        "attachedSkill": 7402,
+        "targetEffect": "H_TY02_3.1",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101T02~T02",
+        "effects": [
+          "H_TY02.1",
+          "H_TY02.2",
+          "H_TY02_3.1"
+        ],
+        "wav": [
+          "WE152.wav",
+          "WE181.wav",
+          "WE180.wav",
+          "WE175.wav",
+          "WE177.wav",
+          "WE162.wav",
+          "WE187.wav",
+          "WE100.wav",
+          "WE179.wav"
+        ],
+        "cueCount": 26,
+        "frames": [
+          102,
+          385
+        ]
+      }
+    },
+    {
+      "id": 5503,
+      "name": "膝裂",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "101"
+      ],
+      "source": {
+        "level": 20,
+        "rage": 30,
+        "money": 0,
+        "requiredProp": 3106,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方单体，减精，减速5回合，需要玉腰弓",
+        "attachedSkill": 7403,
+        "targetEffect": "H_TY03_2",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101T03~T03",
+        "effects": [
+          "H_TY03.1",
+          "H_TY03_2"
+        ],
+        "wav": [
+          "WE182.wav",
+          "WE175.wav",
+          "WE177.wav",
+          "WE183.wav"
+        ],
+        "cueCount": 4,
+        "frames": [
+          396,
+          525
+        ]
+      }
+    },
+    {
+      "id": 5504,
+      "name": "逐月式",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "101"
+      ],
+      "source": {
+        "level": 0,
+        "rage": 40,
+        "money": 0,
+        "requiredProp": 3249,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方单体，减精，需要开元追月弓",
+        "attachedSkill": 7404,
+        "targetEffect": "H_TY04.3",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101T04~T04",
+        "effects": [
+          "H_TY04.1",
+          "H_TY04.2",
+          "H_TY04.3"
+        ],
+        "wav": [
+          "WE184.wav",
+          "WE164.wav",
+          "WE185.wav",
+          "WE175.wav",
+          "WE186.wav",
+          "WE187.wav",
+          "WF037.wav",
+          "WE100.wav"
+        ],
+        "cueCount": 18,
+        "frames": [
+          526,
+          913
+        ]
+      }
+    },
+    {
+      "id": 5505,
+      "name": "狂煞",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "101"
+      ],
+      "source": {
+        "level": 43,
+        "rage": 20,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "自身，减防，加武，5回合",
+        "attachedSkill": 7405,
+        "targetEffect": "",
+        "targetBind": ""
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101~T05",
+        "effects": [
+          "H_TY05.1"
+        ],
+        "wav": [
+          "WE162.wav",
+          "WE195.wav",
+          "WE171.wav",
+          "WE196.wav"
+        ],
+        "cueCount": 6,
+        "frames": [
+          914,
+          1050
+        ]
+      }
+    },
+    {
+      "id": 5506,
+      "name": "恸天贯日式",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "101"
+      ],
+      "source": {
+        "level": 0,
+        "rage": 80,
+        "money": 0,
+        "requiredProp": 3115,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方全体，减精，需要后羿射日弓",
+        "attachedSkill": 7406,
+        "targetEffect": "H_TY06_3.1",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101T06~T06",
+        "effects": [
+          "H_TY06.1",
+          "H_TY06_3.1"
+        ],
+        "wav": [
+          "WE191.wav",
+          "WE190.wav",
+          "WE192.wav",
+          "WE189.wav",
+          "WE188.wav",
+          "WE193.wav",
+          "WE194.wav"
+        ],
+        "cueCount": 9,
+        "frames": [
+          1088,
+          1476
+        ]
+      }
+    },
+    {
+      "id": 5507,
+      "name": "搜囊探宝",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "103"
+      ],
+      "source": {
+        "level": 3,
+        "rage": 5,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "偷窃",
+        "attachedSkill": 7407,
+        "targetEffect": "",
+        "targetBind": ""
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~T01",
+        "effects": [
+          "H_TH01.1",
+          "H_TH01"
+        ],
+        "wav": [
+          "WE152.wav",
+          "WE151.wav"
+        ],
+        "cueCount": 3,
+        "frames": [
+          1520,
+          1581
+        ]
+      }
+    },
+    {
+      "id": 5508,
+      "name": "凌空摘星",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "103"
+      ],
+      "source": {
+        "level": 9,
+        "rage": 15,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方单体，减精，偷窃",
+        "attachedSkill": 7408,
+        "targetEffect": "",
+        "targetBind": ""
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~T02",
+        "effects": [
+          "H_TH02.1",
+          "H_TH01"
+        ],
+        "wav": [
+          "WE152.wav",
+          "WE151.wav",
+          "WE100.wav"
+        ],
+        "cueCount": 3,
+        "frames": [
+          1640,
+          1686
+        ]
+      }
+    },
+    {
+      "id": 5509,
+      "name": "烟雨夺魂",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "103"
+      ],
+      "source": {
+        "level": 17,
+        "rage": 20,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "我方全体，逃跑必定成功",
+        "attachedSkill": 7409,
+        "targetEffect": "H_TH03.1",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~T03",
+        "effects": [
+          "H_TH01",
+          "H_TH03.1"
+        ],
+        "wav": [
+          "WE049.wav"
+        ],
+        "cueCount": 1,
+        "frames": [
+          1720,
+          1763
+        ]
+      }
+    },
+    {
+      "id": 5510,
+      "name": "乾坤一掷",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "103"
+      ],
+      "source": {
+        "level": 25,
+        "rage": 15,
+        "money": 1000,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方全体，减精，需1000金钱",
+        "attachedSkill": 7410,
+        "targetEffect": "H_TH04_2",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~T04",
+        "effects": [
+          "H_TH04.2",
+          "H_TH04.1",
+          "H_TH04_2"
+        ],
+        "wav": [
+          "WE149.wav",
+          "WE066.wav",
+          "WE154.wav",
+          "WE153.wav"
+        ],
+        "cueCount": 5,
+        "frames": [
+          1787,
+          1947
+        ]
+      }
+    },
+    {
+      "id": 5511,
+      "name": "五毒砂",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "103"
+      ],
+      "source": {
+        "level": 34,
+        "rage": 30,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方全体，中任意毒",
+        "attachedSkill": 7411,
+        "targetEffect": "H_TH05",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~T05",
+        "effects": [
+          "H_TH05_J",
+          "H_TH05_1",
+          "H_TH05"
+        ],
+        "wav": [
+          "WE119.wav",
+          "WE118.wav",
+          "WE120.wav"
+        ],
+        "cueCount": 3,
+        "frames": [
+          1962,
+          2176
+        ]
+      }
+    },
+    {
+      "id": 5512,
+      "name": "无影连剑诀",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "103"
+      ],
+      "source": {
+        "level": 45,
+        "rage": 40,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方单体，减精",
+        "attachedSkill": 7412,
+        "targetEffect": "",
+        "targetBind": ""
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~T06",
+        "effects": [
+          "H_TH06.1",
+          "H_TH06"
+        ],
+        "wav": [
+          "WE149.wav",
+          "WE086.wav",
+          "WE121.wav",
+          "WE087.wav",
+          "WE141.wav"
+        ],
+        "cueCount": 10,
+        "frames": [
+          2203,
+          2490
+        ]
+      }
+    },
+    {
+      "id": 5513,
+      "name": "沉水润心",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "106"
+      ],
+      "source": {
+        "level": 11,
+        "rage": 10,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [
+          [
+            3098,
+            1
+          ],
+          [
+            3096,
+            1
+          ]
+        ],
+        "prop": "我方全体，加精。需没药×1，丁香×1",
+        "attachedSkill": 7413,
+        "targetEffect": "H_TL01",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~T01",
+        "effects": [
+          "H_TL01.2",
+          "H_TL01_1",
+          "H_TL01"
+        ],
+        "wav": [
+          "WE156.wav",
+          "WE054.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          2536,
+          2745
+        ]
+      }
+    },
+    {
+      "id": 5514,
+      "name": "天玄五音",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "106"
+      ],
+      "source": {
+        "level": 16,
+        "rage": 10,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "我方全体，武、防、速、运、灵增加，3回合",
+        "attachedSkill": 7414,
+        "targetEffect": "H_TL02_1",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~T02",
+        "effects": [
+          "H_TL02.1",
+          "H_TL02_1"
+        ],
+        "wav": [
+          "WD019.wav",
+          "WE157.wav",
+          "WE057.wav"
+        ],
+        "cueCount": 6,
+        "frames": [
+          2751,
+          2922
+        ]
+      }
+    },
+    {
+      "id": 5515,
+      "name": "熏檀净衣",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "106"
+      ],
+      "source": {
+        "level": 23,
+        "rage": 30,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [
+          [
+            3095,
+            1
+          ],
+          [
+            3097,
+            1
+          ]
+        ],
+        "prop": "我方全体，解毒、异常状态。需广藿香×1，青木香×1",
+        "attachedSkill": 7415,
+        "targetEffect": "H_TL03",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~T03",
+        "effects": [
+          "H_TL03_J",
+          "H_TL03.2",
+          "H_TL03"
+        ],
+        "wav": [
+          "WE048.wav",
+          "WD006.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          2979,
+          3171
+        ]
+      }
+    },
+    {
+      "id": 5516,
+      "name": "苏合通窍",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "106"
+      ],
+      "source": {
+        "level": 29,
+        "rage": 40,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [
+          [
+            3095,
+            1
+          ],
+          [
+            3100,
+            1
+          ],
+          [
+            3098,
+            1
+          ]
+        ],
+        "prop": "我方单体5回合内死亡后立刻复活 。需广藿香×1，龙脑香×1，没药×1",
+        "attachedSkill": 7416,
+        "targetEffect": "H_TL04",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~T04",
+        "effects": [
+          "H_TL04_J",
+          "H_TL01_1",
+          "H_TL04"
+        ],
+        "wav": [
+          "WE048.wav",
+          "WE156.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          3220,
+          3413
+        ]
+      }
+    },
+    {
+      "id": 5517,
+      "name": "醉生梦死",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "106"
+      ],
+      "source": {
+        "level": 39,
+        "rage": 30,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [
+          [
+            3094,
+            1
+          ],
+          [
+            3099,
+            1
+          ],
+          [
+            3100,
+            1
+          ]
+        ],
+        "prop": "敌方全体，“眠”，3回合。需鸢尾香×1，龙脑香×1，乳香×1",
+        "attachedSkill": 7417,
+        "targetEffect": "H_TL05",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~T05",
+        "effects": [
+          "H_TL05_J",
+          "H_TL05_1",
+          "H_TL05"
+        ],
+        "wav": [
+          "WE048.wav",
+          "WD002.wav",
+          "WD003.wav"
+        ],
+        "cueCount": 3,
+        "frames": [
+          3456,
+          3644
+        ]
+      }
+    },
+    {
+      "id": 5518,
+      "name": "魂梦魅曲",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "106"
+      ],
+      "source": {
+        "level": 50,
+        "rage": 30,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方单体，一定机率即死",
+        "attachedSkill": 7418,
+        "targetEffect": "H_TL06_3.1",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~T06",
+        "effects": [
+          "H_TL06.2",
+          "H_TL06_3.1"
+        ],
+        "wav": [
+          "WE158.wav",
+          "WE110.wav",
+          "WE073.wav",
+          "WE070.wav",
+          "WE022.wav",
+          "WE021.wav",
+          "WE064.wav",
+          "WE159.wav"
+        ],
+        "cueCount": 9,
+        "frames": [
+          3664,
+          4134
+        ]
+      }
+    },
+    {
+      "id": 5519,
+      "name": "三才朝元",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "105"
+      ],
+      "source": {
+        "level": 32,
+        "rage": 30,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方全体，减精",
+        "attachedSkill": 7419,
+        "targetEffect": "H_TM01_4",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~T01",
+        "effects": [
+          "H_TM01.1",
+          "H_TM01_4"
+        ],
+        "wav": [
+          "WE162.wav",
+          "WE161.wav",
+          "WE163.wav"
+        ],
+        "cueCount": 3,
+        "frames": [
+          4206,
+          4345
+        ]
+      }
+    },
+    {
+      "id": 5520,
+      "name": "四方肃敛",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "105"
+      ],
+      "source": {
+        "level": 32,
+        "rage": 20,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "自身，加格挡",
+        "attachedSkill": 7420,
+        "targetEffect": "",
+        "targetBind": ""
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~T03",
+        "effects": [
+          "H_TM03.1",
+          "H_TM03.2"
+        ],
+        "wav": [
+          "WE167.wav",
+          "WE168.wav",
+          "WE162.wav",
+          "WE170.wav"
+        ],
+        "cueCount": 4,
+        "frames": [
+          4346,
+          4482
+        ]
+      }
+    },
+    {
+      "id": 5521,
+      "name": "化相真如剑",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "105"
+      ],
+      "source": {
+        "level": 41,
+        "rage": 30,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "敌方单体，减精",
+        "attachedSkill": 7422,
+        "targetEffect": "H_TM06.2",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~T06",
+        "effects": [
+          "H_TM06.1",
+          "H_TM06.2"
+        ],
+        "wav": [
+          "WE168.wav",
+          "WE172.wav",
+          "WE171.wav",
+          "WE162.wav",
+          "WE169.wav",
+          "WE173.wav",
+          "WE163.wav"
+        ],
+        "cueCount": 7,
+        "frames": [
+          4500,
+          4695
+        ]
+      }
+    },
+    {
+      "id": 5522,
+      "name": "五灵归宗",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "105"
+      ],
+      "source": {
+        "level": 37,
+        "rage": 10,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 0,
+        "items": [],
+        "prop": "自身，使攻击者减精",
+        "attachedSkill": 7421,
+        "targetEffect": "",
+        "targetBind": ""
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~T05",
+        "effects": [
+          "H_TM05.2",
+          "H_TM05.3"
+        ],
+        "wav": [
+          "WE168.wav",
+          "WE170.wav",
+          "WE162.wav",
+          "WE160.wav"
+        ],
+        "cueCount": 4,
+        "frames": [
+          4705,
+          4861
+        ]
+      }
+    },
+    {
+      "id": 5523,
+      "name": "千方残光剑",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "105"
+      ],
+      "source": {
+        "level": 47,
+        "rage": 60,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 7445,
+        "items": [],
+        "prop": "敌方全体，减精，需五灵归宗",
+        "attachedSkill": 17024,
+        "targetEffect": "H_TM04_3",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~T04",
+        "effects": [
+          "H_TM04",
+          "H_TM04.2",
+          "H_TM04_3",
+          "H_TM05.3"
+        ],
+        "wav": [
+          "WE160.wav",
+          "WE164.wav",
+          "WE171.wav",
+          "WE166.wav",
+          "WE168.wav",
+          "WE163.wav"
+        ],
+        "cueCount": 33,
+        "frames": [
+          4862,
+          5239
+        ]
+      }
+    },
+    {
+      "id": 5524,
+      "name": "上清破云剑",
+      "kind": "Stunt",
+      "passive": false,
+      "eligibleHeroes": [
+        "105"
+      ],
+      "source": {
+        "level": 53,
+        "rage": 40,
+        "money": 0,
+        "requiredProp": 0,
+        "dependsOn": 7445,
+        "items": [],
+        "prop": "敌方单体，减精，需五灵归宗",
+        "attachedSkill": 17092,
+        "targetEffect": "H_TM02_3",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~T02",
+        "effects": [
+          "H_TM02",
+          "H_TM04.2",
+          "H_TM02_3",
+          "H_TM05.3"
+        ],
+        "wav": [
+          "WE164.wav",
+          "WE160.wav",
+          "WE167.wav",
+          "WE168.wav",
+          "WE166.wav",
+          "WE165.wav",
+          "WE169.wav"
+        ],
+        "cueCount": 7,
+        "frames": [
+          5240,
+          5477
+        ]
+      }
+    },
+    {
+      "id": 5000,
+      "name": "冰咒",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 0,
+        "mp": 15,
+        "points": 5,
+        "totalPoints": 0,
+        "parent": 0,
+        "prop": "敌方单体，减精",
+        "attachedSkill": 7500,
+        "targetEffect": "H_XS001",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~Z07",
+        "effects": [
+          "H_XS001"
+        ],
+        "wav": [
+          "WE068.wav"
+        ],
+        "cueCount": 1,
+        "frames": [
+          3996,
+          4134
+        ]
+      }
+    },
+    {
+      "id": 5001,
+      "name": "雨润",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 0,
+        "mp": 25,
+        "points": 5,
+        "totalPoints": 5,
+        "parent": 0,
+        "prop": "我方单体，加精",
+        "attachedSkill": 7501,
+        "targetEffect": "H_XS002",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~Z07",
+        "effects": [
+          "H_XS002"
+        ],
+        "wav": [
+          "WD004.wav",
+          "WD002.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          4137,
+          4305
+        ]
+      }
+    },
+    {
+      "id": 5002,
+      "name": "烟水还魂",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 0,
+        "mp": 40,
+        "points": 6,
+        "totalPoints": 10,
+        "parent": 5001,
+        "prop": "我方单体，复活、加精",
+        "attachedSkill": 7502,
+        "targetEffect": "H_XS003",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~Z07",
+        "effects": [
+          "H_XS003"
+        ],
+        "wav": [
+          "WD001.wav",
+          "WE062.wav",
+          "WD003.wav"
+        ],
+        "cueCount": 3,
+        "frames": [
+          4308,
+          4521
+        ]
+      }
+    },
+    {
+      "id": 5003,
+      "name": "无相化法",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 0,
+        "mp": 60,
+        "points": 6,
+        "totalPoints": 16,
+        "parent": 0,
+        "prop": "我方单体，“宁”，5回合",
+        "attachedSkill": 7503,
+        "targetEffect": "H_XS004",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~Z07",
+        "effects": [
+          "H_XS004"
+        ],
+        "wav": [
+          "WD017.wav",
+          "WE058.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          4524,
+          4680
+        ]
+      }
+    },
+    {
+      "id": 5004,
+      "name": "风雪冰天",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 0,
+        "mp": 90,
+        "points": 7,
+        "totalPoints": 22,
+        "parent": 5000,
+        "prop": "敌方全体，减精",
+        "attachedSkill": 7504,
+        "targetEffect": "H_XS005",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~Z07",
+        "effects": [
+          "H_XS005"
+        ],
+        "wav": [
+          "WE091.wav",
+          "WE068.wav",
+          "WE138.wav"
+        ],
+        "cueCount": 7,
+        "frames": [
+          4683,
+          4860
+        ]
+      }
+    },
+    {
+      "id": 5005,
+      "name": "五气连波",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 0,
+        "mp": 100,
+        "points": 7,
+        "totalPoints": 29,
+        "parent": 5001,
+        "prop": "我方全体，加精",
+        "attachedSkill": 7505,
+        "targetEffect": "H_XS006",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~Z07",
+        "effects": [
+          "H_XS006"
+        ],
+        "wav": [
+          "WE054.wav",
+          "WE057.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          4866,
+          5052
+        ]
+      }
+    },
+    {
+      "id": 5006,
+      "name": "炎咒",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 1,
+        "mp": 15,
+        "points": 5,
+        "totalPoints": 0,
+        "parent": 0,
+        "prop": "敌方单体，减精",
+        "attachedSkill": 7506,
+        "targetEffect": "H_XS007",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~Z07",
+        "effects": [
+          "H_XS007"
+        ],
+        "wav": [
+          "WE069.wav"
+        ],
+        "cueCount": 1,
+        "frames": [
+          852,
+          1002
+        ]
+      }
+    },
+    {
+      "id": 5007,
+      "name": "火暖魄",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 1,
+        "mp": 20,
+        "points": 5,
+        "totalPoints": 5,
+        "parent": 0,
+        "prop": "我方单体，普通攻击带火属性，9回合",
+        "attachedSkill": 7507,
+        "targetEffect": "H_XS008",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~Z07",
+        "effects": [
+          "H_XS008"
+        ],
+        "wav": [
+          "WE070.wav",
+          "WE071.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          1005,
+          1194
+        ]
+      }
+    },
+    {
+      "id": 5008,
+      "name": "三昧真火",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 1,
+        "mp": 55,
+        "points": 6,
+        "totalPoints": 10,
+        "parent": 5006,
+        "prop": "敌方全体，减精",
+        "attachedSkill": 7508,
+        "targetEffect": "H_XS009",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~Z07",
+        "effects": [
+          "H_XS009"
+        ],
+        "wav": [
+          "WE073.wav",
+          "WE072.wav"
+        ],
+        "cueCount": 3,
+        "frames": [
+          1197,
+          1389
+        ]
+      }
+    },
+    {
+      "id": 5009,
+      "name": "魔焰熔金",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 1,
+        "mp": 50,
+        "points": 6,
+        "totalPoints": 16,
+        "parent": 0,
+        "prop": "敌方单体，防降，3回合",
+        "attachedSkill": 7509,
+        "targetEffect": "H_XS010",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~Z07",
+        "effects": [
+          "H_XS010"
+        ],
+        "wav": [
+          "WE075.wav",
+          "WE074.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          1392,
+          1578
+        ]
+      }
+    },
+    {
+      "id": 5010,
+      "name": "流星火雨",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 1,
+        "mp": 70,
+        "points": 7,
+        "totalPoints": 22,
+        "parent": 5006,
+        "prop": "敌方单体及两侧，减精",
+        "attachedSkill": 7510,
+        "targetEffect": "H_XS011",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~Z07",
+        "effects": [
+          "H_XS011"
+        ],
+        "wav": [
+          "WE076.wav",
+          "WE077.wav",
+          "WE079.wav",
+          "WE078.wav"
+        ],
+        "cueCount": 12,
+        "frames": [
+          1581,
+          1818
+        ]
+      }
+    },
+    {
+      "id": 5011,
+      "name": "炼狱火海",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 1,
+        "mp": 120,
+        "points": 7,
+        "totalPoints": 29,
+        "parent": 5008,
+        "prop": "敌方全体，减精",
+        "attachedSkill": 7511,
+        "targetEffect": "H_XS012",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "103",
+        "clip": "103~Z07",
+        "effects": [
+          "H_XS012"
+        ],
+        "wav": [
+          "WE076.wav",
+          "WE140.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          1821,
+          2016
+        ]
+      }
+    },
+    {
+      "id": 5012,
+      "name": "雷咒",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 2,
+        "mp": 25,
+        "points": 5,
+        "totalPoints": 0,
+        "parent": 0,
+        "prop": "敌方单体，减精",
+        "attachedSkill": 7512,
+        "targetEffect": "H_XS013",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101~Z07",
+        "effects": [
+          "H_XS013"
+        ],
+        "wav": [
+          "WE012.wav"
+        ],
+        "cueCount": 1,
+        "frames": [
+          51,
+          135
+        ]
+      }
+    },
+    {
+      "id": 5013,
+      "name": "天罡战气",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 2,
+        "mp": 20,
+        "points": 5,
+        "totalPoints": 5,
+        "parent": 0,
+        "prop": "我方单体，武增，9回合",
+        "attachedSkill": 7513,
+        "targetEffect": "H_XS014",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101~Z07",
+        "effects": [
+          "H_XS014"
+        ],
+        "wav": [
+          "WE080.wav",
+          "WE155.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          234,
+          369
+        ]
+      }
+    },
+    {
+      "id": 5014,
+      "name": "惊雷闪",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 2,
+        "mp": 60,
+        "points": 6,
+        "totalPoints": 10,
+        "parent": 0,
+        "prop": "敌方全体，减精",
+        "attachedSkill": 7514,
+        "targetEffect": "H_XS015",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101~Z07",
+        "effects": [
+          "H_XS015"
+        ],
+        "wav": [
+          "WE081.wav",
+          "WE082.wav"
+        ],
+        "cueCount": 3,
+        "frames": [
+          138,
+          231
+        ]
+      }
+    },
+    {
+      "id": 5015,
+      "name": "天雷空破",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 2,
+        "mp": 60,
+        "points": 6,
+        "totalPoints": 16,
+        "parent": 5012,
+        "prop": "敌方单体，减仙术防御，3回合",
+        "attachedSkill": 7515,
+        "targetEffect": "H_XS016",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101~Z07",
+        "effects": [
+          "H_XS016"
+        ],
+        "wav": [
+          "WE083.wav",
+          "WE084.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          372,
+          501
+        ]
+      }
+    },
+    {
+      "id": 5016,
+      "name": "电擎雷界",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 2,
+        "mp": 40,
+        "points": 7,
+        "totalPoints": 22,
+        "parent": 5013,
+        "prop": "我方单体，“界”，5回合",
+        "attachedSkill": 7516,
+        "targetEffect": "H_XS017",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101~Z07",
+        "effects": [
+          "H_XS017"
+        ],
+        "wav": [
+          "WE082.wav",
+          "WE080.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          504,
+          621
+        ]
+      }
+    },
+    {
+      "id": 5017,
+      "name": "雷动九天",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 2,
+        "mp": 60,
+        "points": 7,
+        "totalPoints": 29,
+        "parent": 5012,
+        "prop": "敌方单体，减精，定身1回合",
+        "attachedSkill": 7517,
+        "targetEffect": "H_XS018",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "101",
+        "clip": "101~Z07",
+        "effects": [
+          "H_XS018"
+        ],
+        "wav": [
+          "WE079.wav",
+          "WE080.wav",
+          "WE075.wav",
+          "WE085.wav",
+          "WE082.wav"
+        ],
+        "cueCount": 5,
+        "frames": [
+          624,
+          849
+        ]
+      }
+    },
+    {
+      "id": 5018,
+      "name": "风咒",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 3,
+        "mp": 15,
+        "points": 5,
+        "totalPoints": 0,
+        "parent": 0,
+        "prop": "敌方全体，减精",
+        "attachedSkill": 7518,
+        "targetEffect": "H_XS019",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~Z07",
+        "effects": [
+          "H_XS019"
+        ],
+        "wav": [
+          "WE086.wav"
+        ],
+        "cueCount": 1,
+        "frames": [
+          2019,
+          2160
+        ]
+      }
+    },
+    {
+      "id": 5019,
+      "name": "仙风云体",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 3,
+        "mp": 30,
+        "points": 5,
+        "totalPoints": 5,
+        "parent": 0,
+        "prop": "我方全体，速增，5回合",
+        "attachedSkill": 7519,
+        "targetEffect": "H_XS020",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~Z07",
+        "effects": [
+          "H_XS020"
+        ],
+        "wav": [
+          "WE086.wav",
+          "WE087.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          2163,
+          2316
+        ]
+      }
+    },
+    {
+      "id": 5020,
+      "name": "刃风壁",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 3,
+        "mp": 60,
+        "points": 6,
+        "totalPoints": 10,
+        "parent": 5018,
+        "prop": "我方全体，使攻击者减精，3回合",
+        "attachedSkill": 7520,
+        "targetEffect": "H_XS022",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~Z07",
+        "effects": [
+          "H_XS022"
+        ],
+        "wav": [
+          "WE086.wav",
+          "WE088.wav"
+        ],
+        "cueCount": 5,
+        "frames": [
+          2319,
+          2472
+        ]
+      }
+    },
+    {
+      "id": 5021,
+      "name": "风卷尘生",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 3,
+        "mp": 80,
+        "points": 6,
+        "totalPoints": 16,
+        "parent": 5018,
+        "prop": "敌方全体，减精",
+        "attachedSkill": 7521,
+        "targetEffect": "H_XS021",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~Z07",
+        "effects": [
+          "H_XS021"
+        ],
+        "wav": [
+          "WE138.wav"
+        ],
+        "cueCount": 1,
+        "frames": [
+          2475,
+          2613
+        ]
+      }
+    },
+    {
+      "id": 5022,
+      "name": "如沐春风",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 3,
+        "mp": 60,
+        "points": 7,
+        "totalPoints": 22,
+        "parent": 0,
+        "prop": "我方全体，加精",
+        "attachedSkill": 7522,
+        "targetEffect": "H_XS023",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~Z07",
+        "effects": [
+          "H_XS023"
+        ],
+        "wav": [
+          "WE086.wav",
+          "WE090.wav",
+          "WE089.wav"
+        ],
+        "cueCount": 3,
+        "frames": [
+          2616,
+          2802
+        ]
+      }
+    },
+    {
+      "id": 5023,
+      "name": "风归云隐",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 3,
+        "mp": 80,
+        "points": 7,
+        "totalPoints": 29,
+        "parent": 5019,
+        "prop": "我方单体，“隐”，3回合",
+        "attachedSkill": 7523,
+        "targetEffect": "H_442_X01",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "106",
+        "clip": "106~Z07",
+        "effects": [
+          "H_442_X01"
+        ],
+        "wav": [
+          "WD002.wav"
+        ],
+        "cueCount": 1,
+        "frames": [
+          2805,
+          2958
+        ]
+      }
+    },
+    {
+      "id": 5024,
+      "name": "土咒",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 4,
+        "mp": 15,
+        "points": 5,
+        "totalPoints": 0,
+        "parent": 0,
+        "prop": "敌方单体，减精",
+        "attachedSkill": 7524,
+        "targetEffect": "H_XS025",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~Z07",
+        "effects": [
+          "H_XS025"
+        ],
+        "wav": [
+          "WE091.wav"
+        ],
+        "cueCount": 1,
+        "frames": [
+          2976,
+          3108
+        ]
+      }
+    },
+    {
+      "id": 5025,
+      "name": "真元护体",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 4,
+        "mp": 20,
+        "points": 5,
+        "totalPoints": 5,
+        "parent": 0,
+        "prop": "我方单体，防加，9回合",
+        "attachedSkill": 7525,
+        "targetEffect": "H_XS026",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~Z07",
+        "effects": [
+          "H_XS026"
+        ],
+        "wav": [
+          "WE095.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          3111,
+          3273
+        ]
+      }
+    },
+    {
+      "id": 5026,
+      "name": "承天载物",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 4,
+        "mp": 40,
+        "points": 6,
+        "totalPoints": 10,
+        "parent": 0,
+        "prop": "我方单体，加精",
+        "attachedSkill": 7526,
+        "targetEffect": "H_XS027",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~Z07",
+        "effects": [
+          "H_XS027"
+        ],
+        "wav": [
+          "WE096.wav",
+          "WE097.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          3276,
+          3471
+        ]
+      }
+    },
+    {
+      "id": 5027,
+      "name": "流砂袭",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 4,
+        "mp": 45,
+        "points": 6,
+        "totalPoints": 16,
+        "parent": 5024,
+        "prop": "敌方单体，减精",
+        "attachedSkill": 7527,
+        "targetEffect": "H_XS028",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~Z07",
+        "effects": [
+          "H_XS028"
+        ],
+        "wav": [
+          "WE114.wav",
+          "WE100.wav"
+        ],
+        "cueCount": 5,
+        "frames": [
+          3474,
+          3648
+        ]
+      }
+    },
+    {
+      "id": 5028,
+      "name": "艮山壁障",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 4,
+        "mp": 40,
+        "points": 7,
+        "totalPoints": 22,
+        "parent": 5025,
+        "prop": "我方单体，“壁”，5回合",
+        "attachedSkill": 7528,
+        "targetEffect": "H_XS029",
+        "targetBind": "hook_ef_pos"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~Z07",
+        "effects": [
+          "H_XS029"
+        ],
+        "wav": [
+          "WE092.wav",
+          "WE093.wav"
+        ],
+        "cueCount": 2,
+        "frames": [
+          3651,
+          3829
+        ]
+      }
+    },
+    {
+      "id": 5029,
+      "name": "星沉地动",
+      "kind": "Magic",
+      "passive": false,
+      "eligibleHeroes": [
+        "101",
+        "103",
+        "106",
+        "105"
+      ],
+      "source": {
+        "element": 4,
+        "mp": 105,
+        "points": 7,
+        "totalPoints": 29,
+        "parent": 5024,
+        "prop": "敌方全体，减精",
+        "attachedSkill": 7529,
+        "targetEffect": "H_XS030",
+        "targetBind": "hook_area"
+      },
+      "preview": {
+        "caster": "105",
+        "clip": "105~Z07",
+        "effects": [
+          "H_XS030"
+        ],
+        "wav": [
+          "WE094.wav"
+        ],
+        "cueCount": 6,
+        "frames": [
+          3831,
+          3993
+        ]
+      }
+    }
+  ]
+}

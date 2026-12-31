@@ -1,0 +1,75 @@
+import {chromium} from '../docs/.local/browser-test/node_modules/playwright-core/index.mjs'
+import {fileURLToPath} from 'node:url'
+import {mkdirSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const out=fileURLToPath(new URL('../docs/.local/m19/',import.meta.url))
+mkdirSync(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--autoplay-policy=user-gesture-required','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+const p=await browser.newPage({viewport:{width:1120,height:720},offline:true})
+const errors=[]
+p.on('pageerror',e=>{errors.push(e.message);console.log(e.message.slice(0,200))})
+p.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.log(m.text().slice(0,220))}})
+p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
+const shot=async name=>{await p.screenshot({path:out+name+'.jpg',quality:92});console.log(name)}
+const click=q=>p.locator(q).first().click({timeout:40000})
+const wait=(fn,n=40000)=>p.waitForFunction(fn,null,{timeout:n})
+
+const settle=()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
+async function line(delta,name){
+ await p.evaluate(n=>{for(let i=0;i<n;i++)document.querySelector('#forward').click()},delta)
+ await wait(()=>!document.querySelector('#replayVoice').disabled || document.querySelector('#sceneTalk').dataset.line==='158')
+ await settle()
+ console.log(await p.evaluate(()=>[battleView.dialogue.shot,document.querySelector('#sceneTalk').dataset.line,battleView.state.triangles]))
+ await shot(name)
+}
+try{
+ await p.goto(new URL('../dist/Pal4Dos.html',import.meta.url).href,{timeout:120000})
+ await wait(()=>window.battleView,120000)
+ await click('#BtnNewGame')
+ assert.equal(await p.evaluate(()=>battleView.dialogue.overhead),false)
+ await click('#camMode')
+ await line(0,'gate-top')
+ await click('#camMode')
+ await line(0,'gate-first')
+ await line(2,'gate-empty')
+ await line(4,'gate-challenge')
+ await line(3,'gate-close')
+ await click('#omit');await wait(()=>!battleView.state.entering);await settle()
+ assert.equal(await p.evaluate(()=>battleView.dialogue.map),undefined)
+ await shot('battle-gate')
+ await p.evaluate(()=>{document.querySelector('#BtnLoadGame').click();document.querySelectorAll('#chapters button')[2].click()})
+ await line(0,'peak-open')
+ await line(1,'peak-run')
+ await line(3,'peak-pan')
+ await wait(()=>battleView.dialogue.elapsed>3.2)
+ await line(0,'peak-meet')
+ assert.deepEqual(await p.evaluate(()=>Object.keys(battleView.dialogue.positions).sort()),['101','103','105','B19','B21'])
+ await line(4,'peak-hold-start')
+ assert.equal(await p.locator('#sceneTalk').getAttribute('data-line'),'145')
+ await wait(()=>battleView.dialogue.motions.some(([m,k,t])=>m==='101'&&k==='C07'&&t>=1.275))
+ const handPose=()=>p.evaluate(()=>{
+  const a=battleView.game.storyCast.find(a=>a.unit.model==='101')
+  return {time:a.elapsed,clip:a.clip.name,duration:a.clip.duration,clock:battleView.dialogue.elapsed,
+   hands:a.rig.bones.filter(b=>/hand$/i.test(b.name)).map(b=>a.joint(b.name).toArray())}
+ })
+ const held=await handPose()
+ assert.ok(held.hands.length>=2&&Math.abs(held.time-1.275862)<1e-5)
+ await shot('peak-hold')
+ await p.waitForFunction(t=>battleView.dialogue.elapsed>=t,held.clock+2*held.duration,{timeout:120000})
+ const late=await handPose()
+ assert.equal(late.clip,'C07')
+ assert.equal(late.time,held.time)
+ assert.deepEqual(late.hands,held.hands)
+ console.log('46663 hold',held.time,'unchanged for',late.clock-held.clock,'seconds')
+ await shot('peak-held-late')
+ await line(1,'peak-sword')
+ await wait(()=>battleView.dialogue.motions.some(([m,k])=>m==='101'&&k==='C01'))
+ assert.notDeepEqual((await handPose()).hands,held.hands)
+ await shot('peak-release')
+ await click('#camMode');await line(0,'peak-duo-wide');await click('#camMode')
+ await line(13,'peak-side')
+ await click('#camMode')
+ await line(0,'peak-top')
+ await click('#omit');await wait(()=>!battleView.state.entering);await settle();await shot('battle-peak')
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

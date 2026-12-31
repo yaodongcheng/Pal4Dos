@@ -12,12 +12,20 @@ def pack(folder: Path):
     blobs={}
     datafile='battle-data.json'
     manifest=json.loads((folder/datafile).read_text(encoding='utf8'))
-    required={datafile,'main.mjs','actors.mjs','battle.mjs','hud.mjs','valley.mjs',
+    required={datafile,'main.mjs','field.mjs','actors.mjs','battle.mjs','hud.mjs','valley.mjs',
               'three/build/three.core.js','three/examples/jsm/utils/BufferGeometryUtils.js',
               'three/examples/jsm/utils/SkeletonUtils.js','three/examples/jsm/loaders/GLTFLoader.js'}
     required.update(v.removeprefix('./') for v in names.values())
+    required.update(['party.mjs','windows.mjs','HERO-SKILLS.json','items.png'])
+    required.update(['walnut.png','paper.png','clasp.png','compass.png','silver.png','vitals.svg','target.svg'])
+    required.update(['summit.mjs','m19.mjs','chapter.mjs','casting.mjs','skill-pack.json','skill-plans.json'])
+    required.update(k+'.mjs' for k in ('fx','fx-kind','shots','pal4-frame','stunts','sound','direction','assets'))
+    required.update(json.loads((folder/'chapter.json').read_bytes())['files'])
+    required.update(['satchel.png','enamel.png'])
+    required.update(['art.mjs','techniques.png','spells.png','emblems.png','silk.png','commands.png','river.png'])
     required.update(key+'.glb' for key in manifest['events'])
     required.update(key+'.png' for key in manifest['weapons'])
+    required.update(p['sheet'] for p in manifest['portraits'].values())
     for key in sorted(required):
         f=folder/key
         if not f.resolve().is_relative_to(folder.resolve()):
@@ -38,12 +46,12 @@ const archive=ARCHIVE_DATA
 const localBattle=window.localBattle={}, imports={}
 for(const name of Object.keys(archive)){
   const ext=name.split('.').pop()
-  const type={js:'text/javascript',mjs:'text/javascript',glb:'model/gltf-binary',png:'image/png',json:'application/json'}[ext]
+  const type={mp3:'audio/mpeg',js:'text/javascript',mjs:'text/javascript',glb:'model/gltf-binary',png:'image/png',svg:'image/svg+xml',json:'application/json'}[ext]
   const s=archive[name]
   const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0))
   const url=URL.createObjectURL(new Blob([bytes],{type}))
   localBattle[name]=url
-  if(type==='text/javascript')imports['battle/'+name]=url
+  if(type==='text/javascript'||type==='application/json')imports['battle/'+name]=url
   delete archive[name]
 }
 for(const [key,file] of Object.entries(IMPORT_NAMES))imports[key]=localBattle[file.slice(2)]

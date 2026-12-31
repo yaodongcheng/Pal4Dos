@@ -3,11 +3,19 @@
   "version":"0.1.0",
   "private":true,
   "type":"module",
-  "dependencies":{"@astra/engine":"file:vendor/astra-engine-0.27.0.tgz","three":"file:vendor/three-local-0.188.0.tgz"},
+  "dependencies":{"@astra/engine":"file:vendor/astra-engine-0.33.0.tgz","three":"file:vendor/three-local-0.188.0.tgz"},
   "scripts":{
+    "build:atlas":"python -B tools/atlas_actors.py && python -B tools/atlas_worlds.py && python -B tools/atlas_fx.py && python -B tools/atlas_sound.py && python -B tools/build_atlas.py",
+    "test:atlas":"node --test tests/atlas.test.mjs && node tools/atlas_browser.mjs",
     "build":"python -B tools/build_battle.py",
     "start":"node tools/serve.mjs",
-    "check":"npm run build && node --test tests/battle.test.mjs && python -B -m unittest discover -s tests -p test_battle*.py",
-    "test:browser":"node tools/battle_browser.mjs"
+    "check":"npm run build && node --test tests/battle.test.mjs tests/battle_party.test.mjs && python -B -m unittest discover -s tests -p test_battle*.py",
+    "test:windows":"node tools/windows_browser.mjs && python -B tools/build_battle.py --review-frames && node tools/windows_review.mjs && node tools/control_review.mjs && node tools/skill_art_review.mjs && node tools/battle_skin.mjs",
+    "test:browser":"node tools/battle_browser.mjs",
+    "test:casting":"node tools/casting_browser.mjs",
+    "test:boss":"node tools/boss_dialogue_browser.mjs",
+    "test:transition":"node tools/transition_browser.mjs",
+    "test:m19":"node tools/m19_browser.mjs",
+    "test:chapter":"node tools/chapter_browser.mjs"
   }
 }

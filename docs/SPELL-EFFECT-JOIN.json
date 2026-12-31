@@ -1,0 +1,2470 @@
+{
+ "schema": "pal4dos-spell-effect-join-v1",
+ "groups": {
+  "magic": {
+   "unique_targets": 45,
+   "found": 45,
+   "missing": [],
+   "total_graph_bytes": 5364502,
+   "texture_refs": 1906,
+   "missing_textures": {
+    "未设置": 369,
+    "HY\\113 拷贝.png": 3
+   },
+   "entries": [
+    {
+     "target_effect": "H_442_X01",
+     "used_by": [
+      {
+       "id": 5023,
+       "name": "风归云隐"
+      },
+      {
+       "id": 13034,
+       "name": "风归云隐"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 8775,
+     "timing_fields": 20,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 2,
+      "ClumpObject": 1,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_465_X01",
+     "used_by": [
+      {
+       "id": 5711,
+       "name": "魔焰焚"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 26937,
+     "timing_fields": 94,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 4,
+      "ClumpObject": 1,
+      "CylinderObject": 2,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_B05_X02.1",
+     "used_by": [
+      {
+       "id": 5705,
+       "name": "离魂咒"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 23050,
+     "timing_fields": 112,
+     "element_counts": {
+      "BillBordObject": 2,
+      "RtkPrtStdAtomicObject": 2,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B05_X04",
+     "used_by": [
+      {
+       "id": 5704,
+       "name": "魔炎闪空"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 71432,
+     "timing_fields": 222,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 1,
+      "CylinderObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_B11_X04",
+     "used_by": [
+      {
+       "id": 5709,
+       "name": "泰山压顶"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 42219,
+     "timing_fields": 114,
+     "element_counts": {
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 9,
+      "ClumpObject": 2,
+      "StripObject": 1,
+      "Sound3DObject": 3
+     }
+    },
+    {
+     "target_effect": "H_B12_X01_4",
+     "used_by": [
+      {
+       "id": 5710,
+       "name": "炙焰吼"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 108345,
+     "timing_fields": 480,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "CameraObject": 1,
+      "ClumpObject": 2,
+      "EffectObject": 3
+     }
+    },
+    {
+     "target_effect": "H_B12_X03_2",
+     "used_by": [
+      {
+       "id": 5712,
+       "name": "焚天灭地"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 204608,
+     "timing_fields": 892,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 9,
+      "BillBordObject": 1,
+      "CameraObject": 1,
+      "EffectObject": 4,
+      "StripObject": 1,
+      "CylinderObject": 1,
+      "Sound3DObject": 3
+     }
+    },
+    {
+     "target_effect": "H_B14_X01",
+     "used_by": [
+      {
+       "id": 5721,
+       "name": "五灵正法"
+      },
+      {
+       "id": 5722,
+       "name": "五灵正法"
+      },
+      {
+       "id": 5723,
+       "name": "五灵正法"
+      },
+      {
+       "id": 5724,
+       "name": "五灵正法"
+      },
+      {
+       "id": 5725,
+       "name": "五灵正法"
+      },
+      {
+       "id": 5726,
+       "name": "五灵正法"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 150083,
+     "timing_fields": 447,
+     "element_counts": {
+      "CameraObject": 1,
+      "EffectObject": 5
+     }
+    },
+    {
+     "target_effect": "H_B14_X02",
+     "used_by": [
+      {
+       "id": 5727,
+       "name": "五芒镇邪破"
+      },
+      {
+       "id": 5728,
+       "name": "五芒镇邪破"
+      },
+      {
+       "id": 5729,
+       "name": "五芒镇邪破"
+      },
+      {
+       "id": 5730,
+       "name": "五芒镇邪破"
+      },
+      {
+       "id": 5731,
+       "name": "五芒镇邪破"
+      },
+      {
+       "id": 5732,
+       "name": "五芒镇邪破"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 976968,
+     "timing_fields": 3183,
+     "element_counts": {
+      "EffectObject": 5
+     }
+    },
+    {
+     "target_effect": "H_B16_X02",
+     "used_by": [
+      {
+       "id": 5736,
+       "name": "奔雷击"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 91491,
+     "timing_fields": 270,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 4,
+      "EffectObject": 3,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_B16_X03",
+     "used_by": [
+      {
+       "id": 5738,
+       "name": "焚天雷"
+      },
+      {
+       "id": 5740,
+       "name": "雷鸣恸天"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 95294,
+     "timing_fields": 280,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 5,
+      "EffectObject": 3,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_B17_X01.1",
+     "used_by": [
+      {
+       "id": 5741,
+       "name": "御风"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 43413,
+     "timing_fields": 138,
+     "element_counts": {
+      "BillBordObject": 2,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 3,
+      "StripObject": 4,
+      "CylinderObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_B19_X01.1",
+     "used_by": [
+      {
+       "id": 5742,
+       "name": "雨恨云愁"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 246434,
+     "timing_fields": 883,
+     "element_counts": {
+      "Sound3DObject": 3,
+      "BillBordObject": 1,
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 2,
+      "StripObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B20_X01.1",
+     "used_by": [
+      {
+       "id": 5745,
+       "name": "雪舞冰封"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 260487,
+     "timing_fields": 922,
+     "element_counts": {
+      "Sound3DObject": 3,
+      "BillBordObject": 1,
+      "CameraObject": 2,
+      "RtkPrtStdAtomicObject": 3,
+      "ClumpObject": 2,
+      "EffectObject": 5,
+      "StripObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B21_X01.1",
+     "used_by": [
+      {
+       "id": 5744,
+       "name": "燃冰焚炎"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 325807,
+     "timing_fields": 1268,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "BillBordObject": 1,
+      "CameraObject": 2,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 5,
+      "StripObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TM01_4",
+     "used_by": [
+      {
+       "id": 5734,
+       "name": "长烟落瘴"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 21550,
+     "timing_fields": 101,
+     "element_counts": {
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS001",
+     "used_by": [
+      {
+       "id": 5000,
+       "name": "冰咒"
+      },
+      {
+       "id": 5030,
+       "name": "冰刺"
+      },
+      {
+       "id": 5031,
+       "name": "云之幻境"
+      },
+      {
+       "id": 13006,
+       "name": "冰刺"
+      },
+      {
+       "id": 13007,
+       "name": "云之幻境"
+      },
+      {
+       "id": 13009,
+       "name": "冰刺"
+      },
+      {
+       "id": 13010,
+       "name": "云之幻境"
+      },
+      {
+       "id": 13011,
+       "name": "冰刺"
+      },
+      {
+       "id": 13019,
+       "name": "冰刺"
+      },
+      {
+       "id": 13020,
+       "name": "冰刺"
+      },
+      {
+       "id": 13021,
+       "name": "云之幻境"
+      },
+      {
+       "id": 13044,
+       "name": "冰咒"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 34240,
+     "timing_fields": 92,
+     "element_counts": {
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 6,
+      "ClumpObject": 4,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS002",
+     "used_by": [
+      {
+       "id": 5001,
+       "name": "雨润"
+      },
+      {
+       "id": 5733,
+       "name": "凝露"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 28692,
+     "timing_fields": 87,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 2,
+      "EffectObject": 2,
+      "StripObject": 3,
+      "CylinderObject": 2,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS003",
+     "used_by": [
+      {
+       "id": 5002,
+       "name": "烟水还魂"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 49761,
+     "timing_fields": 148,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 6,
+      "EffectObject": 1,
+      "Sound3DObject": 3
+     }
+    },
+    {
+     "target_effect": "H_XS004",
+     "used_by": [
+      {
+       "id": 5003,
+       "name": "无相化法"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 33191,
+     "timing_fields": 125,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 1,
+      "EffectObject": 2,
+      "CylinderObject": 5,
+      "Sound3DObject": 3
+     }
+    },
+    {
+     "target_effect": "H_XS005",
+     "used_by": [
+      {
+       "id": 5004,
+       "name": "风雪冰天"
+      },
+      {
+       "id": 5747,
+       "name": "废除仙术5747"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 146772,
+     "timing_fields": 529,
+     "element_counts": {
+      "Sound3DObject": 7,
+      "BillBordObject": 1,
+      "CameraObject": 2,
+      "RtkPrtStdAtomicObject": 3,
+      "ClumpObject": 1,
+      "EffectObject": 2,
+      "StripObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS006",
+     "used_by": [
+      {
+       "id": 5005,
+       "name": "五气连波"
+      },
+      {
+       "id": 5707,
+       "name": "风露饮"
+      },
+      {
+       "id": 13008,
+       "name": "五气连波"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 42114,
+     "timing_fields": 126,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 6,
+      "StripObject": 6,
+      "CylinderObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS007",
+     "used_by": [
+      {
+       "id": 5006,
+       "name": "炎咒"
+      },
+      {
+       "id": 5032,
+       "name": "业火"
+      },
+      {
+       "id": 5033,
+       "name": "怒炎"
+      },
+      {
+       "id": 13004,
+       "name": "业火"
+      },
+      {
+       "id": 13023,
+       "name": "业火"
+      },
+      {
+       "id": 13024,
+       "name": "怒炎"
+      },
+      {
+       "id": 13025,
+       "name": "业火"
+      },
+      {
+       "id": 13028,
+       "name": "怒炎"
+      },
+      {
+       "id": 13037,
+       "name": "炎咒"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 25590,
+     "timing_fields": 76,
+     "element_counts": {
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS008",
+     "used_by": [
+      {
+       "id": 5007,
+       "name": "火暖魄"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 29778,
+     "timing_fields": 90,
+     "element_counts": {
+      "BillBordObject": 2,
+      "RtkPrtStdAtomicObject": 5,
+      "StripObject": 3,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS009",
+     "used_by": [
+      {
+       "id": 5008,
+       "name": "三昧真火"
+      },
+      {
+       "id": 5035,
+       "name": "离火"
+      },
+      {
+       "id": 13032,
+       "name": "离火"
+      },
+      {
+       "id": 13033,
+       "name": "离火"
+      },
+      {
+       "id": 13038,
+       "name": "三昧真火"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 137233,
+     "timing_fields": 380,
+     "element_counts": {
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS010",
+     "used_by": [
+      {
+       "id": 5009,
+       "name": "魔焰熔金"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 33738,
+     "timing_fields": 104,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 1,
+      "EffectObject": 1,
+      "CylinderObject": 2,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS011",
+     "used_by": [
+      {
+       "id": 5010,
+       "name": "流星火雨"
+      },
+      {
+       "id": 5034,
+       "name": "爆烈袭"
+      },
+      {
+       "id": 13026,
+       "name": "爆烈袭"
+      },
+      {
+       "id": 13027,
+       "name": "爆烈袭"
+      },
+      {
+       "id": 13030,
+       "name": "爆烈袭"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 350858,
+     "timing_fields": 934,
+     "element_counts": {
+      "CameraObject": 1,
+      "ClumpObject": 1,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS012",
+     "used_by": [
+      {
+       "id": 5011,
+       "name": "炼狱火海"
+      },
+      {
+       "id": 5748,
+       "name": "废除仙术5748"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 90719,
+     "timing_fields": 445,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "BillBordObject": 2,
+      "CameraObject": 2,
+      "RtkPrtStdAtomicObject": 2,
+      "ClumpObject": 1,
+      "EffectObject": 1,
+      "StripObject": 4,
+      "CylinderObject": 3
+     }
+    },
+    {
+     "target_effect": "H_XS013",
+     "used_by": [
+      {
+       "id": 5012,
+       "name": "雷咒"
+      },
+      {
+       "id": 5037,
+       "name": "定电"
+      },
+      {
+       "id": 13012,
+       "name": "定电"
+      },
+      {
+       "id": 13041,
+       "name": "雷咒"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 15628,
+     "timing_fields": 46,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 2,
+      "ThunderObject": 1,
+      "StripObject": 1,
+      "SequnceAnimObject": 1,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS014",
+     "used_by": [
+      {
+       "id": 5013,
+       "name": "天罡战气"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 41164,
+     "timing_fields": 135,
+     "element_counts": {
+      "BillBordObject": 3,
+      "ClumpObject": 1,
+      "EffectObject": 1,
+      "StripObject": 3,
+      "CylinderObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS015",
+     "used_by": [
+      {
+       "id": 5014,
+       "name": "惊雷闪"
+      },
+      {
+       "id": 5036,
+       "name": "轰雷"
+      },
+      {
+       "id": 5038,
+       "name": "狂雷"
+      },
+      {
+       "id": 13005,
+       "name": "狂雷"
+      },
+      {
+       "id": 13013,
+       "name": "狂雷"
+      },
+      {
+       "id": 13029,
+       "name": "狂雷"
+      },
+      {
+       "id": 13031,
+       "name": "狂雷"
+      },
+      {
+       "id": 13042,
+       "name": "惊雷闪"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 120162,
+     "timing_fields": 382,
+     "element_counts": {
+      "CameraObject": 1,
+      "EffectObject": 5,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS016",
+     "used_by": [
+      {
+       "id": 5015,
+       "name": "天雷空破"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 68022,
+     "timing_fields": 254,
+     "element_counts": {
+      "DynamicStripObject": 2,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 1,
+      "ThunderObject": 4,
+      "StripObject": 3,
+      "CylinderObject": 3,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS017",
+     "used_by": [
+      {
+       "id": 5016,
+       "name": "电擎雷界"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 43149,
+     "timing_fields": 154,
+     "element_counts": {
+      "DynamicStripObject": 2,
+      "BillBordObject": 1,
+      "EffectObject": 1,
+      "StripObject": 6,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS018",
+     "used_by": [
+      {
+       "id": 5017,
+       "name": "雷动九天"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 217808,
+     "timing_fields": 699,
+     "element_counts": {
+      "BillBordObject": 1,
+      "CameraObject": 2,
+      "RtkPrtStdAtomicObject": 3,
+      "ClumpObject": 1,
+      "EffectObject": 4,
+      "StripObject": 9,
+      "Sound3DObject": 5
+     }
+    },
+    {
+     "target_effect": "H_XS019",
+     "used_by": [
+      {
+       "id": 5018,
+       "name": "风咒"
+      },
+      {
+       "id": 5039,
+       "name": "晴岚击"
+      },
+      {
+       "id": 5040,
+       "name": "风声鹤唳"
+      },
+      {
+       "id": 5702,
+       "name": "旋风咒"
+      },
+      {
+       "id": 5713,
+       "name": "风羽袭"
+      },
+      {
+       "id": 13001,
+       "name": "晴岚击"
+      },
+      {
+       "id": 13014,
+       "name": "旋风咒"
+      },
+      {
+       "id": 13015,
+       "name": "旋风咒"
+      },
+      {
+       "id": 13016,
+       "name": "旋风咒"
+      },
+      {
+       "id": 13017,
+       "name": "旋风咒"
+      },
+      {
+       "id": 13018,
+       "name": "风声鹤唳"
+      },
+      {
+       "id": 13035,
+       "name": "风声鹤唳"
+      },
+      {
+       "id": 13045,
+       "name": "风咒"
+      },
+      {
+       "id": 13046,
+       "name": "风咒"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 38217,
+     "timing_fields": 129,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 2,
+      "StripObject": 4,
+      "CylinderObject": 4,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS020",
+     "used_by": [
+      {
+       "id": 5019,
+       "name": "仙风云体"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 31956,
+     "timing_fields": 94,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 3,
+      "ClumpObject": 1,
+      "EffectObject": 2,
+      "StripObject": 3,
+      "CylinderObject": 2,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS021",
+     "used_by": [
+      {
+       "id": 5021,
+       "name": "风卷尘生"
+      },
+      {
+       "id": 5701,
+       "name": "混元风"
+      },
+      {
+       "id": 5703,
+       "name": "邪风术"
+      },
+      {
+       "id": 5714,
+       "name": "扬羽流风"
+      },
+      {
+       "id": 13022,
+       "name": "邪风术"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 22946,
+     "timing_fields": 81,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 2,
+      "ClumpObject": 1,
+      "CylinderObject": 4
+     }
+    },
+    {
+     "target_effect": "H_XS022",
+     "used_by": [
+      {
+       "id": 5020,
+       "name": "刃风壁"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 44133,
+     "timing_fields": 139,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 2,
+      "EffectObject": 7,
+      "StripObject": 3,
+      "CylinderObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS023",
+     "used_by": [
+      {
+       "id": 5022,
+       "name": "如沐春风"
+      },
+      {
+       "id": 13043,
+       "name": "如沐春风"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 48811,
+     "timing_fields": 169,
+     "element_counts": {
+      "BillBordObject": 5,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 2,
+      "StripObject": 4,
+      "Sound3DObject": 3
+     }
+    },
+    {
+     "target_effect": "H_XS025",
+     "used_by": [
+      {
+       "id": 5024,
+       "name": "土咒"
+      },
+      {
+       "id": 5041,
+       "name": "掷岩"
+      },
+      {
+       "id": 5708,
+       "name": "裂岩击"
+      },
+      {
+       "id": 13002,
+       "name": "掷岩"
+      },
+      {
+       "id": 13003,
+       "name": "掷岩"
+      },
+      {
+       "id": 13040,
+       "name": "土咒"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 30438,
+     "timing_fields": 84,
+     "element_counts": {
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 5,
+      "ClumpObject": 4,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS026",
+     "used_by": [
+      {
+       "id": 5025,
+       "name": "真元护体"
+      },
+      {
+       "id": 5042,
+       "name": "流沙袭"
+      },
+      {
+       "id": 5043,
+       "name": "陷空"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 27659,
+     "timing_fields": 98,
+     "element_counts": {
+      "EffectObject": 4,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_XS027",
+     "used_by": [
+      {
+       "id": 5026,
+       "name": "承天载物"
+      },
+      {
+       "id": 13039,
+       "name": "承天载物"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 35847,
+     "timing_fields": 121,
+     "element_counts": {
+      "BillBordObject": 5,
+      "RtkPrtStdAtomicObject": 2,
+      "EffectObject": 2,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS028",
+     "used_by": [
+      {
+       "id": 5027,
+       "name": "流砂袭"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 201857,
+     "timing_fields": 589,
+     "element_counts": {
+      "Sound3DObject": 5,
+      "RtkPrtStdAtomicObject": 10,
+      "EffectObject": 5,
+      "StripObject": 3
+     }
+    },
+    {
+     "target_effect": "H_XS029",
+     "used_by": [
+      {
+       "id": 5028,
+       "name": "艮山壁障"
+      },
+      {
+       "id": 13036,
+       "name": "艮山壁障"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 166936,
+     "timing_fields": 486,
+     "element_counts": {
+      "BillBordObject": 1,
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 9,
+      "ClumpObject": 1,
+      "EffectObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS030",
+     "used_by": [
+      {
+       "id": 5029,
+       "name": "星沉地动"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 510190,
+     "timing_fields": 1468,
+     "element_counts": {
+      "CameraObject": 2,
+      "RtkPrtStdAtomicObject": 4,
+      "ClumpObject": 1,
+      "EffectObject": 2,
+      "Sound3DObject": 1
+     }
+    }
+   ]
+  },
+  "stunt": {
+   "unique_targets": 58,
+   "found": 57,
+   "missing": [
+    "H_483_X01"
+   ],
+   "total_graph_bytes": 4724875,
+   "texture_refs": 1641,
+   "missing_textures": {
+    "未设置": 273
+   },
+   "entries": [
+    {
+     "target_effect": "H_401_X01_1",
+     "used_by": [
+      {
+       "id": 15001,
+       "name": "毒雨"
+      },
+      {
+       "id": 15007,
+       "name": "毒雨"
+      },
+      {
+       "id": 15035,
+       "name": "毒雨"
+      },
+      {
+       "id": 15041,
+       "name": "毒雨"
+      },
+      {
+       "id": 15048,
+       "name": "毒雨"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 17873,
+     "timing_fields": 54,
+     "element_counts": {
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_404_X01",
+     "used_by": [
+      {
+       "id": 15002,
+       "name": "暖雾"
+      },
+      {
+       "id": 15020,
+       "name": "灵血咒"
+      },
+      {
+       "id": 15021,
+       "name": "灵血咒"
+      },
+      {
+       "id": 15028,
+       "name": "菩提心法"
+      },
+      {
+       "id": 15031,
+       "name": "佛光普照"
+      },
+      {
+       "id": 15068,
+       "name": "招魂术"
+      },
+      {
+       "id": 15075,
+       "name": "暖雾"
+      },
+      {
+       "id": 15084,
+       "name": "暖雾"
+      },
+      {
+       "id": 15088,
+       "name": "暖雾"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 29070,
+     "timing_fields": 87,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 2,
+      "ClumpObject": 1,
+      "EffectObject": 2,
+      "StripObject": 3,
+      "CylinderObject": 2,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_410_X01",
+     "used_by": [
+      {
+       "id": 15054,
+       "name": "暴怒掌击"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 25302,
+     "timing_fields": 96,
+     "element_counts": {
+      "ClumpObject": 1,
+      "BillBordObject": 3,
+      "RtkPrtStdAtomicObject": 2,
+      "EffectObject": 2,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_421_X01_1",
+     "used_by": [
+      {
+       "id": 15015,
+       "name": "毒焰"
+      },
+      {
+       "id": 15018,
+       "name": "毒焰"
+      },
+      {
+       "id": 15051,
+       "name": "毒焰"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 17878,
+     "timing_fields": 54,
+     "element_counts": {
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_422_X01_1",
+     "used_by": [
+      {
+       "id": 15017,
+       "name": "毒瘴"
+      },
+      {
+       "id": 15073,
+       "name": "毒瘴"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 17874,
+     "timing_fields": 54,
+     "element_counts": {
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_432_X02_1",
+     "used_by": [
+      {
+       "id": 15027,
+       "name": "震地杵"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 37883,
+     "timing_fields": 148,
+     "element_counts": {
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 2,
+      "ThunderObject": 1,
+      "StripObject": 5,
+      "SequnceAnimObject": 1,
+      "CylinderObject": 2,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_442_X01",
+     "used_by": [
+      {
+       "id": 15093,
+       "name": "水镜"
+      },
+      {
+       "id": 15094,
+       "name": "雷壁"
+      },
+      {
+       "id": 15095,
+       "name": "雷界"
+      },
+      {
+       "id": 15096,
+       "name": "风隐"
+      },
+      {
+       "id": 15097,
+       "name": "定气"
+      },
+      {
+       "id": 15101,
+       "name": "定气"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 8775,
+     "timing_fields": 20,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 2,
+      "ClumpObject": 1,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_443_X01",
+     "used_by": [
+      {
+       "id": 5543,
+       "name": "金刚咒"
+      },
+      {
+       "id": 15043,
+       "name": "吉祥如意"
+      },
+      {
+       "id": 15044,
+       "name": "藤甲术"
+      },
+      {
+       "id": 15049,
+       "name": "藤甲术"
+      },
+      {
+       "id": 15069,
+       "name": "嗜武心魔"
+      },
+      {
+       "id": 15076,
+       "name": "金刚咒"
+      },
+      {
+       "id": 15080,
+       "name": "天罡战气"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 8775,
+     "timing_fields": 20,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 2,
+      "ClumpObject": 1,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_456_X01",
+     "used_by": [
+      {
+       "id": 5537,
+       "name": "废除特技5537"
+      },
+      {
+       "id": 5539,
+       "name": "鬼炼狂魔"
+      },
+      {
+       "id": 5565,
+       "name": "封咒诀"
+      },
+      {
+       "id": 5566,
+       "name": "封咒诀"
+      },
+      {
+       "id": 5568,
+       "name": "禁咒诀"
+      },
+      {
+       "id": 5569,
+       "name": "禁咒诀"
+      },
+      {
+       "id": 15009,
+       "name": "地裂绞杀"
+      },
+      {
+       "id": 15012,
+       "name": "绞杀藤"
+      },
+      {
+       "id": 15016,
+       "name": "金蛇狂舞"
+      },
+      {
+       "id": 15029,
+       "name": "禁咒诀"
+      },
+      {
+       "id": 15030,
+       "name": "束身定"
+      },
+      {
+       "id": 15040,
+       "name": "束身定"
+      },
+      {
+       "id": 15042,
+       "name": "一醉千年"
+      },
+      {
+       "id": 15050,
+       "name": "绞杀藤"
+      },
+      {
+       "id": 15052,
+       "name": "鬼降"
+      },
+      {
+       "id": 15053,
+       "name": "鬼炼狂魔"
+      },
+      {
+       "id": 15064,
+       "name": "忘魂咒"
+      },
+      {
+       "id": 15066,
+       "name": "鬼禁"
+      },
+      {
+       "id": 15081,
+       "name": "禁咒诀"
+      },
+      {
+       "id": 15083,
+       "name": "束身定"
+      },
+      {
+       "id": 15085,
+       "name": "禁咒诀"
+      },
+      {
+       "id": 15089,
+       "name": "禁咒诀"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 19502,
+     "timing_fields": 60,
+     "element_counts": {
+      "BillBordObject": 1,
+      "ClumpObject": 1,
+      "EffectObject": 2,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_458_X01_1",
+     "used_by": [
+      {
+       "id": 15025,
+       "name": "毒雷"
+      },
+      {
+       "id": 15060,
+       "name": "毒雷"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 17878,
+     "timing_fields": 54,
+     "element_counts": {
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_460_X01.1",
+     "used_by": [
+      {
+       "id": 15038,
+       "name": "狐啸"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 134187,
+     "timing_fields": 465,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 4,
+      "Sound3DObject": 3
+     }
+    },
+    {
+     "target_effect": "H_465_X01",
+     "used_by": [
+      {
+       "id": 15056,
+       "name": "地裂"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 26937,
+     "timing_fields": 94,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 4,
+      "ClumpObject": 1,
+      "CylinderObject": 2,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_466_X01",
+     "used_by": [
+      {
+       "id": 5553,
+       "name": "废除特技5553"
+      },
+      {
+       "id": 15037,
+       "name": "蛮牛角力"
+      },
+      {
+       "id": 15045,
+       "name": "地裂绞杀"
+      },
+      {
+       "id": 15046,
+       "name": "甩尾袭"
+      },
+      {
+       "id": 15055,
+       "name": "卷土袭"
+      },
+      {
+       "id": 15057,
+       "name": "烈火浑元珠"
+      },
+      {
+       "id": 15062,
+       "name": "凶冥绝杀"
+      },
+      {
+       "id": 15067,
+       "name": "天雷咒"
+      },
+      {
+       "id": 15074,
+       "name": "横扫千军"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 30877,
+     "timing_fields": 121,
+     "element_counts": {
+      "EffectObject": 1,
+      "CylinderObject": 4,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_482_X01.2",
+     "used_by": [
+      {
+       "id": 15077,
+       "name": "破风箭"
+      },
+      {
+       "id": 15078,
+       "name": "群星闪耀"
+      },
+      {
+       "id": 15102,
+       "name": "驱散"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 20740,
+     "timing_fields": 99,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "BillBordObject": 2,
+      "RtkPrtStdAtomicObject": 1,
+      "StripObject": 4
+     }
+    },
+    {
+     "target_effect": "H_483_X01",
+     "used_by": [
+      {
+       "id": 15079,
+       "name": "开山斧"
+      }
+     ],
+     "graph_found": false,
+     "bytes": null,
+     "timing_fields": null,
+     "element_counts": null
+    },
+    {
+     "target_effect": "H_495_X01",
+     "used_by": [
+      {
+       "id": 5554,
+       "name": "废除特技5554"
+      },
+      {
+       "id": 15087,
+       "name": "太乙剑诀"
+      },
+      {
+       "id": 15090,
+       "name": "天罡剑阵"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 197688,
+     "timing_fields": 592,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 1,
+      "EffectObject": 1,
+      "Sound3DObject": 24
+     }
+    },
+    {
+     "target_effect": "H_496_X01",
+     "used_by": [
+      {
+       "id": 15091,
+       "name": "镇邪破"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 37085,
+     "timing_fields": 138,
+     "element_counts": {
+      "BillBordObject": 1,
+      "EffectObject": 2,
+      "StripObject": 4,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_497_X01",
+     "used_by": [
+      {
+       "id": 15092,
+       "name": "吸魂咒"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 35989,
+     "timing_fields": 128,
+     "element_counts": {
+      "BillBordObject": 1,
+      "ClumpObject": 1,
+      "EffectObject": 2,
+      "StripObject": 4,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_519_X01.1",
+     "used_by": [
+      {
+       "id": 15039,
+       "name": "狐啸"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 134363,
+     "timing_fields": 465,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 4,
+      "Sound3DObject": 3
+     }
+    },
+    {
+     "target_effect": "H_B05_X01.1",
+     "used_by": [
+      {
+       "id": 5806,
+       "name": "溅魂爪"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 46107,
+     "timing_fields": 139,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 3,
+      "ClumpObject": 1,
+      "EffectObject": 4,
+      "StripObject": 1,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B05_X02.1",
+     "used_by": [
+      {
+       "id": 15034,
+       "name": "三重心啸"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 23050,
+     "timing_fields": 112,
+     "element_counts": {
+      "BillBordObject": 2,
+      "RtkPrtStdAtomicObject": 2,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B06_X02.1",
+     "used_by": [
+      {
+       "id": 5807,
+       "name": "夺魂"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 30945,
+     "timing_fields": 138,
+     "element_counts": {
+      "BillBordObject": 4,
+      "RtkPrtStdAtomicObject": 2,
+      "ClumpObject": 1,
+      "StripObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_B07_X01_1",
+     "used_by": [
+      {
+       "id": 5809,
+       "name": "酒泉飞雨"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 31405,
+     "timing_fields": 86,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 8,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B07_X02_1",
+     "used_by": [
+      {
+       "id": 5808,
+       "name": "琼浆醉"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 87897,
+     "timing_fields": 304,
+     "element_counts": {
+      "BillBordObject": 1,
+      "CameraObject": 2,
+      "RtkPrtStdAtomicObject": 5,
+      "ClumpObject": 2,
+      "EffectObject": 1,
+      "CylinderObject": 3,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_B09_X02.2",
+     "used_by": [
+      {
+       "id": 5810,
+       "name": "散尽千金"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 217364,
+     "timing_fields": 542,
+     "element_counts": {
+      "BillBordObject": 2,
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 7,
+      "ClumpObject": 1,
+      "EffectObject": 4,
+      "Sound3DObject": 3
+     }
+    },
+    {
+     "target_effect": "H_B09_X03_1",
+     "used_by": [
+      {
+       "id": 5811,
+       "name": "招财进宝"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 30610,
+     "timing_fields": 132,
+     "element_counts": {
+      "BillBordObject": 2,
+      "RtkPrtStdAtomicObject": 4,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B11_X01.1",
+     "used_by": [
+      {
+       "id": 5813,
+       "name": "幻魔索"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 21105,
+     "timing_fields": 66,
+     "element_counts": {
+      "ClumpObject": 1,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B17_X01.1",
+     "used_by": [
+      {
+       "id": 5819,
+       "name": "暖雾"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 43413,
+     "timing_fields": 138,
+     "element_counts": {
+      "BillBordObject": 2,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 3,
+      "StripObject": 4,
+      "CylinderObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_B17_X02_2",
+     "used_by": [
+      {
+       "id": 5820,
+       "name": "裂地袭"
+      },
+      {
+       "id": 5824,
+       "name": "断空绝灭"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 43300,
+     "timing_fields": 121,
+     "element_counts": {
+      "BillBordObject": 1,
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 9,
+      "ClumpObject": 1,
+      "StripObject": 1,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B17_X03_2",
+     "used_by": [
+      {
+       "id": 5821,
+       "name": "化神为虚"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 27757,
+     "timing_fields": 78,
+     "element_counts": {
+      "RtkPrtStdAtomicObject": 7,
+      "Sound3DObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B19_X02.1",
+     "used_by": [
+      {
+       "id": 5829,
+       "name": "冰翔剑"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 55372,
+     "timing_fields": 262,
+     "element_counts": {
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B19_X04.2",
+     "used_by": [
+      {
+       "id": 5831,
+       "name": "望舒冰舞"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 202663,
+     "timing_fields": 946,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "ClumpObject": 1,
+      "EffectObject": 8
+     }
+    },
+    {
+     "target_effect": "H_B19_X06.1",
+     "used_by": [
+      {
+       "id": 5832,
+       "name": "水灵引"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 55048,
+     "timing_fields": 258,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B20_X02_1",
+     "used_by": [
+      {
+       "id": 5833,
+       "name": "剑啸九天"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 297193,
+     "timing_fields": 1151,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "CameraObject": 2,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 10,
+      "StripObject": 1
+     }
+    },
+    {
+     "target_effect": "H_B20_X03.1",
+     "used_by": [
+      {
+       "id": 5837,
+       "name": "凝冰剑"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 97724,
+     "timing_fields": 458,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "EffectObject": 3
+     }
+    },
+    {
+     "target_effect": "H_B21_X02_1",
+     "used_by": [
+      {
+       "id": 5834,
+       "name": "羲和玄炎"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 298424,
+     "timing_fields": 1151,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "CameraObject": 2,
+      "RtkPrtStdAtomicObject": 3,
+      "EffectObject": 10,
+      "StripObject": 2
+     }
+    },
+    {
+     "target_effect": "H_B21_X03.1",
+     "used_by": [
+      {
+       "id": 15100,
+       "name": "羲和斩"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 97767,
+     "timing_fields": 458,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "EffectObject": 3
+     }
+    },
+    {
+     "target_effect": "H_B21_X04.1",
+     "used_by": [
+      {
+       "id": 5839,
+       "name": "归元真决"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 43195,
+     "timing_fields": 126,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 6,
+      "StripObject": 6,
+      "CylinderObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_TH03.1",
+     "used_by": [
+      {
+       "id": 5509,
+       "name": "烟雨夺魂"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 35675,
+     "timing_fields": 108,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "CameraObject": 1,
+      "ClumpObject": 1,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TH04_2",
+     "used_by": [
+      {
+       "id": 5510,
+       "name": "乾坤一掷"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 55335,
+     "timing_fields": 246,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "CameraObject": 1,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TH05",
+     "used_by": [
+      {
+       "id": 5511,
+       "name": "五毒砂"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 54014,
+     "timing_fields": 186,
+     "element_counts": {
+      "Sound3DObject": 3,
+      "DynamicStripObject": 5,
+      "BillBordObject": 4,
+      "RtkPrtStdAtomicObject": 7,
+      "ClumpObject": 1,
+      "CylinderObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TL01",
+     "used_by": [
+      {
+       "id": 5513,
+       "name": "沉水润心"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 14634,
+     "timing_fields": 48,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "DynamicStripObject": 2,
+      "RtkPrtStdAtomicObject": 2,
+      "ClumpObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TL02_1",
+     "used_by": [
+      {
+       "id": 5514,
+       "name": "天玄五音"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 114002,
+     "timing_fields": 397,
+     "element_counts": {
+      "Sound3DObject": 5,
+      "BillBordObject": 2,
+      "RtkPrtStdAtomicObject": 8,
+      "ClumpObject": 1,
+      "EffectObject": 5,
+      "StripObject": 8
+     }
+    },
+    {
+     "target_effect": "H_TL03",
+     "used_by": [
+      {
+       "id": 5515,
+       "name": "熏檀净衣"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 28955,
+     "timing_fields": 76,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "RtkPrtStdAtomicObject": 7,
+      "ClumpObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TL04",
+     "used_by": [
+      {
+       "id": 5516,
+       "name": "苏合通窍"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 40019,
+     "timing_fields": 127,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "DynamicStripObject": 1,
+      "RtkPrtStdAtomicObject": 6,
+      "ClumpObject": 1,
+      "CylinderObject": 3
+     }
+    },
+    {
+     "target_effect": "H_TL05",
+     "used_by": [
+      {
+       "id": 5517,
+       "name": "醉生梦死"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 61956,
+     "timing_fields": 209,
+     "element_counts": {
+      "Sound3DObject": 3,
+      "DynamicStripObject": 3,
+      "BillBordObject": 4,
+      "RtkPrtStdAtomicObject": 9,
+      "ClumpObject": 1,
+      "CylinderObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TL06_3.1",
+     "used_by": [
+      {
+       "id": 5518,
+       "name": "魂梦魅曲"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 56007,
+     "timing_fields": 185,
+     "element_counts": {
+      "Sound3DObject": 4,
+      "CameraObject": 1,
+      "ClumpObject": 1,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TM01_4",
+     "used_by": [
+      {
+       "id": 5519,
+       "name": "三才朝元"
+      },
+      {
+       "id": 5817,
+       "name": "绝影刃"
+      },
+      {
+       "id": 15086,
+       "name": "刺芒剑"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 21550,
+     "timing_fields": 101,
+     "element_counts": {
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TM02_3",
+     "used_by": [
+      {
+       "id": 5524,
+       "name": "上清破云剑"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 198129,
+     "timing_fields": 833,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "DynamicStripObject": 3,
+      "BillBordObject": 1,
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 4,
+      "EffectObject": 3,
+      "StripObject": 1,
+      "CylinderObject": 3
+     }
+    },
+    {
+     "target_effect": "H_TM04_3",
+     "used_by": [
+      {
+       "id": 5523,
+       "name": "千方残光剑"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 425642,
+     "timing_fields": 1402,
+     "element_counts": {
+      "Sound3DObject": 26,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TM06.2",
+     "used_by": [
+      {
+       "id": 5521,
+       "name": "化相真如剑"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 77031,
+     "timing_fields": 352,
+     "element_counts": {
+      "Sound3DObject": 4,
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 6,
+      "EffectObject": 3,
+      "StripObject": 2,
+      "CylinderObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TY01_2",
+     "used_by": [
+      {
+       "id": 5501,
+       "name": "飞羽箭"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 22135,
+     "timing_fields": 103,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TY02_3.1",
+     "used_by": [
+      {
+       "id": 5502,
+       "name": "落星式"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 422762,
+     "timing_fields": 1302,
+     "element_counts": {
+      "Sound3DObject": 21,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TY03_2",
+     "used_by": [
+      {
+       "id": 5503,
+       "name": "膝裂"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 24968,
+     "timing_fields": 122,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "EffectObject": 1
+     }
+    },
+    {
+     "target_effect": "H_TY04.3",
+     "used_by": [
+      {
+       "id": 5504,
+       "name": "逐月式"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 229520,
+     "timing_fields": 866,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "CameraObject": 2,
+      "ClumpObject": 2,
+      "EffectObject": 10
+     }
+    },
+    {
+     "target_effect": "H_TY06_3.1",
+     "used_by": [
+      {
+       "id": 5506,
+       "name": "恸天贯日式"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 208466,
+     "timing_fields": 972,
+     "element_counts": {
+      "Sound3DObject": 2,
+      "BillBordObject": 2,
+      "CameraObject": 1,
+      "EffectObject": 5
+     }
+    },
+    {
+     "target_effect": "H_XS006",
+     "used_by": [
+      {
+       "id": 5838,
+       "name": "归元真诀"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 42114,
+     "timing_fields": 126,
+     "element_counts": {
+      "BillBordObject": 1,
+      "RtkPrtStdAtomicObject": 6,
+      "StripObject": 6,
+      "CylinderObject": 1,
+      "Sound3DObject": 2
+     }
+    },
+    {
+     "target_effect": "H_XS021",
+     "used_by": [
+      {
+       "id": 15058,
+       "name": "卷羽袭"
+      }
+     ],
+     "graph_found": true,
+     "bytes": 22946,
+     "timing_fields": 81,
+     "element_counts": {
+      "Sound3DObject": 1,
+      "CameraObject": 1,
+      "RtkPrtStdAtomicObject": 2,
+      "ClumpObject": 1,
+      "CylinderObject": 4
+     }
+    }
+   ]
+  }
+ }
+}

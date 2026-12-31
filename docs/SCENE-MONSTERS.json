@@ -1,0 +1,61 @@
+{
+  "schema": "pal4dos-monster-inventory-v1",
+  "files": 104,
+  "records": 768,
+  "value_words": 1876,
+  "unique_resources": 95,
+  "samples": [
+    {
+      "file": "M01/1/mstInfo.mst",
+      "name": "m01-01-01",
+      "resource": "401",
+      "fields": [
+        1,
+        1128464384,
+        1119748096,
+        1106247680,
+        2
+      ],
+      "values": 2
+    },
+    {
+      "file": "M01/1/mstInfo.mst",
+      "name": "m01-01-02",
+      "resource": "401",
+      "fields": [
+        1,
+        1128464384,
+        1119748096,
+        1106247680,
+        2
+      ],
+      "values": 2
+    },
+    {
+      "file": "M01/1/mstInfo.mst",
+      "name": "m01-02-01",
+      "resource": "401",
+      "fields": [
+        1,
+        1128464384,
+        1119748096,
+        1106247680,
+        2
+      ],
+      "values": 2
+    },
+    {
+      "file": "M01/1/mstInfo.mst",
+      "name": "m01-02-02",
+      "resource": "401",
+      "fields": [
+        1,
+        1128464384,
+        1119748096,
+        1106247680,
+        3
+      ],
+      "values": 3
+    }
+  ]
+}

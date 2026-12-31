@@ -1,0 +1,501 @@
+{
+ "schema": "pal4dos-effect-plan-v1",
+ "file": "Effect/script/H_TY01_2.eft",
+ "bytes": 22135,
+ "effect_groups": 2,
+ "object_count": 9,
+ "task_count": 32,
+ "groups": [
+  {
+   "label": "H_TY01_2",
+   "object_count": 2,
+   "task_count": 4,
+   "objects": [
+    {
+     "label": "rq",
+     "class": "EffectObject"
+    },
+    {
+     "label": "001",
+     "class": "Sound3DObject"
+    }
+   ],
+   "class_counts": {
+    "PlayEffectTask": 1,
+    "StopEffectTask": 1,
+    "MessageTask": 1,
+    "PlaySound3DTask": 1
+   },
+   "tasks": [
+    {
+     "object_index": 0,
+     "class": "PlayEffectTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_PlayEffect_Loop": 0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 0,
+     "class": "StopEffectTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_StopEffect_Smooth": 0,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 1.0
+     }
+    },
+    {
+     "object_index": 0,
+     "class": "MessageTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Message_What": "ATK",
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 1,
+     "class": "PlaySound3DTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_PlaySound3D_Loop": 0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "label": "H_TY01_2.1",
+   "object_count": 7,
+   "task_count": 28,
+   "objects": [
+    {
+     "label": "tdt",
+     "class": "StripObject"
+    },
+    {
+     "label": "tdt.1",
+     "class": "StripObject"
+    },
+    {
+     "label": "tdt.2",
+     "class": "StripObject"
+    },
+    {
+     "label": "ggb",
+     "class": "BillBordObject"
+    },
+    {
+     "label": "ggb2",
+     "class": "BillBordObject"
+    },
+    {
+     "label": "tdt1",
+     "class": "StripObject"
+    },
+    {
+     "label": "lz3.2",
+     "class": "RtkPrtStdAtomicObject"
+    }
+   ],
+   "class_counts": {
+    "ShowobjTask": 7,
+    "ScaleTask": 6,
+    "ChangeColorTask": 5,
+    "HideobjTask": 7,
+    "RumpShahdowTask": 1,
+    "RotateTask": 1,
+    "DecressTask": 1
+   },
+   "tasks": [
+    {
+     "object_index": 0,
+     "class": "ShowobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 0,
+     "class": "ScaleTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_Expect_Time": 0.30000001192092896,
+      "Attr_Task_Scale_Result": 0,
+      "Attr_Task_Scale_Rollback": 0,
+      "Attr_Task_Scale_Time_Bias": 0.0,
+      "Attr_Task_Scale_x": 15.0,
+      "Attr_Task_Scale_y": 15.0,
+      "Attr_Task_Scale_z": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 0,
+     "class": "ChangeColorTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_ChangeColor_Alpha": 1,
+      "Attr_Task_ChangeColor_End_Alpha": 0,
+      "Attr_Task_ChangeColor_End_Blue": 11,
+      "Attr_Task_ChangeColor_End_Green": 84,
+      "Attr_Task_ChangeColor_End_Red": 255,
+      "Attr_Task_ChangeColor_Rollback": 0,
+      "Attr_Task_ChangeColor_Time_Bias": 0.0,
+      "Attr_Task_ChangeColor_Total": 0,
+      "Attr_Task_Expect_Time": 0.20000000298023224,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.10000000149011612,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 0,
+     "class": "HideobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 1,
+     "class": "ShowobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 1,
+     "class": "ScaleTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_Expect_Time": 0.20000000298023224,
+      "Attr_Task_Scale_Result": 0,
+      "Attr_Task_Scale_Rollback": 0,
+      "Attr_Task_Scale_Time_Bias": 0.0,
+      "Attr_Task_Scale_x": 15.0,
+      "Attr_Task_Scale_y": 15.0,
+      "Attr_Task_Scale_z": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 1,
+     "class": "ChangeColorTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_ChangeColor_Alpha": 1,
+      "Attr_Task_ChangeColor_End_Alpha": 0,
+      "Attr_Task_ChangeColor_End_Blue": 11,
+      "Attr_Task_ChangeColor_End_Green": 97,
+      "Attr_Task_ChangeColor_End_Red": 255,
+      "Attr_Task_ChangeColor_Rollback": 0,
+      "Attr_Task_ChangeColor_Time_Bias": 0.0,
+      "Attr_Task_ChangeColor_Total": 0,
+      "Attr_Task_Expect_Time": 0.30000001192092896,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 1,
+     "class": "HideobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 2,
+     "class": "ShowobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 2,
+     "class": "ScaleTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_Expect_Time": 0.30000001192092896,
+      "Attr_Task_Scale_Result": 0,
+      "Attr_Task_Scale_Rollback": 0,
+      "Attr_Task_Scale_Time_Bias": 0.0,
+      "Attr_Task_Scale_x": 10.0,
+      "Attr_Task_Scale_y": 10.0,
+      "Attr_Task_Scale_z": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 2,
+     "class": "ChangeColorTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_ChangeColor_Alpha": 1,
+      "Attr_Task_ChangeColor_End_Alpha": 0,
+      "Attr_Task_ChangeColor_End_Blue": 11,
+      "Attr_Task_ChangeColor_End_Green": 84,
+      "Attr_Task_ChangeColor_End_Red": 255,
+      "Attr_Task_ChangeColor_Rollback": 0,
+      "Attr_Task_ChangeColor_Time_Bias": 0.0,
+      "Attr_Task_ChangeColor_Total": 0,
+      "Attr_Task_Expect_Time": 0.20000000298023224,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 2,
+     "class": "HideobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 3,
+     "class": "ShowobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 3,
+     "class": "ScaleTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_Expect_Time": 0.20000000298023224,
+      "Attr_Task_Scale_Result": 0,
+      "Attr_Task_Scale_Rollback": 0,
+      "Attr_Task_Scale_Time_Bias": 0.0,
+      "Attr_Task_Scale_x": 40.0,
+      "Attr_Task_Scale_y": 2.0,
+      "Attr_Task_Scale_z": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 3,
+     "class": "HideobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 4,
+     "class": "ShowobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 4,
+     "class": "ScaleTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_Expect_Time": 0.20000000298023224,
+      "Attr_Task_Scale_Result": 0,
+      "Attr_Task_Scale_Rollback": 0,
+      "Attr_Task_Scale_Time_Bias": 0.0,
+      "Attr_Task_Scale_x": 15.0,
+      "Attr_Task_Scale_y": 25.0,
+      "Attr_Task_Scale_z": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 4,
+     "class": "ChangeColorTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_ChangeColor_Alpha": 1,
+      "Attr_Task_ChangeColor_End_Alpha": 0,
+      "Attr_Task_ChangeColor_End_Blue": 255,
+      "Attr_Task_ChangeColor_End_Green": 255,
+      "Attr_Task_ChangeColor_End_Red": 255,
+      "Attr_Task_ChangeColor_Rollback": 0,
+      "Attr_Task_ChangeColor_Time_Bias": 0.0,
+      "Attr_Task_ChangeColor_Total": 0,
+      "Attr_Task_Expect_Time": 0.20000000298023224,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.10000000149011612
+     }
+    },
+    {
+     "object_index": 4,
+     "class": "HideobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 5,
+     "class": "ShowobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 5,
+     "class": "RumpShahdowTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.30000001192092896,
+      "Attr_Task_RumpShadow_CheckChange": 0,
+      "Attr_Task_RumpShadow_Fps": 12.0,
+      "Attr_Task_RumpShadow_Life": 4.0,
+      "Attr_Task_RumpShadow_MaxCount": 8,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 5,
+     "class": "ScaleTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_Expect_Time": 0.30000001192092896,
+      "Attr_Task_Scale_Result": 0,
+      "Attr_Task_Scale_Rollback": 0,
+      "Attr_Task_Scale_Time_Bias": 0.0,
+      "Attr_Task_Scale_x": 15.0,
+      "Attr_Task_Scale_y": 15.0,
+      "Attr_Task_Scale_z": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 5,
+     "class": "RotateTask",
+     "attrs": {
+      "Attr_Add_Vel": 0,
+      "Attr_Add_Vel_x": 0.0,
+      "Attr_Add_Vel_y": 0.0,
+      "Attr_Add_Vel_z": 0.0,
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_Expect_Time": 0.30000001192092896,
+      "Attr_Task_Rotate_LockedLookAt": 0,
+      "Attr_Task_Rotate_Result": 0,
+      "Attr_Task_Rotate_Rollback": 0,
+      "Attr_Task_Rotate_Time_Bias": 0.0,
+      "Attr_Task_Rotate_x": 0.0,
+      "Attr_Task_Rotate_y": 600.0,
+      "Attr_Task_Rotate_z": 600.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.0,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 5,
+     "class": "ChangeColorTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_ChangeColor_Alpha": 1,
+      "Attr_Task_ChangeColor_End_Alpha": 0,
+      "Attr_Task_ChangeColor_End_Blue": 218,
+      "Attr_Task_ChangeColor_End_Green": 69,
+      "Attr_Task_ChangeColor_End_Red": 48,
+      "Attr_Task_ChangeColor_Rollback": 0,
+      "Attr_Task_ChangeColor_Time_Bias": 0.0,
+      "Attr_Task_ChangeColor_Total": 0,
+      "Attr_Task_Expect_Time": 0.20000000298023224,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.20000000298023224,
+      "Attr_Time_Interval": 0.0,
+      "Attr_Time_Interval2": 0.0
+     }
+    },
+    {
+     "object_index": 5,
+     "class": "HideobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    },
+    {
+     "object_index": 6,
+     "class": "ShowobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 2,
+      "Attr_Task_Wait_Time": 0.10000000149011612
+     }
+    },
+    {
+     "object_index": 6,
+     "class": "DecressTask",
+     "attrs": {
+      "Attr_Inherit_Pre_Task": 0,
+      "Attr_Task_Decress_Decress": 0,
+      "Attr_Task_Decress_Incress": 0,
+      "Attr_Task_Decress_Time": 1.0,
+      "Attr_Task_Expect_Time": 1.0,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 0.10000000149011612
+     }
+    },
+    {
+     "object_index": 6,
+     "class": "HideobjTask",
+     "attrs": {
+      "Attr_Task_Expect_Time": 0.0,
+      "Attr_Task_Wait_Mode": 1,
+      "Attr_Task_Wait_Time": 0.0
+     }
+    }
+   ]
+  }
+ ]
+}

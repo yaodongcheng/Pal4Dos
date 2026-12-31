@@ -1,0 +1,2250 @@
+{
+ "schema": "pal4dos-bsp-lighting-config-v1",
+ "files": 249,
+ "invalid": 0,
+ "world": 210,
+ "combatworld": 39,
+ "records": [
+  {
+   "path": "combatworld/m01/M01/M01_ltMap.cfg",
+   "saturation": [
+    0.6599999666213989,
+    0.75,
+    1.0
+   ],
+   "brightness": 0.3999999761581421
+  },
+  {
+   "path": "combatworld/m02a/M02A/M02A_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.4399999976158142
+  },
+  {
+   "path": "combatworld/m02c/M02C/M02C_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9599999785423279
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "combatworld/m03a/M03A/M03A_ltMap.cfg",
+   "saturation": [
+    0.9599999785423279,
+    1.0,
+    0.8999999761581421
+   ],
+   "brightness": 0.6599999666213989
+  },
+  {
+   "path": "combatworld/m03b/M03B/M03B_ltMap.cfg",
+   "saturation": [
+    0.6599999666213989,
+    0.9099999666213989,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "combatworld/m03c/M03C/M03C_ltMap.cfg",
+   "saturation": [
+    0.7799999713897705,
+    0.8799999952316284,
+    1.0
+   ],
+   "brightness": 0.35999998450279236
+  },
+  {
+   "path": "combatworld/m04/M04/M04_ltMap.cfg",
+   "saturation": [
+    0.5399999618530273,
+    0.6399999856948853,
+    1.0
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "combatworld/m05/M05/M05_ltMap.cfg",
+   "saturation": [
+    0.9199999570846558,
+    0.9899999499320984,
+    1.0
+   ],
+   "brightness": 0.14999999105930328
+  },
+  {
+   "path": "combatworld/m06/M06/M06_ltMap.cfg",
+   "saturation": [
+    0.7299999594688416,
+    0.5399999618530273,
+    0.7599999904632568
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "combatworld/m07a/M07A/M07A_ltMap.cfg",
+   "saturation": [
+    0.8700000047683716,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.07999999821186066
+  },
+  {
+   "path": "combatworld/m07b/M07B/M07B_ltMap.cfg",
+   "saturation": [
+    0.7899999618530273,
+    1.0,
+    0.8299999833106995
+   ],
+   "brightness": 0.3199999928474426
+  },
+  {
+   "path": "combatworld/m07c/M07C/M07C_ltMap.cfg",
+   "saturation": [
+    0.5799999833106995,
+    1.0,
+    0.7899999618530273
+   ],
+   "brightness": 0.03999999910593033
+  },
+  {
+   "path": "combatworld/m07d/M07D/M07D_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.23999999463558197
+  },
+  {
+   "path": "combatworld/m08/M08/M08_ltMap.cfg",
+   "saturation": [
+    0.699999988079071,
+    0.699999988079071,
+    0.3700000047683716
+   ],
+   "brightness": 0.8700000047683716
+  },
+  {
+   "path": "combatworld/m09a/M09A/M09A_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "combatworld/m09b/M09B/M09B_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.85999995470047,
+    0.6699999570846558
+   ],
+   "brightness": 0.26999998092651367
+  },
+  {
+   "path": "combatworld/m09c/M09C/M09C_ltMap.cfg",
+   "saturation": [
+    0.8700000047683716,
+    0.9399999976158142,
+    1.0
+   ],
+   "brightness": 0.10999999940395355
+  },
+  {
+   "path": "combatworld/m10a/M10A/M10A_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9199999570846558,
+    1.0
+   ],
+   "brightness": 0.17000000178813934
+  },
+  {
+   "path": "combatworld/m10c/M10C/M10C_ltMap.cfg",
+   "saturation": [
+    0.8399999737739563,
+    0.85999995470047,
+    0.9300000071525574
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "combatworld/m11/M11/M11_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9599999785423279,
+    0.8700000047683716
+   ],
+   "brightness": 0.17999999225139618
+  },
+  {
+   "path": "combatworld/m12/M12/M12_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9599999785423279,
+    1.0
+   ],
+   "brightness": 0.09999999403953552
+  },
+  {
+   "path": "combatworld/m13a/M13A/M13A_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "combatworld/m13b/M13B/M13B_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8799999952316284
+   ],
+   "brightness": 0.19999998807907104
+  },
+  {
+   "path": "combatworld/m14/M14/M14_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.32999998331069946
+  },
+  {
+   "path": "combatworld/m15a/M15A/M15A_ltMap.cfg",
+   "saturation": [
+    0.7899999618530273,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "combatworld/m15b/M15B/M15B_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.12999999523162842
+  },
+  {
+   "path": "combatworld/m15c/M15C/M15C_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.009999999776482582
+  },
+  {
+   "path": "combatworld/m16/M16/M16_ltMap.cfg",
+   "saturation": [
+    0.6399999856948853,
+    0.8199999928474426,
+    0.8499999642372131
+   ],
+   "brightness": 0.14000000059604645
+  },
+  {
+   "path": "combatworld/m17a/M17A/M17A_ltMap.cfg",
+   "saturation": [
+    0.9300000071525574,
+    0.9199999570846558,
+    0.8999999761581421
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "combatworld/m17b/M17B/M17B_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9099999666213989
+   ],
+   "brightness": 0.14999999105930328
+  },
+  {
+   "path": "combatworld/m17c/M17C/M17C_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.7899999618530273
+   ],
+   "brightness": 0.5399999618530273
+  },
+  {
+   "path": "combatworld/m17d/M17D/M17D_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9300000071525574
+   ],
+   "brightness": 0.12999999523162842
+  },
+  {
+   "path": "combatworld/m18/M18/M18_ltMap.cfg",
+   "saturation": [
+    0.8799999952316284,
+    0.7599999904632568,
+    1.0
+   ],
+   "brightness": 0.29999998211860657
+  },
+  {
+   "path": "combatworld/m19a/M19A/M19A_ltMap.cfg",
+   "saturation": [
+    0.6299999952316284,
+    0.7199999690055847,
+    0.8799999952316284
+   ],
+   "brightness": 0.3700000047683716
+  },
+  {
+   "path": "combatworld/m19b/M19B/M19B_ltMap.cfg",
+   "saturation": [
+    0.8799999952316284,
+    0.9599999785423279,
+    1.0
+   ],
+   "brightness": 0.17000000178813934
+  },
+  {
+   "path": "combatworld/m19c/M19C/M19C_ltMap.cfg",
+   "saturation": [
+    0.9599999785423279,
+    0.7799999713897705,
+    0.7799999713897705
+   ],
+   "brightness": 0.14999999105930328
+  },
+  {
+   "path": "combatworld/m20a/M20A/M20A_ltMap.cfg",
+   "saturation": [
+    0.7799999713897705,
+    0.9300000071525574,
+    1.0
+   ],
+   "brightness": 0.5799999833106995
+  },
+  {
+   "path": "combatworld/m20b/M20B/M20B_ltMap.cfg",
+   "saturation": [
+    0.550000011920929,
+    0.6699999570846558,
+    0.8700000047683716
+   ],
+   "brightness": 0.04999999701976776
+  },
+  {
+   "path": "combatworld/q02/Q02/Q02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.35999998450279236
+  },
+  {
+   "path": "world/m01/1/1_ltMap.cfg",
+   "saturation": [
+    0.7299999594688416,
+    0.7999999523162842,
+    1.0
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "world/m01/2/2_ltMap.cfg",
+   "saturation": [
+    0.8700000047683716,
+    0.949999988079071,
+    1.0
+   ],
+   "brightness": 0.03999999910593033
+  },
+  {
+   "path": "world/m01/3/3_ltMap.cfg",
+   "saturation": [
+    0.6100000143051147,
+    0.6699999570846558,
+    1.0
+   ],
+   "brightness": 0.14999999105930328
+  },
+  {
+   "path": "world/m02/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8700000047683716
+   ],
+   "brightness": 0.4599999785423279
+  },
+  {
+   "path": "world/m02/3/3_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.5099999904632568
+  },
+  {
+   "path": "world/m03/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/m03/1Y/1Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.07000000029802322
+  },
+  {
+   "path": "world/m03/3/3_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/m04/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "world/m05/1/1_ltMap.cfg",
+   "saturation": [
+    0.9300000071525574,
+    1.0,
+    0.9300000071525574
+   ],
+   "brightness": 0.35999998450279236
+  },
+  {
+   "path": "world/m06/1/1_ltMap.cfg",
+   "saturation": [
+    0.9599999785423279,
+    0.550000011920929,
+    0.75
+   ],
+   "brightness": 0.4699999988079071
+  },
+  {
+   "path": "world/m06/2/2_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.8399999737739563
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "world/m06/3/3_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.8199999928474426,
+    0.7999999523162842
+   ],
+   "brightness": 0.3799999952316284
+  },
+  {
+   "path": "world/m06/4/4_ltMap.cfg",
+   "saturation": [
+    0.8399999737739563,
+    0.7599999904632568,
+    0.7699999809265137
+   ],
+   "brightness": 0.5399999618530273
+  },
+  {
+   "path": "world/m07/1/1_ltMap.cfg",
+   "saturation": [
+    0.8100000023841858,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.14000000059604645
+  },
+  {
+   "path": "world/m07/10/10_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.25999999046325684
+  },
+  {
+   "path": "world/m07/11/11_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.25
+  },
+  {
+   "path": "world/m07/2/2_ltMap.cfg",
+   "saturation": [
+    0.8100000023841858,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.25999999046325684
+  },
+  {
+   "path": "world/m07/3/3_ltMap.cfg",
+   "saturation": [
+    0.8999999761581421,
+    0.9199999570846558,
+    1.0
+   ],
+   "brightness": 0.32999998331069946
+  },
+  {
+   "path": "world/m07/4/4_ltMap.cfg",
+   "saturation": [
+    0.8700000047683716,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/m07/5/5_ltMap.cfg",
+   "saturation": [
+    0.85999995470047,
+    0.8899999856948853,
+    1.0
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "world/m07/6/6_ltMap.cfg",
+   "saturation": [
+    0.8899999856948853,
+    0.9599999785423279,
+    1.0
+   ],
+   "brightness": 0.25
+  },
+  {
+   "path": "world/m07/7/7_ltMap.cfg",
+   "saturation": [
+    0.7099999785423279,
+    1.0,
+    0.8100000023841858
+   ],
+   "brightness": 0.429999977350235
+  },
+  {
+   "path": "world/m07/8/8_ltMap.cfg",
+   "saturation": [
+    0.6399999856948853,
+    1.0,
+    0.7899999618530273
+   ],
+   "brightness": 0.47999998927116394
+  },
+  {
+   "path": "world/m07/9/9_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.44999998807907104
+  },
+  {
+   "path": "world/m08/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.8899999856948853,
+    0.8700000047683716
+   ],
+   "brightness": 0.429999977350235
+  },
+  {
+   "path": "world/m08/2/2_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/m08/3/3_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.6499999761581421
+   ],
+   "brightness": 0.28999999165534973
+  },
+  {
+   "path": "world/m08/4/4_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.75
+   ],
+   "brightness": 0.3700000047683716
+  },
+  {
+   "path": "world/m08/5/5_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.9300000071525574
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/m09/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9399999976158142
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/m09/2/2_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.8399999737739563
+   ],
+   "brightness": 0.2800000011920929
+  },
+  {
+   "path": "world/m09/3/3_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.17999999225139618
+  },
+  {
+   "path": "world/m10/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/m11/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8700000047683716
+   ],
+   "brightness": 0.1599999964237213
+  },
+  {
+   "path": "world/m12/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.09999999403953552
+  },
+  {
+   "path": "world/m13/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.26999998092651367
+  },
+  {
+   "path": "world/m14/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.22999998927116394
+  },
+  {
+   "path": "world/m14/2/2_ltMap.cfg",
+   "saturation": [
+    0.7899999618530273,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "world/m14/3/3_ltMap.cfg",
+   "saturation": [
+    0.949999988079071,
+    0.7699999809265137,
+    0.7199999690055847
+   ],
+   "brightness": 0.32999998331069946
+  },
+  {
+   "path": "world/m15/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9300000071525574
+   ],
+   "brightness": 0.08999999612569809
+  },
+  {
+   "path": "world/m15/2/2_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.20999999344348907
+  },
+  {
+   "path": "world/m16/1/1_ltMap.cfg",
+   "saturation": [
+    0.7199999690055847,
+    0.9599999785423279,
+    0.6499999761581421
+   ],
+   "brightness": 0.9799999594688416
+  },
+  {
+   "path": "world/m17/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.949999988079071
+   ],
+   "brightness": 0.25
+  },
+  {
+   "path": "world/m17/2/2_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.14999999105930328
+  },
+  {
+   "path": "world/m17/3/3_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9799999594688416,
+    0.8799999952316284
+   ],
+   "brightness": 0.19999998807907104
+  },
+  {
+   "path": "world/m17/4/4_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9799999594688416,
+    0.9199999570846558
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/m17/5/5_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "world/m18/1/1_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.25
+  },
+  {
+   "path": "world/m19/1/1_ltMap.cfg",
+   "saturation": [
+    0.7199999690055847,
+    0.8399999737739563,
+    1.0
+   ],
+   "brightness": 0.1599999964237213
+  },
+  {
+   "path": "world/m19/2/2_ltMap.cfg",
+   "saturation": [
+    0.8399999737739563,
+    0.8999999761581421,
+    1.0
+   ],
+   "brightness": 0.12999999523162842
+  },
+  {
+   "path": "world/m20/1/1_ltMap.cfg",
+   "saturation": [
+    0.8399999737739563,
+    0.8899999856948853,
+    1.0
+   ],
+   "brightness": 0.6299999952316284
+  },
+  {
+   "path": "world/m20/1Y/1Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "world/q01/N01/N01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.949999988079071,
+    0.9399999976158142
+   ],
+   "brightness": 0.8299999833106995
+  },
+  {
+   "path": "world/q01/N02/N02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.5199999809265137
+  },
+  {
+   "path": "world/q01/N02Y/N02Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.12999999523162842
+  },
+  {
+   "path": "world/q01/N03/N03_ltMap.cfg",
+   "saturation": [
+    0.9699999690055847,
+    1.0,
+    0.85999995470047
+   ],
+   "brightness": 0.5199999809265137
+  },
+  {
+   "path": "world/q01/N03Y/N03Y_ltMap.cfg",
+   "saturation": [
+    0.9099999666213989,
+    0.949999988079071,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q01/Q01/Q01_ltMap.cfg",
+   "saturation": [
+    0.9799999594688416,
+    1.0,
+    0.8499999642372131
+   ],
+   "brightness": 0.7599999904632568
+  },
+  {
+   "path": "world/q01/Q01Y/Q01Y_ltMap.cfg",
+   "saturation": [
+    0.5199999809265137,
+    0.7599999904632568,
+    1.0
+   ],
+   "brightness": 0.3999999761581421
+  },
+  {
+   "path": "world/q02/N02/N02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.23999999463558197
+  },
+  {
+   "path": "world/q02/N03/N03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.5699999928474426
+  },
+  {
+   "path": "world/q02/N05/N05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3999999761581421
+  },
+  {
+   "path": "world/q02/N06/N06_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3999999761581421
+  },
+  {
+   "path": "world/q02/N07/N07_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3199999928474426
+  },
+  {
+   "path": "world/q02/N08/N08_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2800000011920929
+  },
+  {
+   "path": "world/q02/N10/N10_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9799999594688416
+   ],
+   "brightness": 0.32999998331069946
+  },
+  {
+   "path": "world/q02/Q02/Q02_ltMap.cfg",
+   "saturation": [
+    0.8999999761581421,
+    1.0,
+    0.8799999952316284
+   ],
+   "brightness": 0.4599999785423279
+  },
+  {
+   "path": "world/q03/Q03S/Q03S_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.23999999463558197
+  },
+  {
+   "path": "world/q03/Q03X/Q03X_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "world/q03/SN01/SN01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.29999998211860657
+  },
+  {
+   "path": "world/q03/SN03/SN03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "world/q03/SN05/SN05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.19999998807907104
+  },
+  {
+   "path": "world/q03/SN06/SN06_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.1599999964237213
+  },
+  {
+   "path": "world/q03/SN07/SN07_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8999999761581421
+   ],
+   "brightness": 0.10999999940395355
+  },
+  {
+   "path": "world/q03/SN08/SN08_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.1599999964237213
+  },
+  {
+   "path": "world/q03/SN09/SN09_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9300000071525574
+   ],
+   "brightness": 0.3700000047683716
+  },
+  {
+   "path": "world/q03/SN10/SN10_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3999999761581421
+  },
+  {
+   "path": "world/q03/SN11/SN11_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.429999977350235
+  },
+  {
+   "path": "world/q03/XN01/XN01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9799999594688416
+   ],
+   "brightness": 0.44999998807907104
+  },
+  {
+   "path": "world/q03/XN02/XN02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9599999785423279
+   ],
+   "brightness": 0.5699999928474426
+  },
+  {
+   "path": "world/q03/XN03/XN03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9899999499320984
+   ],
+   "brightness": 0.32999998331069946
+  },
+  {
+   "path": "world/q03/XN03Y/XN03Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.7999999523162842
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "world/q03/XN04/XN04_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q03/XN04Y/XN04Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.8899999856948853
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "world/q03/XN05/XN05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.5399999618530273
+  },
+  {
+   "path": "world/q03/XN06/XN06_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.38999998569488525
+  },
+  {
+   "path": "world/q03/XN07/XN07_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.5600000023841858
+  },
+  {
+   "path": "world/q03/XN08/XN08_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3700000047683716
+  },
+  {
+   "path": "world/q03/XN09/XN09_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3700000047683716
+  },
+  {
+   "path": "world/q04/CN01/CN01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.17000000178813934
+  },
+  {
+   "path": "world/q04/CN01Y/CN01Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9199999570846558,
+    0.6299999952316284
+   ],
+   "brightness": 0.3199999928474426
+  },
+  {
+   "path": "world/q04/CN02/CN02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.1599999964237213
+  },
+  {
+   "path": "world/q04/CN03/CN03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.25999999046325684
+  },
+  {
+   "path": "world/q04/CN03Y/CN03Y_ltMap.cfg",
+   "saturation": [
+    0.9899999499320984,
+    0.9399999976158142,
+    0.7999999523162842
+   ],
+   "brightness": 0.08999999612569809
+  },
+  {
+   "path": "world/q04/CN04/CN04_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.19999998807907104
+  },
+  {
+   "path": "world/q04/CN04Y/CN04Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.7999999523162842
+   ],
+   "brightness": 0.19999998807907104
+  },
+  {
+   "path": "world/q04/CN05/CN05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.10999999940395355
+  },
+  {
+   "path": "world/q04/CN05Y/CN05Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.7599999904632568
+   ],
+   "brightness": 0.17000000178813934
+  },
+  {
+   "path": "world/q04/CN06/CN06_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.09999999403953552
+  },
+  {
+   "path": "world/q04/CN07/CN07_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.10999999940395355
+  },
+  {
+   "path": "world/q04/CN08/CN08_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.03999999910593033
+  },
+  {
+   "path": "world/q04/CN08Y/CN08Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9199999570846558,
+    0.7699999809265137
+   ],
+   "brightness": 0.23999999463558197
+  },
+  {
+   "path": "world/q04/CN09/CN09_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.14999999105930328
+  },
+  {
+   "path": "world/q04/CN09Y/CN09Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9399999976158142,
+    0.8899999856948853
+   ],
+   "brightness": 0.25
+  },
+  {
+   "path": "world/q04/CN101/CN101_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q04/CN102/CN102_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q04/CN11/CN11_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9699999690055847,
+    0.9699999690055847
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "world/q04/CN11Y/CN11Y_ltMap.cfg",
+   "saturation": [
+    0.8999999761581421,
+    0.8100000023841858,
+    0.6100000143051147
+   ],
+   "brightness": 0.5099999904632568
+  },
+  {
+   "path": "world/q04/CN12/CN12_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/q04/CN13/CN13_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.09999999403953552
+  },
+  {
+   "path": "world/q04/CN14/CN14_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.07000000029802322
+  },
+  {
+   "path": "world/q04/CN22/CN22_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.09999999403953552
+  },
+  {
+   "path": "world/q04/HN01/HN01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.20999999344348907
+  },
+  {
+   "path": "world/q04/HN03/HN03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/q04/HN04/HN04_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/q04/Q04C/Q04C_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/q04/Q04CY/Q04CY_ltMap.cfg",
+   "saturation": [
+    0.8100000023841858,
+    0.7799999713897705,
+    0.8899999856948853
+   ],
+   "brightness": 0.04999999701976776
+  },
+  {
+   "path": "world/q04/Q04H/Q04H_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3700000047683716
+  },
+  {
+   "path": "world/q04/Q04HY/Q04HY_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "world/q05/N01/N01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "world/q05/N02/N02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9399999976158142,
+    0.8999999761581421
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "world/q05/N03/N03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.8799999952316284
+   ],
+   "brightness": 0.5399999618530273
+  },
+  {
+   "path": "world/q05/N04/N04_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/q05/N05/N05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9699999690055847,
+    0.9300000071525574
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q05/N06/N06_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9599999785423279,
+    0.949999988079071
+   ],
+   "brightness": 0.3799999952316284
+  },
+  {
+   "path": "world/q05/Q05/Q05_ltMap.cfg",
+   "saturation": [
+    0.9599999785423279,
+    0.9300000071525574,
+    0.8499999642372131
+   ],
+   "brightness": 0.3100000023841858
+  },
+  {
+   "path": "world/q05/Q05P/Q05P_ltMap.cfg",
+   "saturation": [
+    0.4899999797344208,
+    0.4699999988079071,
+    0.3400000035762787
+   ],
+   "brightness": 0.5299999713897705
+  },
+  {
+   "path": "world/q06/Q06H/Q06H_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2800000011920929
+  },
+  {
+   "path": "world/q06/Q06J/Q06J_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q06/Q06JH/Q06JH_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.8199999928474426,
+    0.3700000047683716
+   ],
+   "brightness": 0.32999998331069946
+  },
+  {
+   "path": "world/q06/Q06Q/Q06Q_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9300000071525574
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q06/Q06QY/Q06QY_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.07000000029802322
+  },
+  {
+   "path": "world/q06/Q06S/Q06S_ltMap.cfg",
+   "saturation": [
+    0.9199999570846558,
+    1.0,
+    0.7999999523162842
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "world/q06/Q06SY/Q06SY_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9899999499320984
+   ],
+   "brightness": 0.0
+  },
+  {
+   "path": "world/q06/QN01/QN01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9599999785423279
+   ],
+   "brightness": 0.14999999105930328
+  },
+  {
+   "path": "world/q06/QN02/QN02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8700000047683716
+   ],
+   "brightness": 0.14999999105930328
+  },
+  {
+   "path": "world/q06/QN03/QN03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8799999952316284
+   ],
+   "brightness": 0.14000000059604645
+  },
+  {
+   "path": "world/q06/QN04/QN04_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.949999988079071,
+    0.9099999666213989
+   ],
+   "brightness": 0.22999998927116394
+  },
+  {
+   "path": "world/q06/QN05/QN05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9199999570846558
+   ],
+   "brightness": 0.20999999344348907
+  },
+  {
+   "path": "world/q06/QN05Y/QN05Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.7799999713897705
+   ],
+   "brightness": 0.14000000059604645
+  },
+  {
+   "path": "world/q06/QN06/QN06_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9599999785423279
+   ],
+   "brightness": 0.10999999940395355
+  },
+  {
+   "path": "world/q06/QN07/QN07_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.949999988079071
+   ],
+   "brightness": 0.19999998807907104
+  },
+  {
+   "path": "world/q06/QN08/QN08_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9199999570846558
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "world/q06/QN09/QN09_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.949999988079071
+   ],
+   "brightness": 0.17000000178813934
+  },
+  {
+   "path": "world/q06/QN10/QN10_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9599999785423279
+   ],
+   "brightness": 0.11999999731779099
+  },
+  {
+   "path": "world/q06/QN11/QN11_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9199999570846558
+   ],
+   "brightness": 0.11999999731779099
+  },
+  {
+   "path": "world/q06/QN11Y/QN11Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9699999690055847,
+    0.8399999737739563
+   ],
+   "brightness": 0.19999998807907104
+  },
+  {
+   "path": "world/q06/QN12/QN12_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8899999856948853
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "world/q06/QN12Y/QN12Y_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8799999952316284
+   ],
+   "brightness": 0.44999998807907104
+  },
+  {
+   "path": "world/q06/QN13/QN13_ltMap.cfg",
+   "saturation": [
+    0.28999999165534973,
+    0.5799999833106995,
+    1.0
+   ],
+   "brightness": 0.5999999642372131
+  },
+  {
+   "path": "world/q06/QN14/QN14_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.8899999856948853,
+    0.8700000047683716
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q06/QN15/QN15_ltMap.cfg",
+   "saturation": [
+    0.6599999666213989,
+    0.6299999952316284,
+    1.0
+   ],
+   "brightness": 0.4599999785423279
+  },
+  {
+   "path": "world/q06/QN16/QN16_ltMap.cfg",
+   "saturation": [
+    0.3199999928474426,
+    1.0,
+    0.8299999833106995
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "world/q06/QN17/QN17_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.949999988079071,
+    0.550000011920929
+   ],
+   "brightness": 0.14000000059604645
+  },
+  {
+   "path": "world/q06/QN18/QN18_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9099999666213989
+   ],
+   "brightness": 0.20999999344348907
+  },
+  {
+   "path": "world/q06/QN19/QN19_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8999999761581421
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q06/QN20/QN20_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9300000071525574
+   ],
+   "brightness": 0.17999999225139618
+  },
+  {
+   "path": "world/q06/QN21/QN21_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.8999999761581421
+   ],
+   "brightness": 0.19999998807907104
+  },
+  {
+   "path": "world/q06/QN22/QN22_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.949999988079071
+   ],
+   "brightness": 0.1599999964237213
+  },
+  {
+   "path": "world/q07/N02/N02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9399999976158142,
+    0.8999999761581421
+   ],
+   "brightness": 0.4699999988079071
+  },
+  {
+   "path": "world/q07/N03/N03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    0.8499999642372131
+   ],
+   "brightness": 0.6100000143051147
+  },
+  {
+   "path": "world/q07/Q07/Q07_ltMap.cfg",
+   "saturation": [
+    0.8499999642372131,
+    0.8700000047683716,
+    0.8999999761581421
+   ],
+   "brightness": 0.41999998688697815
+  },
+  {
+   "path": "world/q08/Q08/Q08_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9199999570846558
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "world/q09/N01/N01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.5399999618530273
+  },
+  {
+   "path": "world/q09/N02/N02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.5099999904632568
+  },
+  {
+   "path": "world/q09/N03/N03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.6899999976158142
+  },
+  {
+   "path": "world/q09/N05/N05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3999999761581421
+  },
+  {
+   "path": "world/q09/N06/N06_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.5399999618530273
+  },
+  {
+   "path": "world/q09/N09/N09_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.4599999785423279
+  },
+  {
+   "path": "world/q09/N10/N10_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.9300000071525574
+  },
+  {
+   "path": "world/q09/N11/N11_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9599999785423279
+   ],
+   "brightness": 0.7699999809265137
+  },
+  {
+   "path": "world/q09/Q09/Q09_ltMap.cfg",
+   "saturation": [
+    0.8799999952316284,
+    0.8799999952316284,
+    1.0
+   ],
+   "brightness": 0.4599999785423279
+  },
+  {
+   "path": "world/q09/Q09Y/Q09Y_ltMap.cfg",
+   "saturation": [
+    0.75,
+    0.5699999928474426,
+    1.0
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "world/q10/N01/N01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.14000000059604645
+  },
+  {
+   "path": "world/q10/N02/N02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/q10/N03/N03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/q10/N04/N04_ltMap.cfg",
+   "saturation": [
+    0.9599999785423279,
+    0.8899999856948853,
+    0.9699999690055847
+   ],
+   "brightness": 0.5899999737739563
+  },
+  {
+   "path": "world/q10/N05/N05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.7799999713897705
+  },
+  {
+   "path": "world/q10/N06/N06_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/q10/N07/N07_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9300000071525574,
+    1.0
+   ],
+   "brightness": 0.25999999046325684
+  },
+  {
+   "path": "world/q10/Q10/Q10_ltMap.cfg",
+   "saturation": [
+    0.5099999904632568,
+    0.8399999737739563,
+    0.9599999785423279
+   ],
+   "brightness": 0.3100000023841858
+  },
+  {
+   "path": "world/q11/Q11W/Q11W_ltMap.cfg",
+   "saturation": [
+    0.8199999928474426,
+    0.85999995470047,
+    0.9300000071525574
+   ],
+   "brightness": 0.07000000029802322
+  },
+  {
+   "path": "world/q11/Q11Z/Q11Z_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q11/WN01/WN01_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.7999999523162842
+   ],
+   "brightness": 0.3100000023841858
+  },
+  {
+   "path": "world/q11/WN02/WN02_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.4899999797344208
+  },
+  {
+   "path": "world/q11/WN03/WN03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.6200000047683716
+  },
+  {
+   "path": "world/q11/WN04/WN04_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.30000001192092896
+  },
+  {
+   "path": "world/q11/WN05/WN05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3700000047683716
+  },
+  {
+   "path": "world/q13/N01/N01_ltMap.cfg",
+   "saturation": [
+    0.9699999690055847,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q13/N02/N02_ltMap.cfg",
+   "saturation": [
+    0.7899999618530273,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3100000023841858
+  },
+  {
+   "path": "world/q13/N03/N03_ltMap.cfg",
+   "saturation": [
+    0.8700000047683716,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.10999999940395355
+  },
+  {
+   "path": "world/q13/N041/N041_ltMap.cfg",
+   "saturation": [
+    0.8999999761581421,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q13/N042/N042_ltMap.cfg",
+   "saturation": [
+    0.8399999737739563,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.14000000059604645
+  },
+  {
+   "path": "world/q13/N05/N05_ltMap.cfg",
+   "saturation": [
+    0.7799999713897705,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.3999999761581421
+  },
+  {
+   "path": "world/q13/N06/N06_ltMap.cfg",
+   "saturation": [
+    0.7999999523162842,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.1899999976158142
+  },
+  {
+   "path": "world/q13/N07/N07_ltMap.cfg",
+   "saturation": [
+    0.7799999713897705,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.25999999046325684
+  },
+  {
+   "path": "world/q13/N08/N08_ltMap.cfg",
+   "saturation": [
+    0.8299999833106995,
+    0.949999988079071,
+    1.0
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "world/q13/Q13/Q13_ltMap.cfg",
+   "saturation": [
+    0.7899999618530273,
+    0.7899999618530273,
+    1.0
+   ],
+   "brightness": 0.3799999952316284
+  },
+  {
+   "path": "world/q14/BN01/BN01_ltMap.cfg",
+   "saturation": [
+    0.9899999499320984,
+    0.8399999737739563,
+    0.7199999690055847
+   ],
+   "brightness": 0.3400000035762787
+  },
+  {
+   "path": "world/q14/BN02/BN02_ltMap.cfg",
+   "saturation": [
+    0.9399999976158142,
+    0.949999988079071,
+    0.7899999618530273
+   ],
+   "brightness": 0.25
+  },
+  {
+   "path": "world/q14/BN03/BN03_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.09999999403953552
+  },
+  {
+   "path": "world/q14/BN04/BN04_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.05999999865889549
+  },
+  {
+   "path": "world/q14/BN05/BN05_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.05999999865889549
+  },
+  {
+   "path": "world/q14/BN06/BN06_ltMap.cfg",
+   "saturation": [
+    1.0,
+    0.9199999570846558,
+    1.0
+   ],
+   "brightness": 0.2199999988079071
+  },
+  {
+   "path": "world/q14/BN07/BN07_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    0.9399999976158142
+   ],
+   "brightness": 0.04999999701976776
+  },
+  {
+   "path": "world/q14/BN08/BN08_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.07000000029802322
+  },
+  {
+   "path": "world/q14/LN01/LN01_ltMap.cfg",
+   "saturation": [
+    0.9799999594688416,
+    0.8700000047683716,
+    1.0
+   ],
+   "brightness": 0.10999999940395355
+  },
+  {
+   "path": "world/q14/Q14B/Q14B_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.08999999612569809
+  },
+  {
+   "path": "world/q14/Q14W/Q14W_ltMap.cfg",
+   "saturation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "brightness": 0.25
+  }
+ ]
+}

@@ -3,7 +3,7 @@ import {GLTFLoader} from './three/examples/jsm/loaders/GLTFLoader.js'
 import {clone} from './three/examples/jsm/utils/SkeletonUtils.js'
 import {mergeGeometries} from './three/examples/jsm/utils/BufferGeometryUtils.js'
 import {createPoseWriter,samplePose,mixPose,createLimbIK} from '@astra/engine/animation'
-import {floor} from './battle.mjs'
+
 const equipment={'101':{LH:'WT05'},'103':{LH:'WL01',RH:'WL01'},'105':{RH:'WT11'},'106':{LH:'WM01'},B19:{RH:'WT11'},B20:{RH:'WT05'},B21:{RH:'WT05'}}
 const V=T.Vector3
 // The supplied preview has all visible primitives in one skin and identity mesh nodes.
@@ -30,7 +30,27 @@ function compact(root){
 export async function library(progress){
  const loader=new GLTFLoader(),textures=new T.TextureLoader()
  const asset=name=>window.localBattle?.[name]??('./'+name)
- const {events,weapons}=await (await fetch(asset('battle-data.json'))).json()
+ const {events,weapons,portraits}=await (await fetch(asset('battle-data.json'))).json()
+ const sheets=new Map()
+ for(const {sheet} of Object.values(portraits)){
+  if(sheets.has(sheet))continue
+  const image=new Image()
+  image.src=asset(sheet)
+  sheets.set(sheet,image)
+ }
+ await Promise.all([...sheets.values()].map(image=>image.decode()))
+ // Draw sprite regions once. Reuse the resulting URLs at every HUD size.
+ function sprite(sheet,[x,y,w,h]){
+  const canvas=document.createElement('canvas')
+  canvas.width=w;canvas.height=h
+  canvas.getContext('2d').drawImage(sheets.get(sheet),x,y,w,h,0,0,w,h)
+  return canvas.toDataURL()
+ }
+ const heads={},illustrations={}
+ for(const [model,p] of Object.entries(portraits)){
+  heads[model]=sprite(p.sheet,p.head)
+  illustrations[model]=sprite(p.sheet,p.full)
+ }
  const rigs={},gear={},materials=new Map()
  let count=0
  await Promise.all(Object.keys(events).map(async key=>{
@@ -39,7 +59,7 @@ export async function library(progress){
   gltf.scene.traverse(o=>{
    if(!o.isSkinnedMesh)return
    const m=o.material
-   if(m.map)m.map.anisotropy=4
+   if(m.map)m.map.anisotropy=8
    materials.set(m,{roughness:m.roughness,metalness:m.metalness,emissive:m.emissive.clone(),color:m.color.clone()})
   })
   const tracks=new Map(gltf.animations.map(a=>[a.name,a]))
@@ -77,12 +97,15 @@ export async function library(progress){
  }))
  function finish(enhanced){
   for(const [m,raw] of materials){
-   m.roughness=enhanced?.76:raw.roughness;m.metalness=enhanced?.035:raw.metalness
+   m.roughness=enhanced?.96:raw.roughness;m.metalness=enhanced?0:raw.metalness
    m.color.copy(raw.color);m.emissive.copy(raw.emissive)
    if(enhanced){
-    m.color.multiplyScalar(1.08)
-    m.emissive.setRGB(.038,.033,.029);m.emissiveMap=m.map
-   }else m.emissiveMap=null
+    // The original painted diffuse includes facial and fabric shading.
+    // Keep some unshadowed colour, especially on the unlit side of hair cards.
+    m.color.multiplyScalar(.87)
+    m.emissive.setRGB(.43,.395,.37);m.emissiveMap=m.map
+    m.alphaToCoverage=m.alphaTest>0
+   }else{m.emissiveMap=null;m.alphaToCoverage=false}
    m.needsUpdate=true
   }
  }
@@ -118,7 +141,7 @@ export async function library(progress){
     const c=Math.cos(yaw)*actor.scale,s=Math.sin(yaw)*actor.scale
     for(const {i,solve} of feet){
      const [x,y,z]=writer.matrices[i].slice(12,15)
-     const h=floor(p.x+c*x+s*z,p.z+c*z-s*x)
+     const h=actor.unit.floor(p.x+c*x+s*z,p.z+c*z-s*x)
      // Correct only the grade, preserving the authored swing and ankle orientation.
      const delta=T.MathUtils.clamp((h-p.y)/actor.scale,-5,5)
      const knee=writer.matrices[parents[i]].slice(12,15)
@@ -133,28 +156,31 @@ export async function library(progress){
   }
   return {asset,root,pose,write,weapons,byName,bones}
  }
- return {instantiate,finish}
+ return {instantiate,finish,heads,illustrations}
 }
 
 export class Actor{
- constructor(lib,unit,scene){
+ constructor(lib,unit,scene,visual=unit.model){
   this.unit=unit;this.lib=lib
   this.group=new T.Group();scene.add(this.group)
-  this.main=lib.instantiate(unit.model)
+  this.main=lib.instantiate(visual)
   this.group.add(this.main.root)
   this.scale=unit.model==='B15'?.018:.025
   this.group.scale.setScalar(this.scale)
   this.height=unit.model==='B15'?2.9:unit.model==='103'||unit.model==='106'?1.76:2.05
-  this.play('Z01',true)
+  this.play(this.main.asset.tracks.has('Z01')?'Z01':'C01',true)
   this.elapsed=unit.id*.17;this.place(unit);this.advance(0)
  }
  place(p,yaw=this.unit.yaw){
-  this.group.position.set(p.x,floor(p.x,p.z),p.z)
+  this.group.position.set(p.x,this.unit.floor(p.x,p.z),p.z)
   this.group.rotation.y=yaw
  }
  play(name,loop=false,speed=1,onMark=null){
-  const special=this.unit.model==='101'&&name==='T01'
-  if(special&&!this.alt){this.alt=this.lib.instantiate('101T01');this.group.add(this.alt.root)}
+  const special=this.unit.model==='101'&&/^T0[12346]$/.test(name)
+  if(special&&this.alt?.asset.key!=='101'+name){
+   if(this.alt)this.group.remove(this.alt.root)
+   this.alt=this.lib.instantiate('101'+name);this.group.add(this.alt.root)
+  }
   const rig=special?this.alt:this.main
   this.prev=rig===this.rig?rig.pose.slice():null
   this.main.root.visible=!special;if(this.alt)this.alt.root.visible=special
@@ -187,22 +213,72 @@ export class Actor{
   const b=this.rig.byName.get(name)
   return b?b.getWorldPosition(new V()):this.group.position.clone().add(new V(0,1.2,0))
  }
- portrait(renderer){
+ equipmentPreview(renderer,portrait=false){
   const old=this.group.rotation.y
   this.group.rotation.y=0;this.play('C01',true);this.advance(.14)
   const scene=new T.Scene(),parent=this.group.parent
   scene.add(this.group)
   const light=new T.DirectionalLight(0xffe6ca,2.7);light.position.set(2,4,4)
   scene.add(new T.HemisphereLight(0xffffff,0xc0b097,2.25),light)
-  const head=this.rig.bones.find(b=>/head$/i.test(b.name))
-  const center=head?.getWorldPosition(new V())??this.group.position.clone().add(new V(0,this.height*.81,0))
-  center.y+=this.unit.model==='101'?.015:.065
-  const r=this.unit.model==='B15'?.51:.301,cam=new T.OrthographicCamera(-r,r,r,-r,.02,8)
+  const center=this.group.position.clone().add(new V(0,this.height*.46,0))
+  if(portrait)center.y+=.69
+  const r=portrait?.45:1.22,cam=new T.OrthographicCamera(-r,r,r,-r,.02,8)
   cam.position.copy(center).add(new V(.38,.17,3));cam.lookAt(center)
   renderer.render(scene,cam)
   const url=renderer.domElement.toDataURL()
   parent.add(this.group);this.group.rotation.y=old
   this.play('Z01',true);this.advance(this.unit.id*.13)
   return url
+ }
+}
+
+
+// Independent poses keep dragging the paper doll from rotating the combat unit.
+export function wardrobe(lib){
+ let renderer,model
+ const scene=new T.Scene(),cache=new Map()
+ const light=new T.DirectionalLight(0xffe6d3,2.05)
+ light.position.set(-2,3,3)
+ scene.add(light,new T.HemisphereLight(0xfff9f2,0xc4d1ed,1.7))
+ const camera=new T.OrthographicCamera(-1.22,1.22,1.22,-1.22,.02,8)
+ return (host,button,unit)=>{
+  if(!renderer){
+   renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
+   renderer.setSize(640,640,false)
+  }
+  if(model)model.group.visible=false
+  if(!cache.has(unit.model)){
+   const a=new Actor(lib,unit,scene)
+   a.group.position.set(0,0,0);a.group.rotation.y=0
+   a.play('C01',true);a.advance(.22)
+   cache.set(unit.model,a)
+  }
+  model=cache.get(unit.model)
+  model.group.visible=true
+  host.prepend(renderer.domElement)
+  const draw=()=>{
+   const h=model.height*.46
+   camera.position.set(.38,h+.17,3);camera.lookAt(0,h,0)
+   renderer.render(scene,camera)
+   host.dataset.yaw=model.group.rotation.y.toFixed(3)
+  }
+  draw()
+  let start=null,dragged=false
+  button.style.touchAction='none';button.style.cursor='ew-resize'
+  button.onpointerdown=e=>{
+   if(e.button!==0)return
+   button.setPointerCapture(e.pointerId)
+   start={x:e.clientX,yaw:model.group.rotation.y};dragged=false
+  }
+  button.onpointermove=e=>{
+   if(!start)return
+   const dx=e.clientX-start.x
+   if(!dragged&&Math.abs(dx)<4)return
+   dragged=true
+   model.group.rotation.y=start.yaw+dx*3.14/Math.max(55,button.getBoundingClientRect().width)
+   draw()
+  }
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>{start=null}
+  button.onclick=e=>{if(dragged&&e.detail){e.stopPropagation();e.preventDefault()}dragged=false}
  }
 }

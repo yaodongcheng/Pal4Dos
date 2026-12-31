@@ -2,7 +2,7 @@
 
 | 组件 | 版本与用途 | 说明 |
 | --- | --- | --- |
-| Astra | `@astra/engine` 0.27.0，项目锁定的运行库 | 仅纳入 `vendor/astra-engine-0.27.0.tgz`，未纳入引擎工作树、研究样例或资源库。包的使用范围由引擎权利人决定 |
+| Astra | `@astra/engine` 0.33.0，项目锁定的运行库 | 当前使用 `vendor/astra-engine-0.33.0.tgz`，保留旧包用于历史复查，未纳入引擎工作树、研究样例或资源库。包的使用范围由引擎权利人决定 |
 | Three.js | 0.188.0，WebGL、glTF 和预览控制器 | [MIT 原文](licenses/Three-MIT.txt) · [OrbitControls 来源及校验](src/preview/vendor/README.md)。包内含本项目使用的模块子集 |
 | OpenPAL4 | [参考提交 d9eb731](https://github.com/betesla/OpenPAL4/tree/d9eb73104880cbe98c31d486777d3ac1dbec2fda) | 项目自有代码采用 [GPL-3.0-or-later](licenses/GPL-3.0.txt)，详细范围见[上游说明](https://github.com/betesla/OpenPAL4/blob/d9eb73104880cbe98c31d486777d3ac1dbec2fda/docs/LICENSING.md) |
 | miniLZO | 2.09，OpenPAL4 使用的压缩库 | Copyright (C) 1996–2015 Markus Franz Xaver Johannes Oberhumer. All Rights Reserved. [GPL-2.0-or-later](licenses/GPL-2.0.txt) |

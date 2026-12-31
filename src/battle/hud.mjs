@@ -1,6 +1,9 @@
 import {skills,abilities} from './battle.mjs'
+import {traits} from './party.mjs'
+import {drawBar} from './windows.mjs'
 export const $=id=>document.getElementById(id)
 const icons={
+ poison:'M16 2Q2 18 6 24Q16 35 26 24Q30 18 16 2M12 15l8 8M20 15l-8 8',
  move:'M5 25 27 4l-8 25-4-10z M15 19 27 4',
  hit:'M7 23 21 4 29 2 26 10 10 25 M27 4 9 23 M4 18l11 10 M9 23 3 29',
  arrow:'M5 5Q23 7 26 26L5 5M1 30 29 2 21 5M29 2 26 11M6 24l-1-6M7 25l6 1',
@@ -16,53 +19,36 @@ const icons={
  shove:'M2 13h13l-6-9 20 12L9 28l6-9H2M5 6l4 4M5 26l4-4',
  guard:'M16 2 28 7 26 20Q22 28 16 30 10 28 6 20L4 7zM16 7v19M10 14h12'
 }
-const tints={move:'#426454',hit:'#9a6f43',arrow:'#995a26',stab:'#9f4162',cure:'#3b9866',nova:'#614693',water:'#2378a2',ice:'#44a5ae',fire:'#c84224',bolt:'#744ca3',earth:'#a38144',wind:'#448974',guard:'#586c77',shove:'#87432b'}
+const tints={poison:'#667e18',move:'#426454',hit:'#9a6f43',arrow:'#995a26',stab:'#9f4162',cure:'#3b9866',nova:'#614693',water:'#2378a2',ice:'#44a5ae',fire:'#c84224',bolt:'#744ca3',earth:'#a38144',wind:'#448974',guard:'#586c77',shove:'#87432b'}
 export const symbol=k=>'<svg viewBox="0 0 32 32"><path d="'+icons[k]+'"/></svg>'
-import {floor,river,rocks,land,S,point} from './battle.mjs'
-const bar=(cls,v,max,text='')=>'<i class="'+cls+'" style="--w:'+100*v/max+'%">'+text+'</i>'
-const bars=(u,large=false)=>'<span class="bars">'+
- bar('armor',u.armor,u.capA,large?u.armor+'/'+u.capA:'')+bar('ward',u.ward,u.capW,large?u.ward+'/'+u.capW:'')+
- bar('hp',u.hp,u.max,large?u.hp+'/'+u.max:'')+'</span>'
+import {land,S,point} from './battle.mjs'
+const bar=(cls,v,max,text='',next=v)=>'<i class="'+cls+'" style="--w:'+100*v/(max||1)+'%;--next:'+100*next/(max||1)+'%">'+text+'</i>'
+const bars=(u,large=false,after={})=>'<span class="bars">'+
+ bar('armor',u.armor,u.capA,large?u.armor+'/'+u.capA:'',after.armor)+bar('ward',u.ward,u.capW,large?u.ward+'/'+u.capW:'',after.ward)+
+ bar('hp',u.hp,u.max,large?u.hp+'/'+u.max:'',after.hp)+'</span>'
 const stats=u=>u.name+' · 生命 '+u.hp+'/'+u.max+'　物甲 '+u.armor+'　法甲 '+u.ward+(u.stun?'　受控':'')
 export const skillText=k=>{
  const s=skills[k]
- return '<b>'+s.title+'　'+(s.ap?s.ap+' AP':'')+'</b>'+(s.power?s.power+({phy:' 物伤',mag:' 法伤',heal:' 治疗'})[s.type]:'')+(s.range?'　距离 '+s.range+' 米':'')+'<br>'+s.desc
+ return '<b>'+s.title+'　'+(s.ap?s.ap+' AP':'')+'</b>'+(s.power?s.power+({phy:' 物伤',mag:' 法伤',heal:' 治疗'})[s.type]:'')+(s.range?'　距离 '+s.range+' 米':'')+'<br>'+s.desc+(s.terrainText?'　'+s.terrainText:'')
 }
 // The chart is north-up. Its paper and relief are static, all pins use live world coordinates.
-function chart(game,actors,pan){
- const map=$('map'),ink=map.getContext('2d'),paper=document.createElement('canvas')
- paper.width=paper.height=400
- const ctx=paper.getContext('2d'),img=ctx.createImageData(400,400),px=x=>200+14*x
- let seed=19
- const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
- for(let j=0;j<400;j++)for(let i=0;i<400;i++){
-  const x=(i-200)/14,z=(j-200)/14,y=floor(x,z),stream=Math.abs(x-river(z))
-  const noise=rnd()-.5,trail=Math.abs(z-.32*Math.sin(.68*x))
-  const base=stream<1.45+noise*.19?[92,147,150]:trail<1.09+noise*.38?[220,187,136]:
-   Math.abs(x)>11||Math.abs(z)>8?[103,121,77]:[181,171,112]
-  const shade=noise*32+Math.sin(8*y)*9+(floor(x+.18,z+.18)-y)*110
-  const k=(i+j*400)*4
-  for(let n=0;n<3;n++)img.data[k+n]=base[n]+shade
-  img.data[k+3]=255
- }
- ctx.putImageData(img,0,0)
+function chart(game,actors,pan,paper){
+ const map=$('map'),ink=map.getContext('2d'),px=x=>200+14*x
+ const base=document.createElement('canvas')
+ map.width=map.height=base.width=base.height=800
+ const ctx=base.getContext('2d')
+ ctx.scale(2,2);ink.scale(2,2)
+ ctx.drawImage(paper,0,0,400,400)
  function disk(c,x,y,r,fill,stroke,w=2){
   c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=fill;c.fill()
   if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}
  }
- for(let j=0;j<980;j++){
-  const x=rnd()*28-14,z=rnd()*28-14
-  if(Math.abs(z)<1.5||Math.abs(x-river(z))<2.1||Math.abs(x)<10&&Math.abs(z)<7)continue
-  const r=2+rnd()*9
-  disk(ctx,px(x),px(z),r,'#273e2a66')
-  disk(ctx,px(x)-2,px(z)-3,r*.8,rnd()<.2?'#ad774c99':'#9daa6388')
+ ctx.save();ctx.translate(200,200)
+ for(const r of [175,160,101,33]){
+  ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.strokeStyle='#465571';ctx.lineWidth=r===175?8:1.8;ctx.stroke()
  }
- for(const [x,z,r] of rocks){
-  disk(ctx,px(x),px(z),r*14,'#514a39aa','#615538')
-  disk(ctx,px(x)-4,px(z)-4,r*11,'#a79979')
- }
- ctx.fillStyle='#493724';ctx.fillRect(159,179,82,42)
- for(let i=0;i<14;i++){ctx.fillStyle=i%2?'#be8556':'#d29a63';ctx.fillRect(160+i*5.7,183,5,34)}
+ for(let j=0;j<32;j++){ctx.rotate(Math.PI/16);ctx.fillStyle='#4a6270';ctx.fillRect(159,-2,j%4?6:16,4)}
+ ctx.restore()
  const edge=ctx.createRadialGradient(200,200,112,200,200,200)
  edge.addColorStop(0,'#ffeeab08');edge.addColorStop(.86,'#19170877');edge.addColorStop(1,'#100a04ed')
  ctx.fillStyle=edge;ctx.fillRect(0,0,400,400)
@@ -72,64 +58,121 @@ function chart(game,actors,pan){
   if(Number.isFinite(x+z))pan(Math.min(11,Math.max(-11,x)),Math.min(8,Math.max(-8,z)))
  }
  let last=''
- return (center,angle,distance,time)=>{
+ function update(center,angle,distance,time){
   const key=[center.x,center.z,angle,distance].map(v=>v.toFixed(3)).join()+'@'+time
   if(last===key)return
   last=key
-  ink.drawImage(paper,0,0)
-  for(const i of game.surface.active){
-   const kind=game.surface.kind[i],p=point(i)
-   if(kind===S.water||!kind)continue
-   ink.fillStyle=['','','#90532c8c','#e44922ce','#ddffffc0','#9024ffff','#4b3a24','#ffffffe0'][kind]
-   ink.fillRect(px(p.x)-3.5,px(p.z)-3.5,7,7)
-  }
+  ink.drawImage(base,0,0,400,400)
+  surfaces(ink)
   ink.save();ink.translate(px(center.x),px(center.z));ink.rotate(-angle)
   const r=Math.min(distance*4,95)
   ink.beginPath();ink.moveTo(0,0);ink.lineTo(-r*.62,-r);ink.lineTo(r*.62,-r);ink.closePath()
   ink.fillStyle='#fff5ce44';ink.fill();ink.strokeStyle='#fff7c3aa';ink.lineWidth=2;ink.stroke()
   disk(ink,0,0,10,'#2e2419aa','#ffe5a9',3);ink.restore()
-  for(const u of game.living){
-   const v=actors[u.id].group.position,x=px(v.x),z=px(v.z)
-   if(u===game.actor)disk(ink,x,z,14,'#261911','#ffef98',3)
-   disk(ink,x,z,8,u.enemy?'#cd3720':'#0b7299','#26140f',3)
-   disk(ink,x-1.5,z-2,3,u.enemy?'#ffd789':'#c2ffff')
+  pins(ink,1)
+ }
+ // A journal zoom changes the ground scale, while pins stay legible at 24px.
+ function atlas(c,x,y,d){
+  c.save();c.translate(x,y);c.scale(d/400,d/400)
+  c.drawImage(base,0,0,400,400)
+  surfaces(c,true)
+  pins(c,1.3*400/d)
+  c.restore()
+ }
+ function surfaces(ink,soft=false){
+  const colors=['','#299febad','#90532c8c','#e44922ce','#ddffffc0','#9024ffff','#4b3a24','#ffffffe0','#98c94cd8','#9b7558c0']
+  for(const i of game.surface.active){
+   const kind=game.surface.kind[i],p=point(i)
+   if(!kind)continue
+   const x=px(p.x),y=px(p.z)
+   if(soft){
+    const wet=ink.createRadialGradient(x,y,1,x,y,8)
+    wet.addColorStop(0,colors[kind]);wet.addColorStop(1,'transparent')
+    ink.fillStyle=wet;ink.fillRect(x-8,y-8,16,16)
+   }else{
+    ink.fillStyle=colors[kind];ink.fillRect(x-3.5,y-3.5,7,7)
+   }
   }
  }
+ function pins(ink,size){
+  const cast=game.storyCast
+  for(const u of cast?cast.filter(a=>a.group.visible).map(a=>a.unit):game.living){
+   const v=(cast?cast.find(a=>a.unit===u):actors[u.id]).group.position,x=px(v.x)/size,z=px(v.z)/size
+   ink.save();ink.scale(size,size)
+   if(u===game.actor)disk(ink,x,z,15,'#302417','#fff3b1',3)
+   if(u.enemy){
+    ink.save();ink.translate(x,z);ink.rotate(Math.PI/4)
+    ink.fillStyle='#611e16';ink.fillRect(-8,-8,16,16)
+    ink.fillStyle='#e24930';ink.fillRect(-5,-5,10,10);ink.restore()
+   }else disk(ink,x,z,9,'#118d92','#10292c',3)
+   disk(ink,x,z,3,u.enemy?'#ffe6a1':'#caffef')
+   ink.restore()
+  }
+ }
+ return {update,atlas}
 }
-export function hud(game,actors,portraits,select,focus,hover,pan){
+export function hud(game,actors,portraits,select,focus,hover,pan,paper){
  const tags=game.units.map(()=>{
   const el=document.createElement('div');el.className='tag';$('marks').append(el);return el
  })
- const map=chart(game,actors,pan)
+ const map=chart(game,actors,pan,paper)
+ function cost(n){
+  const ap=game.actor.ap
+  Array.from($('ap').children).forEach((pip,i)=>pip.classList.toggle('spent',i<ap&&i>=ap-n))
+ }
  const avatar=u=>'<img alt="'+u.name+'" src="'+portraits[u.model]+'">'
  const badges=u=>{
   const k=game.kind(u),list=[]
   if(u.stun)list.push(['ice','受控'])
-  if(k)list.push([['','water','fire','fire','ice','bolt','earth','wind'][k],land[k]])
+  for(const [k,n] of Object.entries(u.status))list.push([k==='poison'?'poison':'guard',traits[k]+' '+n])
+  if(k)list.push([['','water','fire','fire','ice','bolt','earth','wind','poison','earth'][k],land[k]])
   if(u.used.has('guard'))list.push(['guard','守势'])
   return list.map(([icon,label])=>'<span class="badge" style="--h:'+tints[icon]+'" title="'+label+'">'+symbol(icon)+'<em>'+label+'</em></span>').join('')
  }
- function target(u,detail=''){
+ function target(u,detail='',after){
   const box=$('target');box.hidden=!u
   if(!u)return
-  box.innerHTML='<strong>'+u.name+'</strong><div class="frame">'+bars(u,true)+'</div><small>'+detail+'</small><div>'+badges(u)+'</div>'
+  box.innerHTML='<strong>'+u.name+'</strong><div class="frame">'+bars(u,true,after)+'</div><small>'+detail+'</small><div>'+badges(u)+'</div>'
  }
  function render(current,busy){
   const u=game.actor
+  $('locale').textContent=game.chapter.area
   $('round').textContent='第 '+game.round+' 回合'
-  $('objective').textContent='击退 '+(6-game.living.filter(a=>a.enemy).length)+' / 6'
-  $('ap').innerHTML=Array.from({length:4},(_,j)=>'<i class="'+(j<u.ap?'on':'')+'"></i>').join('')
-  $('ap').title='剩余 '+u.ap+' / 4 AP'
-  $('turn').textContent=game.result||(u.enemy?'敌方行动':busy?'行动中':current==='move'?'我方回合':skills[current].title)
+  $('objective').textContent=game.objective
+  $('ap').innerHTML=Array.from({length:6},(_,j)=>'<i class="'+(j<u.ap?'on':'')+'"></i>').join('')
+  $('ap').title='剩余 '+u.ap+' / 6 AP'
+  $('turn').textContent=game.result||(u.enemy?(game.castingTitle||'敌方行动'):busy?'行动中':current==='move'?'我方回合':skills[current].title)
   $('hint').classList.toggle('enemy',u.enemy)
   $('meter').innerHTML=bars(u,true)
   $('meter').title=stats(u)
   $('last').textContent=game.log[0]
-  const sorted=[...game.units.slice(u.id),...game.units.slice(0,u.id)].filter(a=>a.hp)
+  document.body.classList.toggle('explore',game.explore)
+  $('end').querySelector('span').textContent=game.explore?'发起战斗':'结束回合'
+  if(game.explore){
+   $('round').textContent='战前布阵'
+   $('objective').textContent=game.objective
+   $('turn').textContent=current==='move'?u.name+' · '+(game.stage===-2?'同门相争':game.detached.has(u.id)?'单独行动':'队伍同行'):skills[current].title+' · 开战'
+  }
+  const sorted=[...game.order.slice(game.index),...game.order.slice(0,game.index)].filter(a=>a.hp)
   $('order').innerHTML=sorted.map(a=>'<button data-id="'+a.id+'" title="'+stats(a)+'" class="portrait '+(a.enemy?'enemy ':'')+(a===u?'active':'')+'">'+avatar(a)+bar('hp',a.hp,a.max)+(a===u?'<b>'+a.name+'</b>':'')+'</button>').join('')
-  $('party').innerHTML=game.units.filter(a=>!a.enemy).map(a=>'<button title="'+stats(a)+'" data-id="'+a.id+'" class="hero '+(a===u?'active':'')+'" '+(a.hp?'':'disabled')+'>'+avatar(a)+bars(a)+'<span class="buffs">'+badges(a)+'</span></button>').join('')
+  const party=game.storyCast?game.storyCast.filter(a=>!a.unit.enemy).map(a=>game.units.find(b=>b.model===a.unit.model)):game.units.filter(a=>!a.enemy&&(!a.absent||game.sceneActors?.has(a.model)))
+  $('party').innerHTML=party.map(a=>'<button title="'+stats(a)+'" data-id="'+a.id+'" class="hero '+(a===u?'active':'')+'" '+(game.storyCast||a.hp||skills[current]?.effect==='revive'?'':'disabled')+'>'+avatar(a)+bars(a.absent?{...a,hp:a.max}:a)+'<span class="buffs">'+badges(a)+'</span></button>').join('')
   for(const node of document.querySelectorAll('[data-id]')){
    const unit=game.units[+node.dataset.id]
+   if(!game.storyCast&&unit.absent&&node.classList.contains('hero')){
+    node.disabled=true;node.title=unit.name+' · 观战'
+    const mark=document.createElement('span')
+    mark.className='linkMark';mark.textContent='观';node.append(mark)
+    continue
+   }
+   if(!game.storyCast&&game.explore&&game.stage!==-2&&node.classList.contains('hero')){
+    const alone=game.detached.has(unit.id)
+    node.classList.toggle('alone',alone)
+    node.title+=' · 点击主控，右键'+(alone?'归队':'离队')
+    const mark=document.createElement('span')
+    mark.className='linkMark';mark.textContent=alone?'独':'随'
+    node.append(mark)
+   }
    node.onclick=()=>focus(unit)
    node.onmouseenter=()=>{hover('');target(unit)}
    node.onmouseleave=()=>{hover('');target(null)}
@@ -139,13 +182,8 @@ export function hud(game,actors,portraits,select,focus,hover,pan){
    tag.className='tag '+(a.enemy?'enemy ':'')+(a===u?'active':'')
    tag.innerHTML='<b>'+(a.stun?'❄ ':'')+a.name+'</b>'+bars(a)
   }
-  $('skills').innerHTML=abilities(u).map((k,j)=>'<button data-key="'+k+'" aria-label="'+skills[k].title+'" class="skill '+(current===k?'selected':'')+'" style="--h:'+tints[k]+'" '+(busy||u.enemy||u.ap<skills[k].ap||!u.ap||u.used.has(k)?'disabled':'')+'><sub>'+('1234567890-'[j])+'</sub><sup>'+(skills[k].ap||'')+'</sup>'+symbol(k)+'<span>'+skills[k].title+'</span></button>').join('')
-  for(const node of $('skills').children){
-   node.onclick=()=>select(node.dataset.key)
-   node.onmouseenter=()=>hover(skillText(node.dataset.key))
-   node.onmouseleave=()=>hover('')
-  }
+  drawBar(u,current,busy,portraits,select)
   $('end').disabled=busy||u.enemy||!!game.result
  }
- return {render,tags,target,map}
+ return {render,tags,target,map:map.update,atlas:map.atlas,cost}
 }

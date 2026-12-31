@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仙剑四 · 万象图鉴</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="38" height="44" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 2L3 27l17 18 17-18zM3 27l10-5 7-15 7 15 10 5M8 32l12-6 12 6M20 8v28m-6-17 6 3 6-3"/></svg><div>仙剑四 <small>万象图鉴</small></div></div>
+  <nav></nav><span id="local">本地资源库</span>
+</header>
+<main>
+  <aside id="shelf">
+    <div class="search"><input id="q" placeholder="搜索名称、编号或关联资源" type="search" aria-label="搜索当前类别"></div>
+    <div id="filters"></div><div id="count"></div><div id="list"></div>
+  </aside>
+  <section id="stage">
+    <canvas></canvas>
+    <div id="caption"><small id="eyebrow"></small><h1></h1><div id="sub"></div></div>
+    <div id="tools"><button id="reset">复位</button><button id="expand" title="按 Esc 退出">放大</button></div>
+    <div id="empty"></div><div id="status">正在打开图鉴…</div>
+    <footer>
+      <div id="hint"></div>
+      <div id="transport">
+        <button id="prev" title="上一项">❮</button><button id="pause" aria-label="播放或暂停">Ⅱ</button><button id="next" title="下一项">❯</button>
+        <input id="time" type="range" min="0" max="1" step="0.001" value="0" aria-label="播放进度">
+        <output></output>
+        <button id="sound" aria-pressed="false" hidden>音效 关</button>
+        <select id="speed" aria-label="速度"><option value=".25">¼ ×</option><option value=".5">½ ×</option><option selected value="1">1 ×</option><option value="2">2 ×</option></select>
+      </div>
+      <div id="sceneTools" hidden><button id="near">场内</button><button id="far">全景</button><button id="side">双面</button><button id="light">光照图</button><button id="pins">点位</button></div>
+    </footer>
+  </section>
+  <aside id="info"></aside>
+</main>
+<dialog><button id="close">关闭</button><div id="modal"></div></dialog>
+<script src="catalog.js"></script><script src="lib.js"></script><script type="module">import 'main'</script>
+</body></html>

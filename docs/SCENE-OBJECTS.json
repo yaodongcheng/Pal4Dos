@@ -1,0 +1,378 @@
+{
+  "schema": "pal4dos-gob-records-v1",
+  "files": 271,
+  "records": 3874,
+  "by_type": {
+    "0": 350,
+    "2": 351,
+    "3": 440,
+    "5": 237,
+    "6": 382,
+    "7": 484,
+    "8": 1329,
+    "9": 64,
+    "10": 237
+  },
+  "models_with_name": 3874,
+  "unique_model_names": 165,
+  "unique_directories": 213,
+  "xml_nodes": 17870,
+  "top_models": [
+    [
+      "ZZA",
+      948
+    ],
+    [
+      "MC",
+      610
+    ],
+    [
+      "JDumy",
+      256
+    ],
+    [
+      "OT03",
+      191
+    ],
+    [
+      "A",
+      163
+    ],
+    [
+      "SWG",
+      109
+    ],
+    [
+      "OT01",
+      108
+    ],
+    [
+      "B",
+      100
+    ],
+    [
+      "G",
+      93
+    ],
+    [
+      "C",
+      87
+    ],
+    [
+      "OM07",
+      82
+    ],
+    [
+      "F",
+      76
+    ],
+    [
+      "DHA",
+      68
+    ],
+    [
+      "H",
+      67
+    ],
+    [
+      "H_065",
+      61
+    ],
+    [
+      "CKA",
+      52
+    ],
+    [
+      "OM06",
+      52
+    ],
+    [
+      "E",
+      47
+    ],
+    [
+      "CKD",
+      34
+    ],
+    [
+      "OT02",
+      34
+    ]
+  ],
+  "top_directories": [
+    [
+      "gamedata\\PALObject\\ZZA\\",
+      948
+    ],
+    [
+      "gamedata\\PALObject\\MC\\",
+      610
+    ],
+    [
+      "gamedata\\PALObject\\JDumy\\",
+      256
+    ],
+    [
+      "gamedata\\PALObject\\OT03\\",
+      191
+    ],
+    [
+      "gamedata\\PALObject\\SWG\\",
+      109
+    ],
+    [
+      "gamedata\\PALObject\\OT01\\",
+      108
+    ],
+    [
+      "gamedata\\PALWorld\\M08\\3\\",
+      95
+    ],
+    [
+      "gamedata\\PALWorld\\M15\\2\\",
+      87
+    ],
+    [
+      "gamedata\\PALObject\\OM07\\",
+      82
+    ],
+    [
+      "gamedata\\PALObject\\DHA\\",
+      68
+    ],
+    [
+      "gamedata\\PALWorld\\M08\\4\\",
+      67
+    ],
+    [
+      "gamedata\\PALWorld\\M08\\2\\",
+      62
+    ],
+    [
+      "gamedata\\PALObject\\H_065\\",
+      61
+    ],
+    [
+      "gamedata\\PALWorld\\M15\\1\\",
+      57
+    ],
+    [
+      "gamedata\\PALWorld\\M18\\1\\",
+      53
+    ],
+    [
+      "gamedata\\PALObject\\CKA\\",
+      52
+    ],
+    [
+      "gamedata\\PALObject\\OM06\\",
+      52
+    ],
+    [
+      "gamedata\\PALWorld\\M06\\2\\",
+      35
+    ],
+    [
+      "gamedata\\PALObject\\CKD\\",
+      34
+    ],
+    [
+      "gamedata\\PALObject\\OT02\\",
+      34
+    ]
+  ],
+  "samples": [
+    {
+      "type": 8,
+      "name": "Jeffect001",
+      "directory": "gamedata\\PALObject\\MC\\",
+      "model": "MC",
+      "variant": "MC1",
+      "position": [
+        -1780.45996,
+        48.7236,
+        1291.19556
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "script": "",
+      "flags": [
+        0,
+        0,
+        0,
+        1114636288
+      ]
+    },
+    {
+      "type": 8,
+      "name": "Jeffect002",
+      "directory": "gamedata\\PALObject\\MC\\",
+      "model": "MC",
+      "variant": "MC1",
+      "position": [
+        -1613.97839,
+        47.338,
+        1379.08484
+      ],
+      "rotation": [
+        89.0,
+        304.7847,
+        359.64151
+      ],
+      "script": "",
+      "flags": [
+        0,
+        0,
+        0,
+        1114636288
+      ]
+    },
+    {
+      "type": 8,
+      "name": "Jeffect003",
+      "directory": "gamedata\\PALObject\\MC\\",
+      "model": "MC",
+      "variant": "MC1",
+      "position": [
+        -1319.30798,
+        40.0629,
+        1484.46497
+      ],
+      "rotation": [
+        90.0365,
+        0.8346,
+        189.1955
+      ],
+      "script": "",
+      "flags": [
+        0,
+        0,
+        0,
+        1114636288
+      ]
+    },
+    {
+      "type": 8,
+      "name": "Jeffect004",
+      "directory": "gamedata\\PALObject\\MC\\",
+      "model": "MC",
+      "variant": "MC1",
+      "position": [
+        145.77361,
+        -90.2902,
+        -1154.78845
+      ],
+      "rotation": [
+        157.5853,
+        342.1001,
+        269.53339
+      ],
+      "script": "",
+      "flags": [
+        0,
+        0,
+        0,
+        1114636288
+      ]
+    },
+    {
+      "type": 8,
+      "name": "Jeffect005",
+      "directory": "gamedata\\PALObject\\MC\\",
+      "model": "MC",
+      "variant": "MC1",
+      "position": [
+        134.0854,
+        -88.5389,
+        -1149.17798
+      ],
+      "rotation": [
+        204.7571,
+        37.7371,
+        97.3479
+      ],
+      "script": "",
+      "flags": [
+        0,
+        0,
+        0,
+        1114636288
+      ]
+    },
+    {
+      "type": 8,
+      "name": "Jeffect006",
+      "directory": "gamedata\\PALObject\\MC\\",
+      "model": "MC",
+      "variant": "MC1",
+      "position": [
+        -579.31378,
+        -126.944,
+        -1111.02124
+      ],
+      "rotation": [
+        333.82239,
+        65.9165,
+        336.76871
+      ],
+      "script": "",
+      "flags": [
+        0,
+        0,
+        0,
+        1114636288
+      ]
+    },
+    {
+      "type": 8,
+      "name": "Jeffect007",
+      "directory": "gamedata\\PALObject\\MC\\",
+      "model": "MC",
+      "variant": "MC1",
+      "position": [
+        445.1611,
+        -52.4889,
+        -802.83148
+      ],
+      "rotation": [
+        180.0,
+        298.89819,
+        180.0
+      ],
+      "script": "",
+      "flags": [
+        0,
+        0,
+        0,
+        1114636288
+      ]
+    },
+    {
+      "type": 8,
+      "name": "Jeffect008",
+      "directory": "gamedata\\PALObject\\MC\\",
+      "model": "MC",
+      "variant": "MC1",
+      "position": [
+        128.2037,
+        -88.1602,
+        -1147.00586
+      ],
+      "rotation": [
+        274.73059,
+        289.51749,
+        346.3078
+      ],
+      "script": "",
+      "flags": [
+        0,
+        0,
+        0,
+        1114636288
+      ]
+    }
+  ]
+}
