@@ -35,3 +35,9 @@
 - **计时器缺口：** `M02_1_init` / `M02_3_init` 都发出 `giTimeScript(180,"func9001")`（VM 86 / file 243、671）。`Program` 直接执行 `M02.csb/func9001` 报 `M02.csb/func9001 vm=16 file=4715 unsupported opcode 109 ALLOC`。当前运行器只登记 `giTimeScript` 并不执行计时回调。需系统支持或明确受限范围；不把空计时器当作已还原，也不在内容侧填结果。
 - **最短复现：** `npm run story:queue`（当前仍 13 状态 / 24 路线，M02 不出现）；`npm run story:maps -- --group M02 --export`（2 世界、0 缺失、2 导出）；`python -B -c "import sys; sys.path.insert(0,'tools'); from pal4_story import Program; Program({0:20200}).run('M02','func1004')"`（可展开但含未绑定服务）；`Program({0:20200}).run('M02','func9001')`（ALLOC 错）。
 - **受影响路线与独立项：** 阻塞 M02/1→M02/3→Q02、M02 内部往返回 Q01 的正式 routes；已独立完成 M02 两图导出、Scene 名称核对、场景登记、打包、分支与素材审计，并可继续其他组的同格式静态制图。不得把 `Q01/Q01 · 10600` 直接接到 `ev_Q01_Q01_7` 提前开放下山，也不得把 `M02/3` 的 34 句手填成无服务的空路径。
+
+### 2026-12-31 · 共用 BSP 的多分段地图静态索引遗漏
+
+- **范围与证据：** `story_maps.audit` 与 `story_routes.scan` 只查 `scenedata/<组>/<BSP 目录同名>`。原版 Scene 表有 35 个 BSP 目录与额外子分段共用 BSP，例如 `M06/1` 实际包含 `1a`–`1e` 五间、14 个 EVF/GOB 入口和 `M06_1A_init`–`M06_1E_init`，`maps-all` 却记 `triggers=0`；`Q02/N08` 还共享 `N08a`，`Q09/N01` 共享 `N01Y`。按 Scene 表展开（但有独立同名 BSP 的夜间/变体段不重复计入）后，214 份 BSP 对应 1003 条 EVF/GOB，而 `maps-all` 汇总为 869 条：35 行少 134 条。`story:scan` 的 118 条初始化清单按文件夹名大小写精确匹配，125 个 `*_init` 函数中漏 `M07_10A/B/C_init`、`M07_11A/B_init`、`Q04_CN05C_init`、`N06_Q13_init` 共 7 条。
+- **影响：** 当前可达的 Q01/M01 不受影响；上游将来到达 M06、M07/10–11、Q02/N08–N10、Q03 部分客房、Q04/CN05 等 35 行时，直接依赖 `queue.json`/`maps-all.triggers` 会漏入口与初始化，进而把不完整检查误当作无资产问题。`giArenaLoad` 在多分段场景如何选择具体 `_init` 也需按原版规则验证，不能猜一个函数。
+- **独立处理与状态：** [全图原始入口索引](MAPS-ENTRIES.md) 已用本机 Scene 表与 EVF/GOB 只读展开列出分段入口，作为内容制图记录；没有改共享索引、CSV/queue 语义或强行开放地图。`story:maps --group ... --export` 仍只导出 BSP 目录同名资源，35 行子分段资产是否与 BSP 对应需在有真实入口时核对。待系统负责人扩展索引并复核后，再更新 `maps-all`/`story:scan` 的统计与路线候选。

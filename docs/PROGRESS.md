@@ -4,7 +4,7 @@
 
 - 以 `73588f3` 为基线追加四条可执行剧情路线，并把 10400 的劝返补齐：`M01/1 · 10600 → Q01/Q01`（`ev_M01_1_4 → func1004`）、`Q01/Q01` 的下山劝返 `ev_Q01_Q01_8 → func2007`（10400、10600）、初遇后 `10600` 再入洞 `ev_Q01_Q01_5 → func1006` 与树屋往返 `ev_Q01_Q01_6 → func1004`/`ev_Q01_N03_0 → func1005`。当前可达图 13 个状态、24 条路线；新路线逐条构建并经正常速度浏览器核对，`npm run test:story:all` 全部通过。详见 [M01](story/M01.md)、[Q01](story/Q01.md)、[进度表](story/README.md)。
 - 不开放 `ev_Q01_Q01_7 → func1007` 的提前下山；真正离峰仍待 11500 的 `func1004 → func2005`。`10201` 两处未验证候选（取弓前进洞、树屋）及 `10201/10300` 劝返保持候选，其中后者正常逐句在软件渲染下等待超时，详细复现见 [系统待办](story/SYSTEM-REQUESTS.md)。M01 首战/学习与 M02→Q02 缺服务仍为系统阻塞，没有填战果、奖励或绕过前置。
-- 独立制图：`story:maps -- --group M02 --export` 的两图无缺图/无推断 CAM/无 NPC，登记 `M02/1`「紫云架顶部」、`M02/3`「紫云架底部」进 `src/opening/chapters/M02.json` 与开场包，但不加传送路线。全量 `story:maps` 214 份 BSP 中 139 份无缺图，已逐组全部导出本机制图目录；75 份缺图保持阻塞。逐图索引与入口/素材口径见 [MAPS](story/MAPS.md)、[M02](story/M02.md)。地图数不计作剧情完成。
+- 独立制图：`story:maps -- --group M02 --export` 的两图无缺图/无推断 CAM/无 NPC，登记 `M02/1`「紫云架顶部」、`M02/3`「紫云架底部」进 `src/opening/chapters/M02.json` 与开场包，但不加传送路线。全量 `story:maps` 214 份 BSP 中 139 份无缺图，已逐组全部导出本机制图目录；75 份缺图保持阻塞。逐图索引与入口/素材口径见 [MAPS](story/MAPS.md)、[原始入口索引](story/MAPS-ENTRIES.md)、[M02](story/M02.md)。另发现共用 BSP 的 35 行在 `maps-all` 少计 134 条分段入口，已在索引按 Scene 表展开并登记系统待办。地图数不计作剧情完成。
 - 验证：`npm run check` 通过（Node 32、Python 8 + 20；20 项含新增内容回归），`npm run test:opening:full` 通过，`npm run test:story`、`npm run test:story:all` 通过，`npm run test:m19` 通过，`npm run story:queue` 为 13 状态/24 路线（review=8、blocked=13、empty=17）。`npm run build:opening` 为 177 步、24 条路线、6 场景、430 个归档文件；开场独立 HTML 122,414,561 字节。用户确认未，M02 尚无实机入口。
 - 交接状态：Astra 工作树为 0.37.0，项目仍锁 `@astra/engine` 0.33.0，本批未改引擎或锁包。仅改章节配置、内容回归测试和文档；本机 `docs/.local/story` 截图与 `dist/story/maps` 制图目录不入 Git。
 

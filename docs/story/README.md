@@ -1,6 +1,6 @@
 # 全剧情事件进度表
 
-[当前系统与验证范围](RUNTIME.md) · [全地图独立制图与阻塞索引](MAPS.md) · [内容接续](../DSFLASH.md) · [系统待办](SYSTEM-REQUESTS.md)
+[当前系统与验证范围](RUNTIME.md) · [全地图独立制图与阻塞索引](MAPS.md) · [原始入口索引](MAPS-ENTRIES.md) · [内容接续](../DSFLASH.md) · [系统待办](SYSTEM-REQUESTS.md)
 
 这是全剧情的入口索引。**资源可读、BSP 可预览、自动测试通过都不算一个事件完成。** 每个事件分别记录五步：
 
