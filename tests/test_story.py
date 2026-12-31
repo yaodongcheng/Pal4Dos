@@ -146,3 +146,13 @@ class Story(unittest.TestCase):
         _, edges = routes.graph(config)
         self.assertFalse(any(e["destination"] and e["destination"].startswith("M02/")
                              for e in edges))
+
+    def test_clean_m03_scenes_remain_unreachable_content_only(self):
+        config = routes.configuration()
+        self.assertEqual(config["scenes"]["M03/1"], "湖边树林")
+        self.assertEqual(config["scenes"]["M03/1Y"], "湖边树林")
+        self.assertEqual(config["scenes"]["M03/3"], "百翎洲")
+        self.assertFalse(any(spec["from"].startswith("M03/") for spec in config["routes"]))
+        _, edges = routes.graph(config)
+        self.assertFalse(any(e["destination"] and e["destination"].startswith("M03/")
+                             for e in edges))
