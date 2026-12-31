@@ -156,7 +156,7 @@ export async function library(progress,dataFile='battle-data.json'){
   }
   return {asset,root,pose,write,weapons,byName,bones}
  }
- return {instantiate,finish,heads,illustrations}
+ return {instantiate,finish,heads,illustrations,prop:key=>gear[key].clone()}
 }
 
 export class Actor{

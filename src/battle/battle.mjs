@@ -2,7 +2,8 @@ import {createHeightField} from '@astra/engine/terrain'
 import {createGridPlanner,smoothRoute} from '@astra/engine/navigation'
 import {createMeshQuery} from '@astra/engine/mesh-query'
 import {createSurface} from '@astra/engine/elements'
-import {prepare,register,items,texts} from './party.mjs'
+import {prepare,register,items} from './party.mjs'
+import {setupGrowth,grant} from './growth.mjs'
 
 export const W=45,H=33, dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export const cell=(x,z)=>Math.abs(Math.round(x*2))>22||Math.abs(Math.round(z*2))>16?-1:Math.round(x*2)+22+W*(Math.round(z*2)+16)
@@ -123,7 +124,7 @@ function unit(slot,i){
  return {id:i,model,name,x,z,hp,max:hp,armor,ward,capA:armor,capW:ward,title,special,enemy,yaw:enemy?-Math.PI/2:Math.PI/2,ap:4,stun:0,react:true,used:new Set()}
 }
 export class Battle{
- constructor({explore=false,chapter=false}={}){
+ constructor({explore=false,chapter=false,growth='sample',rewards={}}={}){
   this.stage=chapter?1:0
   this.spurs=[]
   this.floor=chapter?(x,z)=>this.site?.heightAt(x,z)??.56:floor
@@ -137,7 +138,8 @@ export class Battle{
   this.detached=new Set()
   this.cask=chapter||explore?{x:-5.5,z:1}:null
   this.units.forEach(prepare)
-  this.books=Object.fromEntries(texts.map(t=>[t.key,this.units.filter(u=>!u.enemy).length]))
+  this.rewards=rewards
+  setupGrowth(this,growth)
   this.units[0].acted=true
   this.gold=1200
   this.loot={bag:[{key:'key',n:1},{key:'fruit',n:4},{key:'coat',n:1},{key:'page',n:3},{key:'herb',n:5},{key:'tonic',n:3},{key:'dew',n:3},{key:'gold',n:100}]}
@@ -382,6 +384,10 @@ export class Battle{
   if(this.stage===2&&!this.units[3].hp)this.result='胜利'
   else if(!this.living.some(u=>u.enemy))this.result=this.stage===1?'冰封已破':this.stage<0?'前山告捷':'胜利'
   else if(!this.living.some(u=>!u.enemy))this.result='败北'
+  const reward=this.rewards[this.stage]
+  if(reward&&['胜利','前山告捷','冰封已破'].includes(this.result)){
+   if(grant(this,reward.id,reward))this.say('战斗奖励已收入行囊')
+  }
  }
  apply(key,p,target){
   const plan=this.plan(key,p,target)

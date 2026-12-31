@@ -30,13 +30,13 @@ class Q01OpeningDataTests(unittest.TestCase):
         cls.final = q.snapshot(cls.state, cls.npcs)
 
     def test_steps_keep_original_source_offsets_and_order(self):
-        self.assertEqual(len(self.steps), 173)
+        self.assertEqual(len(self.steps), 177)
         sources = [s["source"] for s in self.steps]
         self.assertEqual(sources[0], "script.csb/NewGame")
         self.assertEqual(sources[-1], "Q01.csb/Q01_N01_init")
         self.assertEqual(sum(s["source"] == "Q01.csb/func2001" for s in self.steps), 164)
         load = next(s for s in self.steps if s["name"] == "giArenaLoad" and s["args"][1] == "Q01")
-        self.assertEqual([c["args"] for c in load["entered"]], [
+        self.assertEqual([c["args"] for c in self.steps if c['source']=='Q01.csb/Q01_Q01_init'], [
             ["entrance0", False], ["entrance2", True], ["entrance2", False], []])
         self.assertEqual(load["offset"], 8964)
 
@@ -78,7 +78,7 @@ class Q01OpeningDataTests(unittest.TestCase):
         self.assertEqual(self.final["objects"], {
             "entrance0": False, "entrance2": False, "entrance1": True,
             "title01": True, "Jeffect001": False})
-        # The appended Q01_N01_init return acknowledgement is the last call.
+        # The resumed Q01_N01_init return acknowledgement is the last call.
         self.assertEqual(self.steps[-1]["name"], "giArenaReadyRestore")
         self.assertEqual(self.final["story"], 10201)
 

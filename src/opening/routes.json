@@ -1,0 +1,27 @@
+{
+  "queries": {
+    "giGetPalTestResult(0)": 0,
+    "giGetPalTestResult(1)": 0,
+    "giGetPalTestResult(2)": 0
+  },
+  "players": {"0": "101", "1": "103", "2": "106", "3": "105"},
+  "textureAliases": {"Q01/N03":{"qiangbi":"qiangbiNEW"}},
+  "environment": {"Q01/N01":"inside","Q01/N03":"inside","M01/1":"cave"},
+  "items": {"3103":"长弓","3241":"不知名的剑"},
+  "scenes": {
+    "Q01/N03": "树屋",
+    "Q01/Q01": "青鸾峰",
+    "Q01/N01": "小木屋",
+    "M01/1": "石沉溪洞"
+  },
+  "routes": [
+    {"from":"Q01/Q01","on":["ev_Q01_Q01_6"],"label":"去树屋","story":[10300,10400]},
+    {"from":"Q01/N03","on":["ev_Q01_N03_0"],"label":"离开树屋"},
+    {"from":"Q01/Q01","on":["ev_Q01_Q01_1"],"label":"返回木屋"},
+    {"from":"Q01/Q01","on":["ev_Q01_Q01_4"],"label":"追赶山猪","story":[10201]},
+    {"from":"Q01/N01","on":["MO002","MO003"],"label":"取弓与剑","story":[10201]},
+    {"from":"Q01/N01","on":["ev_Q01_N01_1"],"label":"走出木屋"},
+    {"from":"Q01/Q01","on":["ev_Q01_Q01_5"],"label":"前往石沉溪洞","story":[10300,10400]},
+    {"from":"M01/1","on":["ev_M01_1_4"],"label":"返回青鸾峰","story":[10400]}
+  ]
+}

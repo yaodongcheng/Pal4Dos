@@ -74,7 +74,7 @@ export function studyError(game,u,key){
  if(!t||!game.units.includes(u)||!u.ranks||u.enemy)return '无法修习'
  if(game.result||!u.hp)return '当前无法修习'
  if(u.known.includes(key))return '已学会'
- if(!game.books[key])return '仙术书已用完'
+ if(!Number.isSafeInteger(game.books[key])||game.books[key]<1)return '仙术书已用完'
  if(u.ranks[t.school]<t.rank)return '需要'+schools[t.school]+'灵 '+t.rank+' 阶'
  return ''
 }
@@ -112,11 +112,11 @@ export const recipes={tonic:{herb:2,fruit:1},dew:{herb:1,page:1}}
 export const statNames=['力量','敏捷','智力','体质','记忆','智慧']
 export const traits={rage:'狂煞',might:'强攻',reflect:'反击',haste:'加速',flame:'火暖魄',slow:'减速',poison:'中毒',hide:'隐匿',rebirth:'苏合通窍',sword:'五灵归宗'}
 export function prepare(u){
- u.cooldowns={};u.status={};u.bag=[];u.equip={};u.points=2;u.stats=[10,10,10,10,10,10]
+ u.cooldowns={};u.status={};u.bag=[];u.equip={};u.points=0;u.stats=[10,10,10,10,10,10]
  if(u.enemy)return
- u.ranks=[0,0,0,0,0];u.spirit=initialPoints
- u.known=entries.filter(e=>e.kind==='Stunt'&&e.eligibleHeroes.includes(u.model)).map(e=>e.key)
- u.memory=[u.special,...u.known.filter(k=>k!==u.special)]
+ u.ranks=[0,0,0,0,0];u.spirit=0
+ u.known=[]
+ u.memory=[]
  u.capacity=19
  u.bar=['move','hit',...u.memory]
  for(const [key,n] of Object.entries({tonic:3,dew:2,fruit:4,herb:5,page:2,sword:1,coat:1,helm:1,ring:1,rune:1}))give(u,key,n)
@@ -154,7 +154,7 @@ export function craft(u,k){
  u.bag=u.bag.filter(s=>s.n);give(u,k,1);return true
 }
 export function allocate(u,i){
- if(!u.points||!statNames[i])return false
+ if(!u||u.enemy||!Number.isInteger(i)||!Number.isSafeInteger(u.points)||u.points<1||!statNames[i])return false
  u.points--;u.stats[i]++
  if(i===3){u.max+=8;u.hp+=u.hp?8:0}
  if(i===4)u.capacity++

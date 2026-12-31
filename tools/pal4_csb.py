@@ -4,8 +4,8 @@ The container is the original compact CSB read by OpenPAL4
 ``ReadCsb`` / AngelScript 2.2. The opcode width table is the expanded VM
 size table from ``OpenPAL4/game/core/scripting/csb.cpp``. A compact
 instruction is one opcode byte followed by ``size - 4`` operand bytes.
-Bytecode offsets below always name the compact on-disk byte offset; the
-expanded VM offset is the running sum of the widths.
+offset/vm count expanded bytes within the function. file is the absolute
+compact byte position in the original CSB.
 """
 from __future__ import annotations
 

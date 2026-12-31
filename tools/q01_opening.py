@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""Build the first playable Qingluan Peak opening from original Q01 CSB data.
-
-This does not execute the game's VM at runtime. It statically traces the
-NewGame -> Q01_N01_init -> func2001 path from the original CSB and packages
-the resolved service calls. Every dialogue/action/camera command keeps its
-source function and compact bytecode offset for provenance and tests.
-"""
-from __future__ import annotations
-
+"""Export the configured PAL4 story graph, dialogue cues and original chapter assets."""
+import hashlib
+from story_props import export_props
+import story_routes as routes
+from pal4_story import Program
 from copy import deepcopy
 from pathlib import Path
 import json
@@ -20,8 +16,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import chapter
-import pal4_csb as csb
-import pal4_csb_trace as trace
 from extract_pal4_assets import DEFAULT_GAMEDATA
 from inventory_scene_objects import Reader
 from pal4_cpk import CpkArchive
@@ -52,21 +46,15 @@ def clean_line(raw: str) -> tuple[str, str]:
         raise ValueError("dialogue line without speaker separator: " + raw[:40])
     speaker, text = raw.split("：", 1)
     speaker = speaker.strip()
-    if speaker not in LINE_NAMES:
-        raise ValueError("unexpected Q01 opening speaker " + repr(speaker))
     return speaker, text.strip()
 
 
-def step_dict(name: str, source: str, call) -> dict:
-    return {
-        "name": name, "service": call.service, "args": call.args,
-        "offset": call.offset, "pc": call.pc, "source": source,
-        "storyAfter": call.story,
-    }
-
-
-def read_scene_meta(scene: str) -> dict:
-    r = Reader((SCENES / scene / "npcInfo.npc").read_bytes())
+def read_scene_meta(scene: str, group="Q01") -> dict:
+    folder = SCENES.parent / group / scene
+    def optional(file):
+        path = folder / file
+        return Reader(path.read_bytes() if path.is_file() else bytes(4))
+    r = optional("npcInfo.npc")
     npcs = []
     for _ in range(r.u32()):
         name, resource, default_action = r.text(), r.text(), r.text()
@@ -76,7 +64,9 @@ def read_scene_meta(scene: str) -> dict:
         npcs.append({"name": name, "model": resource, "action": default_action,
                      "position": pos, "yaw": rotation[1], "flags": flags,
                      "visible": bool(flags[0])})
-    g = Reader((SCENES / scene / "GameObjs.gob").read_bytes())
+    if r.p != len(r.data):
+        raise ValueError(f"trailing npcInfo in {folder}")
+    g = optional("GameObjs.gob")
     types = [g.u32() for _ in range(g.u32())]
     objects = []
     for typ in types:
@@ -86,16 +76,34 @@ def read_scene_meta(scene: str) -> dict:
         rec["flags"] = [g.u32() for _ in range(4)]
         g.xml_root()
         objects.append(rec)
-    return {"npcs": npcs, "objects": objects}
+    if g.p != len(g.data):
+        raise ValueError(f"trailing GameObjs in {folder}")
+    monsters = {}
+    path = SCENES.parent / group / scene / "mstInfo.mst"
+    if path.exists():
+        m = Reader(path.read_bytes())
+        for _ in range(m.u32()):
+            name, model = m.text(), m.text()
+            pos, rot = m.point(), m.point()
+            flags = [m.u32() for _ in range(5)]
+            m.take(4 * flags[-1])
+            m.xml_root()
+            m.xml_root()
+            monsters[name] = dict(name=name, model=model, position=pos, yaw=rot[1], visible=False, action='Z01')
+        if m.p != len(m.data):
+            raise ValueError(f"trailing mstInfo in {folder}")
+    return {"npcs": npcs, "objects": objects, "monsters":monsters}
 
 
-def load_cameras() -> dict:
+def load_cameras(paths=("Q01/N01", "Q01/Q01")) -> dict:
     result = {}
-    for scene in ("N01", "Q01"):
-        result[scene] = {}
-        for file in sorted((SCENES / scene).glob("*.cam")):
-            shots = chapter.cameras(scene, file.stem, "Q01")
-            result[scene][file.stem] = shots
+    for path in paths:
+        group, scene = path.split("/")
+        key = routes.key(path)
+        result[key] = {}
+        for file in sorted((SCENES.parent / group / scene).glob("*.cam")):
+            shots = chapter.cameras(scene, file.stem, group)
+            result[key][file.stem] = shots
     return result
 
 
@@ -223,94 +231,128 @@ def snapshot(state: dict, npcs_by_scene: dict) -> dict:
 
 
 def make_steps():
-    script = csb.load_csb(SCRIPT / "script.csb")
-    q01 = csb.load_csb(SCRIPT / "Q01.csb")
-    ng = trace.linear_calls(script, "NewGame", {})
-    opening = trace.linear_calls(q01, "func2001", {0: 10100})
-    assert ng.globals[0] == 10100 and opening.globals[0] == 10201
-    assert len(ng.calls) == 8 and len(opening.calls) == 164
-    steps = [step_dict(c.name, "script.csb/NewGame", c) for c in ng.calls]
-    for call in opening.calls:
-        step = step_dict(call.name, "Q01.csb/func2001", call)
-        if call.name == "giArenaLoad":
-            # giArenaLoad synchronously pushes the new scene initializer.
-            # On the opening path that is Q01_Q01_init with story=10201.
-            entered = trace.linear_calls(q01, "Q01_Q01_init", {0: 10201})
-            assert [c.name for c in entered.calls] == [
-                "giSetObjectVisible", "giSetObjectVisible", "giSetObjectVisible",
-                "giArenaReadyRestore"]
-            step["entered"] = [step_dict(c.name, "Q01.csb/Q01_Q01_init", c) for c in entered.calls]
-        steps.append(step)
-    # Q01_N01_init resumes after func2001 and acknowledges the restored arena.
-    steps.append({"name": "giArenaReadyRestore", "service": 67, "args": [], "offset": 584,
-                  "pc": 0, "source": "Q01.csb/Q01_N01_init", "afterOpening": True,
-                  "storyAfter": 10201})
-    return steps
+    return Program().run('script', 'NewGame').steps
 
 
-def prepare(out: Path) -> dict:
-    out.mkdir(parents=True, exist_ok=True)
-    steps = make_steps()
-    cameras = load_cameras()
-    scenes = {scene: read_scene_meta(scene) for scene in SCENE_MAP}
-    npcs_by_scene = {scene: scenes[scene]["npcs"] for scene in SCENE_MAP}
+def annotate(event, cameras, scenes, opening=False):
     state = initial_state()
-    rows = []
-    cues = {}
-    for index, step in enumerate(steps):
-        name, args = step["name"], step["args"]
-        if name == "giTalk":
+    npcs = {k: v['npcs'] for k, v in scenes.items()}
+    rows, cues = [], {}
+    scene = event.get("scene")
+    reel = None
+    for i, step in enumerate(event['steps']):
+        args, name = step['args'], step['name']
+        if name == 'giArenaLoad':
+            scene = routes.key('/'.join(args[:2]))
+            step["scene"] = scene
+            reel = None
+        if scene and scene not in scenes:
+            raise ValueError('unregistered scene ' + scene)
+        if name == 'giCameraPrepare':
+            reel = args[0]
+        if name == 'giCameraRunSingle':
+            if args[0] not in cameras[scene].get(reel, {}):
+                raise ValueError(f'missing shot {scene}/{reel}/{args[0]}')
+        if name == 'giTalk':
             raw, voice = args
             who, text = clean_line(raw)
-            source = step["source"]
-            row = [voice, who, text]
-            rows.append(row)
-            cues[voice] = dict(
-                sequence=len(rows), voice=voice, text=text, raw=raw, who=who,
-                offset=step["offset"], source=source, step=index,
-                **snapshot(state, npcs_by_scene),
-            )
-            cues[voice]["voiceFile"] = (
-                f"{voice}.mp3" if (DEFAULT_GAMEDATA / "PALSound" / f"{voice}.mp3").is_file()
-                else None
-            )
-            if cues[voice]["voiceFile"] is None and voice not in MISSING_VOICE_EXPECTED:
-                raise ValueError("unexpected missing voice " + voice)
-        apply_state(state, step, cameras, npcs_by_scene)
-        # Nested synchronous scene initializer calls follow arena load.
-        for child in step.get("entered", []):
-            apply_state(state, child, cameras, npcs_by_scene)
-    final = snapshot(state, npcs_by_scene)
-    final["tutorial"] = 10
-    final["finished"] = True
-    final["unlocked"] = True
-    final["music"] = "p23"
-    assert len(rows) == 25 and len(cues) == 25
-    assert [r[0] for r in rows] == [str(40001 + i) for i in range(25)]
-    assert final["story"] == 10201 and final["scene"] == "Q01"
-    assert final["explore"] and final["unlocked"]
-    assert abs(final["places"]["101"][0] + 579) < .01 and abs(final["places"]["101"][1] + 421) < .01
-    assert abs(final["places"]["101"][2] - 174) < .01
+            uid = f"{step['source']}@{step['offset']}#{i}"
+            cue_id = voice if voice and voice not in cues else uid
+            rows.append([cue_id, who, text])
+            file = voice + '.mp3' if voice and (DEFAULT_GAMEDATA / 'PALSound' / (voice + '.mp3')).is_file() else None
+            cues[cue_id] = dict(uid=uid, sequence=len(rows), text=text, who=who, raw=raw,
+                                source=step['source'], offset=step['offset'], step=i,
+                                voiceFile=file, voiceId=voice, scene=scene)
+            if opening:
+                cues[cue_id].update(snapshot(state, npcs))
+        if opening:
+            apply_state(state, step, cameras, npcs)
+    event.update(rows=rows, cues=cues)
+    if opening:
+        event['final'] = dict(snapshot(state, npcs), finished=True, unlocked=state['unlocked'],
+                              tutorial=next((s['args'][0] for s in event['steps'] if s['name']=='giShowTutorial'), None))
 
-    files = []
-    # BSPs use the shared native packer, now with explicit source paths.
-    worlds = {}
-    for scene, (code, source) in SCENE_MAP.items():
-        built = chapter.build_map(code, out, source=str(source))
-        files.extend(built)
-        worlds[scene] = code + ".json"
+
+def prepare(out: Path, config_path=routes.CONFIG) -> dict:
+    out.mkdir(parents=True, exist_ok=True)
+    config = routes.configuration(config_path)
+    root, edges = routes.graph(config)
+    paths = config['scenes']
+    cameras = load_cameras(paths)
+    scenes = {routes.key(path): dict(read_scene_meta(zone, group), path=path, label=label, environment=config.get("environment", {}).get(path))
+              for path, label in paths.items() for group, zone in [path.split('/')]}
+    clips = {k: set(v) for k, v in MODEL_CLIPS.items()}
+    sounds, portraits, voices, tracks, effects = set(), set(), set(), set(), set()
+    services = routes.supported()
+    for event in [root, *edges]:
+        annotate(event, cameras, scenes, event is root)
+        voices.update(c['voiceFile'] for c in event['cues'].values() if c['voiceFile'])
+        zone = event.get('scene')
+        for step in event['steps']:
+            name, args = step['name'], step['args']
+            if name not in services:
+                raise ValueError(f"{step['source']} vm={step['offset']} unbound service {name}")
+            if name == 'giArenaLoad':
+                zone = step['scene']
+            if name == 'giSetPortrait' and args[0]:
+                portraits.add(args[0])
+            if name == 'gi2DSoundPlay':
+                sounds.add(args[0])
+            if name == 'giScriptMusicPlay':
+                tracks.add(args[0].lower())
+            if name == 'giMonsterSetHide':
+                monster = scenes[zone]['monsters'][args[0]]
+                if monster not in scenes[zone]['npcs']:
+                    scenes[zone]['npcs'].append(monster)
+                clips.setdefault(monster['model'], set())
+            if name == 'giEffectPlayWithPlayer':
+                effects.add(args[0])
+            if name in ('giPlayerSetVisible','giPlayerSetLeader','giPlayerSetPos','giPlayerRunTo','giPlayerWalkTo'):
+                clips.setdefault(config['players'][str(args[0])], {'C01','C02'})
+            if name == 'giPlayerDoAction':
+                model = config['players'][str(args[0])]
+                clips.setdefault(model, {'C01','C02'}).add(args[1])
+            if name in ('giNpcDoAction', 'giSetNpcVisible', 'giNpcRunTo', 'giNpcWalkTo'):
+                npc = next(n for n in scenes[zone]['npcs'] if n['name']==args[0])
+                if name == 'giSetNpcVisible' and not args[1]:
+                    continue
+                bag = clips.setdefault(npc['model'], set())
+                if name == 'giNpcDoAction':
+                    bag.add(args[1])
+                if name.endswith(('RunTo','WalkTo')):
+                    bag.add('C02')
+        if zone is None:
+            raise ValueError('no scene for event')
+    for scene in scenes.values():
+        for npc in scene['npcs']:
+            model = npc['model']
+            if npc['visible'] or model in clips:
+                for idle in (npc['action'], 'C01', 'Z01', 'J01'):
+                    if idle and (ACTOR_ROOT / model / (idle + '.anm')).is_file():
+                        clips.setdefault(model, set()).add(idle)
+                        break
+                if not clips.get(model):
+                    raise ValueError(f"no actor idle {scene['path']} {model}")
+    files, worlds = [], {}
+    for path in paths:
+        code = path.replace('/', '_')
+        files.extend(chapter.build_map(code, out, source=str(routes.bsp(path)),
+                                       aliases=config.get("textureAliases", {}).get(path)))
+        worlds[routes.key(path)] = code + ".json"
 
     # Actor GLBs and their AMF marks are the same exporter as the M19 sample.
     actor_events = {}
-    for model, clips in MODEL_CLIPS.items():
+    for model, names in clips.items():
+        names = sorted(names)
         folder = ACTOR_ROOT / model
-        actor_events[model] = {c: events(folder, c) for c in clips}
+        actor_events[model] = {c: events(folder, c) for c in names}
         from pal4_glb import export_actor_glb
-        export_actor_glb(model, folder, out / f"{model}.glb", animation_names=clips)
+        export_actor_glb(model, folder, out / f"{model}.glb", animation_names=names)
         files.append(f"{model}.glb")
     weapon_draws = weapon("WTA", out, "WTA1")
     files.extend(["WTA.png"])
-    manifest = {"events": actor_events, "portraits": {}, "weapons": {"WTA": weapon_draws}}
+    props, issues = export_props(scenes, out, files)
+    manifest = {"events": actor_events, "portraits": {}, "weapons": {"WTA": weapon_draws, **props}}
     (out / "opening-data.json").write_text(
         json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     files.append("opening-data.json")
@@ -319,11 +361,11 @@ def prepare(out: Path) -> dict:
     title = chapter.title(out)
     for name in ("biaoti0.png", "biaoti20.png", "biaoti30.png", "title-yj01.png", "title-yun.png"):
         files.append(name)
-    faces = portrait_set(list(("101" + c) for c in "ABCDEFGH"), out)
+    faces = portrait_set(sorted(portraits), out)
     files.extend(sorted({face["sheet"] for face in faces.values()}))
 
     # Only the opening tracks/sounds and real voice files enter this chapter pack.
-    music_sources = {"p23": "p23.smp"}
+    music_sources = {name: name + ".smp" for name in sorted(tracks)}
     for name, source_name in music_sources.items():
         source = DEFAULT_GAMEDATA / "Music" / source_name
         target = out / (name + ".mp3")
@@ -332,33 +374,35 @@ def prepare(out: Path) -> dict:
                 member, = archive.files
                 target.write_bytes(archive.read(member))
         files.append(target.name)
-    for sound in ("WJ001", "WJ002", "WJ003", "WJ025"):
+    for sound in sorted(sounds):
         source = DEFAULT_GAMEDATA / "PALSound" / (sound + ".wav")
         shutil.copyfile(source, out / (sound.lower() + ".wav"))
         files.append(sound.lower() + ".wav")
-    for voice in sorted({c["voiceFile"] for c in cues.values() if c["voiceFile"]}):
+    for voice in sorted(voices):
         source = DEFAULT_GAMEDATA / "PALSound" / voice
         shutil.copyfile(source, out / voice)
         files.append(voice)
 
-    data = {
-        "schema": "pal4dos-q01-opening-v1", "title": "青鸾峰 · 序章",
-        "id": "Q01.opening", "startStory": 10100, "endStory": 10201,
-        "unit": U, "steps": steps, "rows": rows, "cues": cues,
-        "cameras": cameras, "worlds": worlds, "scenes": scenes,
-        "final": final, "faces": faces, "title": title,
-        "sources": {
-            "entry": "script.csb NewGame (97 instructions)",
-            "scene": "Q01.csb Q01_N01_init -> func2001 (2348 instructions) -> Q01_Q01_init",
-            "path": "NewGame story=10100 -> Q01_N01_init -> func2001 -> Q01_Q01_init(10201) -> func2001 -> Q01_N01_init giArenaReadyRestore",
-            "missingMovies": ["1A.bik", "Pal4A.bik"],
-            "unimplemented": [
-                "Jeffect001 两次显隐所需的原版类型8特效链",
-                "原版教程10的窗口和文字",
-                "原始场景环境 DFF 与完整 GOB 资源",
-            ],
-        },
-    }
+    atlas = ROOT / "dist/atlas"
+    catalog = json.loads((atlas / "catalog.js").read_text(encoding="utf8").strip().removeprefix("window.ATLAS=")[:-1])
+    layers, bank = {}, {}
+    def include(name):
+        if name not in bank:
+            raw = (atlas / name).read_text(encoding="utf8").strip()
+            bank[name] = json.loads(raw.removeprefix("window.atlasData(document.currentScript,")[:-2])
+    for name in sorted(effects):
+        e = next(x for x in catalog['effects'] if x['name']==name and x['kind']=='EFT')
+        layers[name] = e
+        for asset in [e['asset'], *e['textures'], *e['models']]:
+            include(asset)
+        for model in e['models']:
+            for draw in bank[model]:
+                if draw[4]:
+                    include(draw[4])
+    data = dict(root, layers=layers, bank=bank, schema='pal4dos-story-v2', id='Q01.opening', routes=edges,
+                issues=issues, itemNames=config.get("items", {}), unit=U, cameras=cameras, worlds=worlds, scenes=scenes, players=config['players'],
+                models=sorted(clips), faces=faces, title=title, queries=config['queries'])
+    data["version"] = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()[:16]
     files = sorted(set(files) | {"opening.json"})
     data["files"] = files
     (out / "opening.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"),
@@ -385,7 +429,7 @@ def portrait_set(names, out: Path) -> dict:
         filename, (sx, sy, sw, sh) = regions[name]
         sheets[name] = filename
         # Same head crop as build_battle.FACES for 101A; all 101 expressions share its layout.
-        x, y, w = 35, 3, 141
+        x, y, w = (39, 1, 124) if name.startswith("103") else (35, 3, 141)
         h = round(w * 1.25)
         if x < 0 or y < 0 or x + w > sw or y + h > sh:
             raise ValueError("portrait crop outside " + name)

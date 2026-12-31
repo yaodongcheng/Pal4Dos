@@ -54,6 +54,7 @@ try{
  assert.equal(s.actors['101'].clip,'J08');assert.equal(s.actors['101'].holding,true)
  assert.ok(Math.abs(s.actors['101'].time-2.4482760429382324)<1e-5)
  assert.equal(s.view.reel,'MC001')
+ assert.deepEqual(await p.evaluate(()=>openingView.loaded),['N01'])
  await shot('first-line')
  assert.equal(await p.evaluate(()=>document.querySelector('#voice').dataset.track??null),null)
  await p.keyboard.press('c')
@@ -124,7 +125,8 @@ try{
  const before=await p.evaluate(()=>({x:openingView.actors['101'].x,z:openingView.actors['101'].z}))
  await p.keyboard.down('w');await p.waitForTimeout(650);await p.keyboard.up('w');await settle()
  const after=await p.evaluate(()=>({x:openingView.actors['101'].x,z:openingView.actors['101'].z,clip:openingView.actors['101'].clip}))
- assert.ok(Math.hypot(after.x-before.x,after.z-before.z)>1,'W moves on Qingluan Peak')
+ const dir=await p.evaluate(()=>openingView.direction)
+ assert.ok((after.x-before.x)*dir[0]+(after.z-before.z)*dir[2]>1,'W follows the camera')
  await p.keyboard.press('c');await wait(()=>openingView.overhead===true);await shot('explore-overhead');await p.keyboard.press('c')
  console.log('skip/camera history movement passed')
 
@@ -133,10 +135,24 @@ try{
   await p.reload({timeout:120000})
   await wait(()=>window.openingView,null,120000)
   await startToFirst()
+  await p.evaluate(()=>{
+   window.minPlayerY=Infinity
+   function sample(){
+    const v=openingView
+    if(v.state.scene==='Q01'&&v.actors['101'].visible)window.minPlayerY=Math.min(minPlayerY,v.actors['101'].y)
+    if(!v.state.finished)requestAnimationFrame(sample)
+   }
+   sample()
+  })
   const seen=[]
   for(let i=0;i<25;i++){
    const id=await line();seen.push(id)
    assert.equal(id,String(40001+i))
+   if(i===3){
+    await wait(()=>!openingView.view.playing,null,60000)
+   }
+   if(i===4)assert.equal(await p.evaluate(()=>openingView.view.playing),false,'a finished pan never restarts')
+   if(i===20)assert.ok(await p.evaluate(()=>minPlayerY>=52),'outdoor run stays above ground')
    if([0,3,13,20,24].includes(i))await shot('play-'+id)
    await click('#forward')
    if(i<24){

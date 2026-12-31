@@ -226,15 +226,23 @@ class Trace:
             if take:
                 self.pc = self.index_by_offset[op["target"]]
                 return
+        elif 17 <= code <= 22:
+            n = self.s32(self.word(self.top()))
+            self.stack[self.sp] = int((n == 0, n != 0, n < 0, n >= 0, n > 0, n <= 0)[code - 17])
         elif code == 23:
             right = self.word(self.pop()); self.stack[self.sp] = (self.top() + right) & 0xffffffff
         elif code == 24:
             right = self.word(self.pop()); self.stack[self.sp] = (self.top() - right) & 0xffffffff
-        elif code == 26:
-            right = self.s32(self.pop()); self.stack[self.sp] = self.s32(self.word(self.top()) // right) & 0xffffffff
-        elif code == 27:
-            right = self.s32(self.pop()); left = self.s32(self.top())
-            self.stack[self.sp] = (left % right) & 0xffffffff
+        elif code == 25:
+            right = self.word(self.pop())
+            self.stack[self.sp] = (self.word(self.top()) * right) & 0xffffffff
+        elif code in (26, 27):
+            right = self.s32(self.word(self.pop()))
+            left = self.s32(self.word(self.top()))
+            if right == 0:
+                raise TraceError("integer division by zero")
+            quotient = math.trunc(left / right)
+            self.stack[self.sp] = (quotient if code == 26 else left - quotient * right) & 0xffffffff
         elif code == 29:
             right = self.word(self.pop()); d = self.s32((self.top() - right) & 0xffffffff)
             self.stack[self.sp] = (-1 & 0xffffffff) if d < 0 else (0 if d == 0 else 1)
@@ -245,17 +253,25 @@ class Trace:
         elif code == 32:
             value = csb.signed32(self.word(self.top()))
             self.stack[self.sp] = struct.unpack("<I", struct.pack("<f", value))[0]
-        elif code in (33, 35, 36):
+        elif code in (33, 34, 35, 36):
             right_bits = self.word(self.pop()); left = csb.float32(self.top()); right = csb.float32(right_bits)
-            if code == 36 and right_bits == 0:
+            if code == 36 and right == 0:
                 raise TraceError("float division by zero")
-            result = left + right if code == 33 else left * right if code == 35 else left / right
+            result = left + right if code == 33 else left - right if code == 34 else left * right if code == 35 else left / right
             self.stack[self.sp] = struct.unpack("<I", struct.pack("<f", result))[0]
         elif code == 42:
             value = csb.float32(self.word(self.top()))
             if not math.isfinite(value):
                 raise TraceError("non-finite F2I")
             self.stack[self.sp] = csb.signed32(int(value)) & 0xffffffff
+        elif code in (53, 55):
+            value = self.word(self.top()) & 255
+            self.stack[self.sp] = (value - 256 if code == 53 and value >= 128 else value) & 0xffffffff
+        elif code == 57:
+            ref = self.pop()
+            self.write(ref, (self.read(ref) & ~255) | (self.word(self.top()) & 255))
+        elif code == 116:
+            self.stack[self.sp] = self.word(self.read(self.top())) & 255
         elif code == 63:
             self.push(0)
         elif code == 65:

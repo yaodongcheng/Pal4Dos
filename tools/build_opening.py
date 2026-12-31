@@ -30,6 +30,9 @@ def copy_runtime():
     data = q01_opening.prepare(OUT)
     # The M19 build owns these locked engine copies. Building the opening after
     # `npm run build` keeps exactly one source of the locked engine JS files.
+    for name in ['fx','fx-kind','shots','pal4-frame','stunts','sound','direction','assets']:
+        shutil.copyfile(BATTLE / (name+'.mjs'), OUT / (name+'.mjs'))
+        data["files"].append(name+'.mjs')
     for name in ENGINE:
         shutil.copyfile(BATTLE / name, OUT / name)
     for name in SHARED_FILES:
@@ -38,8 +41,9 @@ def copy_runtime():
         shutil.copyfile(source, OUT / name)
     shutil.copyfile(ROOT / "src/opening/index.html", OUT / "index.html")
     shutil.copyfile(ROOT / "src/opening/main.mjs", OUT / "main.mjs")
+    shutil.copyfile(ROOT / "src/opening/story.mjs", OUT / "story.mjs")
     shutil.copytree(BATTLE / "three", OUT / "three", dirs_exist_ok=True)
-    runtime = sorted(set(ENGINE + SHARED_FILES + ["index.html", "main.mjs"]
+    runtime = sorted(set(ENGINE + SHARED_FILES + ["index.html", "main.mjs", "story.mjs"]
                         ) | {"three/" + p.relative_to(BATTLE / "three").as_posix()
                              for p in (BATTLE / "three").rglob("*") if p.is_file()})
     data["files"] = sorted(set(data["files"]) | set(runtime))
@@ -122,8 +126,9 @@ im.textContent=JSON.stringify({imports});document.head.append(im)
 
 def main():
     data = copy_runtime()
-    pack(OUT, DEST)
-    print("Q01 opening", OUT, "ready;", len(data["steps"]), "steps /", len(data["rows"]), "lines")
+    if '--loose' not in sys.argv:
+        pack(OUT, DEST)
+    print("Q01 opening", OUT, "ready;", len(data["steps"]), "steps /", len(data["rows"]), "intro lines;", len(data["routes"]), "routes;", len(data["scenes"]), "scenes;", "issues", data["issues"])
 
 
 if __name__ == "__main__":

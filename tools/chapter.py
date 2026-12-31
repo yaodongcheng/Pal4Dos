@@ -69,15 +69,33 @@ def m19_calls():
             else: args.append((op,value))
 
 def cameras(scene, reel, group='M19'):
-    r=Reader((SCENES/str(group)/str(scene)/(reel+'.cam')).read_bytes())
-    shots={}
-    for _ in range(r.u32()):
-        name=r.text()
-        x,y,z,pitch,yaw,roll,_,_,distance,_,duration,cut,_=struct.unpack('<6f2ififii',r.take(52))
-        r.xml_root()
-        shots[name]=dict(id=f'{scene}/{reel}/{name}',target=[x,y,z],pitch=pitch,
-                         yaw=yaw,roll=roll,distance=distance,duration=duration,cut=cut)
-    return shots
+    path=SCENES/str(group)/str(scene)/(reel+'.cam')
+    def parse(compact):
+        r=Reader(path.read_bytes())
+        shots={}
+        for _ in range(r.u32()):
+            name=r.text()
+            if compact:
+                x,y,z,pitch,yaw,roll,_,distance,duration,cut,_=struct.unpack('<6fiffii',r.take(44))
+                if cut not in (0,1) or not 0 < distance < 100000 or not 0 <= duration < 3600:
+                    raise ValueError(f'invalid compact camera {path}')
+            else:
+                x,y,z,pitch,yaw,roll,_,_,distance,_,duration,cut,_=struct.unpack('<6f2ififii',r.take(52))
+                r.xml_root()
+            shots[name]=dict(id=f'{scene}/{reel}/{name}',target=[x,y,z],pitch=pitch,
+                             yaw=yaw,roll=roll,distance=distance,duration=duration,cut=cut)
+            if compact:
+                shots[name]['layout']='inferred44'
+        if r.p != len(r.data):
+            raise ValueError(f'trailing camera bytes {path}')
+        return shots
+    try:
+        return parse(False)
+    except ValueError as exc:
+        try:
+            return parse(True)
+        except ValueError:
+            raise ValueError(f'unknown camera layout {path}') from exc
 
 # M19/2 blocking in original PAL X/Z units. Companions take stable marks
 # behind or beside the principals. A cut never removes a cast member.
@@ -243,7 +261,7 @@ def title(out):
         (out/('title-'+name+'.png')).write_bytes((base/'uiWorld/zjm'/(name+'.png')).read_bytes())
     return layout
 
-def build_map(code,out,source=None,native=None):
+def build_map(code,out,source=None,native=None,aliases=None):
     if source is not None:
         # New story maps name their exact original BSP; no ordering or
         # single-character map-code assumption is made here.
@@ -256,6 +274,9 @@ def build_map(code,out,source=None,native=None):
         f=folder/((code[-1] if native else code)+'.bsp')
     mesh=bsp.read_mesh(f.read_bytes(),f.relative_to(bsp.SCENE_ROOT).as_posix())
     textures={f.stem.lower():f for ext in ('png','dds') for f in folder.glob('*.'+ext)}
+    for key, replacement in (aliases or {}).items():
+        if key.lower() not in textures:
+            textures[key.lower()]=textures[replacement.lower()]
     groups={}
     files=set()
     def texture(key):

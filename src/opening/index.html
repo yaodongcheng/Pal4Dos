@@ -8,7 +8,7 @@
 </script>
 </head>
 <body class="opening">
-<canvas id="world" aria-label="青鸾峰场景"></canvas>
+
 <div id="shade"></div>
 <div id="fade" aria-hidden="true"></div>
 
@@ -20,12 +20,13 @@
   <h1>青鸾峰</h1>
   <p class="sub">序章 · 新游戏开场</p>
   <button id="startNew" disabled>开始新游戏</button>
-  <p class="note">从 script.csb 的 NewGame 与 Q01 原版脚本接入：木屋对白、追山猪、初次恢复行动。</p>
-  <p class="note muted" id="audioState">点击开始后播放原版配乐 P23</p>
+  <p class="note">云家木屋　·　青鸾峰　·　石沉溪洞</p>
+  <button id="resume" hidden>继续</button>
+ <p class="note muted" id="audioState">点击开始后播放原版配乐 P23</p>
  </div>
 </section>
 
-<div id="skipOpening" hidden><button>跳过开场 ››</button></div>
+<div id="skipOpening" hidden><button>跳过本段 ››</button></div>
 <section id="sceneTalk" hidden></section>
 
 <div id="missingMovie" hidden role="dialog" aria-modal="true" aria-label="未收录的片头影片">
@@ -38,16 +39,16 @@
 </div>
 
 <section id="exploreHud" hidden aria-label="青鸾峰自由活动">
- <header><b>青鸾峰</b><span>序章 · 开场已完成</span></header>
- <p>已取得行动控制：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键行走，拖动画面旋转镜头，滚轮缩放。</p>
+ <header><b id="zone"></b><span id="inventory"></span></header>
+ <div><nav id="routes"></nav><small id="routeHint"></small></div>
  <div><button id="exploreCam">仙剑 · C</button><button id="replayOpening">重播开场</button><button id="returnTitle">返回标题</button></div>
 </section>
 
 <dialog id="tutorial" aria-label="青鸾峰操作提示">
- <h2>初入青鸾峰</h2>
- <p>你已取得云天河的行动控制。此提示为本作项目提示，不是原版教程 10 的逐字还原。</p>
+ <h2 id="tutorialHeading">初入青鸾峰</h2>
+ <p>你已取得云天河的行动控制。</p>
  <p>用 <b>W A S D</b> 或方向键在青鸾峰上行走。<br>拖动画面转镜头，滚轮缩放，<b>C</b> 切换俯视 / 仙剑镜头。</p>
- <p class="muted">下一段：回到木屋取弓（原版 N01 的 GOB 事件，尚未接入本段）。</p>
+ <p id="tutorialCopy"></p>
  <button id="tutorialClose">知道了，继续探索</button>
 </dialog>
 

@@ -1,3 +1,10 @@
+#routes{display:flex;gap:8px;flex-wrap:wrap}
+#routeHint{display:block;color:#c3c7b6;margin-top:4px}
+#exploreHud>div:first-of-type{flex:1}
+#exploreHud #routes button{border-color:#b89358;color:#ffdfa3;background:linear-gradient(#32403b,#122322)}
+#exploreHud button:hover,#resume:hover{filter:brightness(1.35)}
+#resume{background:#24494a;color:#ffedca;border:1px solid #987f51;font:20px KaiTi,serif;padding:6px 18px}
+@media(max-width:760px){#exploreHud>div{margin-top:7px}}
 /* Opening chapter additions. Existing dialogue box styling is shared with M19. */
 html,body{height:100%}
 body.opening{background:#0b1115}
