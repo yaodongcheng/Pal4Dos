@@ -1,0 +1,38 @@
+{
+  "scenes": {
+    "Q03/SN01": "如意铺",
+    "Q03/SN03": "涵草堂",
+    "Q03/SN05": "铁泽居",
+    "Q03/SN06": "阳春客栈大堂",
+    "Q03/SN07": "阳春客栈走廊",
+    "Q03/XN01": "厨房",
+    "Q03/XN02": "下人卧房",
+    "Q03/XN03": "客房",
+    "Q03/XN03Y": "客房",
+    "Q03/XN04": "前厅",
+    "Q03/XN04Y": "前厅",
+    "Q03/XN05": "经堂",
+    "Q03/XN06": "书房",
+    "Q03/XN07": "主人卧房",
+    "Q03/XN08": "工房",
+    "Q03/XN09": "梦璃闺房"
+  },
+  "environment": {
+    "Q03/SN01": "inside",
+    "Q03/SN03": "inside",
+    "Q03/SN05": "inside",
+    "Q03/SN06": "inside",
+    "Q03/SN07": "inside",
+    "Q03/XN01": "inside",
+    "Q03/XN02": "inside",
+    "Q03/XN03": "inside",
+    "Q03/XN03Y": "inside",
+    "Q03/XN04": "inside",
+    "Q03/XN04Y": "inside",
+    "Q03/XN05": "inside",
+    "Q03/XN06": "inside",
+    "Q03/XN07": "inside",
+    "Q03/XN08": "inside",
+    "Q03/XN09": "inside"
+  }
+}
