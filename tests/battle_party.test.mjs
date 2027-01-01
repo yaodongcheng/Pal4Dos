@@ -49,7 +49,8 @@ test('five schools reserve points, refund only unused credit and preserve learne
 test('inventory and command sprites match the painted atlas bounds',()=>{
  const ids=Object.values(items).filter(item=>item[2]!==5).map(item=>item[1])
  assert.equal(Object.values(items).filter(item=>item[2]===5).length,30)
- assert.deepEqual([...ids].sort((a,b)=>a-b),Array.from({length:12},(_,i)=>i))
+ assert.equal(ids.length,29) // base items, seven incense variants, ten consumables
+ assert.deepEqual([...new Set(ids)].sort((a,b)=>a-b),Array.from({length:12},(_,i)=>i))
  for(const [sheet,count] of [['items',12],['commands',9],['silver',16]]){
   const png=readFileSync(new URL('../assets/battle/'+sheet+'.png',import.meta.url))
   for(let i=0;i<count;i++){
@@ -62,7 +63,7 @@ test('inventory and command sprites match the painted atlas bounds',()=>{
 })
 
 test('each Pal4 skill and tactical action has a distinct in-bounds illustration',()=>{
- const icons=[5500,...Object.entries(skills).map(([key,s])=>s.id??key)].map(skillIcon)
+ const icons=[5500,...Object.entries(skills).filter(([,s])=>!s.item).map(([key,s])=>s.id??key)].map(skillIcon)
  const images=icons.map(html=>html.match(/data-sprite="([^"]+)"/)[1])
  assert.equal(new Set(images).size,70)
  for(const id of images){

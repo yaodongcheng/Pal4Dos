@@ -1,6 +1,7 @@
 import * as T from 'three'
+import {finishImpact} from './impact.mjs'
 import {effectLayer} from './fx.mjs'
-import {dispose,bytes} from './assets.mjs'
+import {dispose,bytes,geometry,image} from './assets.mjs'
 import {clock,travel,arrows} from './stunts.mjs'
 import {SkillAudio} from './sound.mjs'
 
@@ -59,6 +60,39 @@ export async function createCasting(scene,spot){
  }
  const audio=new SkillAudio((file,c)=>c.decodeAudioData(bytes(bank['sounds/'+file+'.js']).buffer))
  audio.enabled=true
+ // Cache a normalized copy of the two original WT19 rigs for this scene.
+ // No live EFT materials or pose buffers are shared with the held animation.
+ const blades={}
+ for(const [key,id] of [['block',5520],['sword',5522]]){
+  const model=plans[id]?.layers.at(-1)?.e.models[0]
+  if(!bank[model])continue
+  const body=new T.Group()
+  for(const [pos,uv,idx,,path] of bank[model]){
+   const mat=new T.MeshBasicMaterial({map:await image(bank[path]),side:T.DoubleSide,transparent:true,depthWrite:false})
+   body.add(new T.Mesh(geometry(pos,uv,idx),mat))
+  }
+  const box=new T.Box3().setFromObject(body)
+  body.position.copy(box.getCenter(new V())).negate()
+  const blade=new T.Group()
+  blade.add(body)
+  blade.scale.setScalar(1/box.getSize(new V()).y)
+  if(key==='block')blade.rotation.x=Math.PI
+  blades[key]=blade
+ }
+ scene.userData.palBlades=blades
+ const cue=async id=>{
+  const c=audio.ctx,file=plans[id]?.cues.at(-1)?.file
+  if(!audio.enabled||c?.state!=='running'||!file)return
+  const source=c.createBufferSource(),gain=c.createGain()
+  if(!audio.buffers.has(file))audio.buffers.set(file,audio.decode(file,c))
+  source.buffer=await audio.buffers.get(file)
+  if(!audio.enabled)return
+  gain.gain.value=.54
+  source.connect(gain).connect(audio.master)
+  source.onended=()=>{source.disconnect();gain.disconnect()}
+  source.start(0,0,Math.min(.55,source.buffer.duration))
+ }
+ scene.userData.palChime=id=>cue(id).catch(e=>console.warn('护剑音效',e))
  const unlock=()=>{if(audio.ctx?.state!=='running')audio.unlock().catch(()=>{})}
  window.addEventListener('pointerdown',unlock,true)
  window.addEventListener('keydown',unlock,true)
@@ -80,7 +114,7 @@ export async function createCasting(scene,spot){
   const {actor:a,root,fx}=session
   a.place(a.unit)
   if(a.unit.hp)a.play('Z01',true)
-  const targets=fx.filter((f,i)=>plan.layers[i].target)
+  const targets=fx.filter(f=>f.receiver)
   if(!targets.length||session.elapsed>=plan.duration){
    root.removeFromParent();dispose(root)
    return
@@ -99,7 +133,7 @@ export async function createCasting(scene,spot){
   if(old.actor.unit.hp)old.actor.play('Z01',true)
  }
  const lookup=(a,s)=>plans[a.unit.model+'/'+s.id]??plans[s.id]
- function make(a,s,goal,targets,aim){
+ function make(a,s,goal,targets,aim,tactical){
   const plan=lookup(a,s),{stunt,layers,hits}=plan
   const u=a.unit,root=new T.Group(),origin=spot(u,0)
   const yaw=a.group.rotation.y
@@ -123,11 +157,18 @@ export async function createCasting(scene,spot){
   charge.add(glow)
   const focus=stunt.magic?focusLight(charge,colour,a.scale):null
   const launch=arrows[s.id]?.[0]?.[1]??stunt.release
+  // The atlas has one fixed receiver. In combat a passing arrow has a
+  // separate contact clock at each depth, but only one launch and AP cost.
+  const impacts=tactical?.impacts
+  const crossing=impacts&&s.shape==='pierce'?impacts.map(p=>{
+   const progress=T.MathUtils.clamp(relative(p)[2]/center[2],0,1)
+   return launch+(arrows[s.id][0][2]-launch)*progress
+  }):null
   const release=clock(s.id,Math.min(launch,stunt.release,...hits))
   const limit=step?.18:Math.max(.12,release-.13)
   const socket=a.clip.marks.find(m=>m.bind&&a.rig.byName.has(m.bind)&&/hand/i.test(m.bind))?.bind
   const atk=a.clip.marks.find(m=>m.tag==='ATK')?.t||stunt.release
-  const session={held:0,id:s.id,root,actor:a,elapsed:0,phase:aim?'蓄力':'起手',release,limit,aim,ready:false,fx:[],hits:0}
+  const session={held:0,id:s.id,root,actor:a,elapsed:0,phase:aim?'蓄力':'起手',release,limit,aim,ready:false,fx:[],hits:0,crossing,impacts}
   session.draw=time=>{
    const t=clock(s.id,time,true)
    session.elapsed=time
@@ -147,8 +188,21 @@ export async function createCasting(scene,spot){
   }
   active=session
   // Do not expose uninitialised particle buffers for even one frame.
-  session.loading=Promise.all(layers.filter(l=>!aim||!l.target&&l.start<stunt.release)
-   .map(l=>effectLayer(root,l,actor,stage))).then(fx=>{
+  const jobs=layers.filter(l=>!aim||!l.target&&l.start<stunt.release).flatMap(l=>{
+   const points=l.target&&impacts?impacts:[null]
+   return points.map(async (p,i)=>{
+    const local=p?relative(p):center
+    const placement=p?{...stage,center:local,receivers:[local]}:stage
+    const fx=finishImpact(await effectLayer(root,l,actor,placement),l,placement,s,spot(p??goal,0))
+    fx.receiver=l.target
+    if(p&&crossing){
+     const tick=fx.tick
+     fx.tick=t=>tick(t+hits[0]-crossing[i])
+    }
+    return fx
+   })
+  })
+  session.loading=Promise.all(jobs).then(fx=>{
     if(active!==session){dispose(root);return}
     session.ready=true;session.fx=fx;session.draw(session.elapsed);scene.add(root)
    })
@@ -189,7 +243,7 @@ export async function createCasting(scene,spot){
    for(const fx of tail.targets)fx.tick(clock(tail.id,tail.time,true))
   }
  }
- async function fire(a,s,goal,targets,tween,rate,feedback,apply){
+ async function fire(a,s,goal,targets,tween,rate,feedback,apply,tactical){
   if(s.source)s={...s,id:s.source}
   const plan=lookup(a,s)
   if(!plan)throw Error('缺少技能演出 '+a.unit.model+'/'+s.id)
@@ -200,7 +254,7 @@ export async function createCasting(scene,spot){
   stop()
   a.group.rotation.y=yaw
   a.play(plan.clip,false,0)
-  const session=make(a,s,goal,targets,false)
+  const session=make(a,s,goal,targets,false,tactical)
   session.held=pending?.held??0
   // Keep the pose on screen during target texture decoding.
   session.draw(start)
@@ -213,20 +267,25 @@ export async function createCasting(scene,spot){
     try{await audio.start(cues,start,rate)}catch(err){console.warn('技能音效',err)}
    }
    if(active!==session)return
-   const times=plan.hits.map(h=>clock(s.id,h)).sort((a,b)=>a-b)
+   const times=(session.crossing?.length?session.crossing:plan.hits).map(h=>clock(s.id,h)).sort((a,b)=>a-b)
    const {stunt}=plan
-   const last=times.at(-1)
+   const last=Math.max(times.at(-1),clock(s.id,plan.hits.at(-1)))
    const returned=stunt.mode==='dash'?clock(s.id,7.11):stunt.mode==='steal'?1.75:0
    const recovery=plan.layers.some(l=>l.target)?.85:1.35
    const end=Math.max(returned,last+.22,Math.min(plan.duration,last+recovery))
+   let nextHit
    await tween(end-start,(f,dt)=>{
     const t=start+f*(end-start)
     session.draw(t)
     session.phase=t<session.release?'蓄力':t<times[0]?'释放':'收势'
     while(session.hits<times.length&&times[session.hits]<=t+.00001){
-     if(session.hits===0)apply()
+     if(session.hits===0)nextHit=apply()
+     else if(typeof nextHit==='function')nextHit()
      session.hits++
-     feedback(targets.length?targets:[goal],session.hits)
+     if(session.crossing){
+      const v=targets[session.hits-1]
+      if(v)feedback([v],session.hits)
+     }else feedback(targets.length?targets:[goal],session.hits)
     }
     if(audio.origin!=null&&Math.abs(audio.position()-t)>.35&&audio.ctx?.state==='running'){
      audio.start(cues,t,rate).catch(()=>audio.stop())
@@ -238,6 +297,6 @@ export async function createCasting(scene,spot){
  return {aim,point,tick,fire,stop,clear,setSound(on){audio.enabled=on;if(!on)audio.stop();else unlock()},drives:a=>active?.actor===a,get state(){
   if(!active)return null
   const {id,elapsed,phase,hits,ready,fx,release}=active
-  return {id,elapsed,phase,hits,ready,release,aiming:active.aim,actor:active.actor.unit.id,layers:fx.filter(f=>f.anchor.visible).map(f=>f.e.name),voices:audio.voices.size}
+  return {id,elapsed,phase,hits,ready,release,aiming:active.aim,actor:active.actor.unit.id,impacts:active.impacts,layers:fx.filter(f=>f.anchor.visible).map(f=>f.e.name),voices:audio.voices.size}
  }}
 }

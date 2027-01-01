@@ -11,7 +11,7 @@ function pair(){
  g.base.fill(1);g.floor=()=>0
  Object.assign(a,{x:-2,z:0,ward:0,ap:6})
  Object.assign(b,{x:2,z:0,ward:0,hp:100,max:100})
- for(const key of ['bolt','ice','fire','5003','5017']){
+ for(const key of ['bolt','ice','fire','5022','5017']){
   a.known.push(key);a.memory.push(key)
  }
  return [g,a,b]
@@ -45,7 +45,8 @@ test('ward keeps a wet target mobile but chilled, fire thaws, clean removes DoT 
  g.attach(a,contact(a,{kind:'poison'}))
  g.attach(a,contact(a,{kind:'bolt',wet:true,broken:true}))
  assert.ok(has(a,'shock')&&has(a,'poison'))
- assert.ok(!g.apply('5003',a,a).error);assert.equal(states(a).length,0)
+ a.ap=3
+ assert.ok(!g.apply('5022',a,a).error);assert.equal(states(a).length,0)
 })
 test('fire is portable, ignites poison and oil once, only water extinguishes it on the route',()=>{
  const [g,a,b]=pair()

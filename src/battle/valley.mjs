@@ -325,6 +325,11 @@ export function surfaceLayers(scene,detail,time,floor,ford,rnd,reflection={}){
        shade+=vec3(.36,.79,.98)*(.23*frost+.11*rim+.15*amp*q.g+.045*grainLight);
        shade+=cloud*(.08+.14*grainLight)*q.g;
        shade=mix(shade,refl*vec3(.42,.72,.89),silhouette*(.56*q.g+.19*q.b));
+       if(q.b>.02){
+        float rime=.15+.66*smoothstep(.46,.93,grain.g+.24*current.x);
+        vec3 deep=shade*vec3(.46,.70,.80)+cloud*.046+vec3(.015,.057,.09);
+        shade=mix(shade,deep+vec3(.095,.18,.21)*rime,q.b*.88);
+       }
        if(h.b>.02){
          vec2 wire=astraIcePlates(p*1.84+jag*3.1+current*.47+floor(time*7.)*.29);
          float flash=exp(-52.*wire.x)*smoothstep(.21,.69,wire.y);
@@ -344,8 +349,15 @@ export function surfaceLayers(scene,detail,time,floor,ford,rnd,reflection={}){
        vec4 pl=astraPlume(heatMap,flow,bounds,vec3(p,0.),eye,time,noise,18);
        // astraPlume supplies premultiplied linear radiance. Three blends
        // straight alpha after tone mapping, so retain the film underneath.
-       float embers=.74*h.x;
-       vec3 rgb=pl.rgb+(1.-pl.a)*(vec3(.62,.082,.009)*embers+shade*alpha*(1.-embers));
+       float embers=smoothstep(.06,.95,h.x)*.91;
+       vec2 scorch=astraIcePlates(p*3.8+jag*3.+grain.gb*.45);
+       float live=exp(-22.*scorch.x)*smoothstep(.18,.78,noise+.17*sin(time*4.+scorch.y*20.));
+       vec3 bed=vec3(.036,.009,.006)*(.4+noise)+vec3(.79,.103,.004)*(.085+live);
+       // Compress the hottest core while preserving the dark interval between tongues.
+       vec3 radiance=pl.rgb/max(.001,pl.a);
+       vec3 fire=1.-exp(-radiance*vec3(.66,.58,.68));
+       vec3 plume=mix(radiance,fire,smoothstep(.4,1.5,radiance.r));
+       vec3 rgb=plume*pl.a+(1.-pl.a)*(bed*embers+shade*alpha*(1.-embers));
        alpha=pl.a+(1.-pl.a)*(embers+alpha*(1.-embers));
        shade=rgb/max(alpha,.0001);
      }

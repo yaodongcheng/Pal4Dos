@@ -45,6 +45,7 @@ export function skillIcon(id){
    [5000,5006,5012,5018,5024,5521][enemy.school]
   return skillIcon(alias[id]??family)
  }
+ if(/^item(3060|3061|3082)$/.test(id))return glyph('items',id==='item3082'?5:7)
  if(id===5500)return '<span class="sigil">'+glyph('emblems',6)+'</span>'
  const spell=id>=5000&&id<=5029
  const special=id>=5501&&id<=5524

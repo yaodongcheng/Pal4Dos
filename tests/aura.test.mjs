@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {aura} from '../src/battle/aura.mjs'
+import {aura,swordResponse} from '../src/battle/aura.mjs'
 import {labels} from '../src/battle/affinities.mjs'
 
 function fixture(){
@@ -45,4 +45,37 @@ test('fire follows moving anchors while smoke lingers, death removes both',()=>{
  a.unit.hp=0;aura(a,.1,.24)
  assert.equal(a.aura,null);assert.equal(a.rig.mesh.material,material)
  assert.equal(scene.children.length,1)
+})
+test('Triggered shields and revival leave a moving pulse, then dispose it',()=>{
+ const {actor:a,scene}=fixture()
+ for(const e of [{reborn:true},{guard:'absorb'},{guard:'spellGuard'},{guard:'wall'}]){
+  swordResponse([a],[{id:0,...e}])
+  aura(a,.1,2)
+  const mesh=a.boonPulses[0].mesh
+  assert.equal(mesh.parent,scene)
+  assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite))
+  a.group.position.x+=2
+  aura(a,.1,2.1)
+  assert.equal(mesh.position.x,a.group.position.x)
+  aura(a,.6,2.7)
+  assert.equal(mesh.parent,null)
+  assert.equal(a.boonPulses.length,0)
+ }
+})
+test('Positive statuses can share a PAL rig with elemental effects and retire independently',()=>{
+ const {actor:a,material,scene}=fixture()
+ for(const key of ['rage','might','haste','flame','fortify','coldSword','rebirth','reflect','hide','wall','spellGuard','absorb','inspire','sleep','expose','sunder','seal','forbid','bind','mad','confuse','weaken','slow','jinx','fortune','dull','focus']){
+  a.unit.status={[key]:2}
+  aura(a,.12,1)
+  assert.ok(a.aura.pool.count>0)
+  if(key==='hide')assert.equal(a.rig.mesh.material.opacity,.43)
+  else assert.equal(a.rig.mesh.material,material)
+  a.unit.elements.states=[{id:'wet'}]
+  aura(a,.12,2)
+  assert.equal(a.aura.key,'wet,'+key)
+  a.unit.elements.states=[];a.unit.status={}
+  aura(a,.12,3)
+  assert.equal(a.rig.mesh.material,material)
+  assert.equal(scene.children.length,1)
+ }
 })

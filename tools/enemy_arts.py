@@ -15,6 +15,24 @@ def compile_arts(tables):
 
     source = {s['ID']: s for table in ('Magic', 'Stunt') for s in rows(table)}
     params = {s['ID']: s for s in rows('Skill')}
+    # STATUS_ID is not the control enum: 5 = disorder, 6 = madness.
+    # 9000 groups child skills, 9136 dispatches its fourth argument.
+    def effects(key, path=(), chance=1):
+        if not key or key in path:
+            return
+        row = params[key]
+        children = [row['ATTACHED_SKILL']]
+        if row['FUNCTION'] == 9000:
+            chance *= row['SKILL_PARAM_1']
+            children.extend(int(row[f'SKILL_PARAM_{i}']) for i in range(2, 10))
+        elif row['FUNCTION'] == 9136:
+            children.append(int(row['SKILL_PARAM_4']))
+        if row['STATUS_ID']:
+            yield [row['STATUS_ID'], round(chance, 4)]
+        for child in children:
+            if child in params:
+                yield from effects(child, path + (key,), chance)
+
     monsters, arts = {}, {}
     ai = rows('AiProperty')
     for m in rows('Monster'):
@@ -31,11 +49,29 @@ def compile_arts(tables):
                 states.append(pair)
         monsters[mid] = dict(name=m['MA_NAME'], model=m['MA_MODEL'].upper(), level=m['CA_LEVEL'],
                              boss=bool(m['IS_BOSS']), bindings=bindings)
+        if m['RACE'] == 6:
+            monsters[mid]['beast'] = True
+        if m['ESI_MORTAL']:
+            monsters[mid]['deathImmune'] = True
+        if m['EASB_SLEEP_IMMUNITY']:
+            monsters[mid]['sleepImmune'] = True
+        immune = [i for i, name in enumerate(('BONDAGE','SEAL','FORBIDEN','SLEEP','DISORDER','MAD'), 1)
+                  if m[f'EASB_{name}_IMMUNITY']]
+        immune += [i for i, name in enumerate(('WATER','FIRE','THUNDER','AIR','EARTH'), 7)
+                   if m[f'EASA_{name}_IMMUNITY']]
+        if immune:
+            monsters[mid]['immune'] = immune
+        monsters[mid]['mp'] = m['CA_MAX_MP']
         for sid in bindings:
             r = source[sid]
             p = params[r['ATTACHED_SKILL']]
             art = dict(title=r['NAME'], clip=r['ANIMATION'], target=r['TARGET'],
                        functionId=p['FUNCTION'], school=r.get('FELEMENTS', 5))
+            linked = list(effects(p['ID']))
+            if linked:
+                art['linked'] = linked
+            if 'FELEMENTS' in r:
+                art.update(spell=True, mp=r['CONSUMED_MP'])
             if p['FUNCTION'] == 9115:
                 art.update(summon=int(p['SKILL_PARAM_2']), count=int(p['SKILL_PARAM_3']))
             if p['FUNCTION'] == 9125:

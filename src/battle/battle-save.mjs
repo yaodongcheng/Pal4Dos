@@ -1,9 +1,10 @@
-const fields=['round','index','explore','spurs','gold','loot','log','cask','spectators','sceneEffects']
+const fields=['actionNo','round','index','explore','spurs','gold','loot','log','cask','spectators','sceneEffects']
+import {stockIncense} from './party.mjs'
 import {migrate} from './affinities.mjs'
 export function snapshot(game){
  const f=game.surface
  return JSON.parse(JSON.stringify({
-  stage:game.stage,site:!!game.site,order:game.order.map(u=>u.id),
+  boonVersion:2,stage:game.stage,site:!!game.site,order:game.order.map(u=>u.id),
   state:Object.fromEntries(fields.map(k=>[k,game[k]])),
   units:game.units,detached:[...game.detached],rewardIds:[...game.rewardIds],
   observers:[...(game.sceneActors||[])].filter(([,a])=>a.group.visible&&a.shade?.visible)
@@ -19,8 +20,13 @@ export function restoreSnapshot(game,raw,prepare){
  game.start(s.stage)
  if(s.site)prepare()
  else {delete game.site;game.sceneActors=new Map()}
- for(const k of fields)game[k]=s.state[k]
- for(const u of s.units){migrate(u);Object.assign(game.units[u.id],u)}
+ for(const k of fields)if(k in s.state)game[k]=s.state[k]
+ for(const u of s.units){
+  migrate(u)
+  if(!(s.boonVersion>=2))stockIncense(u)
+  if(!s.boonVersion&&u.status.sword&&u.status.reflect===u.status.sword)delete u.status.reflect
+  Object.assign(game.units[u.id],u)
+ }
  game.bindChapterEnemies()
  game.order=s.order.map(i=>game.units[i])
  game.detached=new Set(s.detached);game.rewardIds=new Set(s.rewardIds)

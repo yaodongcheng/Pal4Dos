@@ -94,7 +94,7 @@ def pack():
         for dep in ('direction','assets','sound'):
             code = code.replace("from '"+dep+"'","from './"+dep+".mjs'")
         f.write_text(code.replace("from 'gltf'","from './three/examples/jsm/loaders/GLTFLoader.js'"),encoding='utf8')
-    for k in ('art','actors','battle','affinities','aura','enemy-data','enemy-arts','casting','field','summit','valley','m19','growth','learning','party'):
+    for k in ('art','actors','battle','affinities','aura','impact','enemy-data','enemy-arts','casting','field','summit','valley','m19','growth','learning','party'):
         f = add(ROOT/'src/battle'/(k+'.mjs'))
         if k=='party':
             f.write_text(f.read_text(encoding='utf8').replace('../../docs/HERO-SKILLS.json','./HERO-SKILLS.json'),encoding='utf8')

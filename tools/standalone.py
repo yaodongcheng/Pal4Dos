@@ -13,7 +13,7 @@ def pack(folder: Path):
     names=json.loads(imports.group(1))['imports']
     datafile='battle-data.json'
     manifest=json.loads((folder/datafile).read_text(encoding='utf8'))
-    required={datafile,'main.mjs','field.mjs','actors.mjs','battle.mjs','affinities.mjs','aura.mjs','enemy-data.mjs','enemy-arts.mjs','hud.mjs','valley.mjs',
+    required={datafile,'main.mjs','field.mjs','actors.mjs','battle.mjs','affinities.mjs','aura.mjs','impact.mjs','enemy-data.mjs','enemy-arts.mjs','hud.mjs','valley.mjs',
               'three/build/three.core.js','three/examples/jsm/utils/BufferGeometryUtils.js',
               'three/examples/jsm/utils/SkeletonUtils.js','three/examples/jsm/loaders/GLTFLoader.js'}
     required.update(v.removeprefix('./') for v in names.values())

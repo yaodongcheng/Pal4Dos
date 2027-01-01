@@ -1,6 +1,7 @@
 import {skills,abilities} from './battle.mjs'
+import {restriction,venom} from './affinities.mjs'
 import {glyph,skillIcon} from './art.mjs'
-import {items,folders,schools,traits,statNames,allocate,remember,wear,transfer,craft,recipes,socket,
+import {items,incense,throws,folders,schools,traits,statNames,allocate,remember,wear,transfer,craft,recipes,socket,
  entries,texts,bookKey,changeRank,maxRank,assignSpirit,studyDetails,studyError,study} from './party.mjs'
 
 const $=id=>document.getElementById(id)
@@ -14,18 +15,21 @@ const btn=(action,title,x,y,w,h,html='',cls='',style='')=>'<button class="'+cls+
 const face=(pics,u)=>'<img class="face" alt="'+u.name+'" src="'+pics[u.model]+'">'
 const silver=i=>'<span class="silver">'+glyph('silver',i)+'</span>'
 const heading=(title,x,badge)=>box('panelHeading',x+48,4,580,26,title)+box('cornerBadge',x+7,7,46,46,silver(badge))
-const itemPic=k=>bookKey(k)?'<span class="tome">'+icon(bookKey(k))+'</span>':glyph('items',items[k][1])
+const itemPic=k=>bookKey(k)?'<span class="tome">'+icon(bookKey(k))+'</span>':/^309[4-9]$|^3100$/.test(k)?'<span style="display:contents"><span style="display:block;width:100%;height:100%;filter:hue-rotate('+((+k-3094)*48)+'deg)">'+glyph('items',3)+'</span></span>':glyph('items',items[k][1])
 const icon=k=>skillIcon(skills[k].id??k)
 const sourceByKey=new Map(entries.map(e=>[e.key,e.source]))
 export function sourceCost(key){
  const s=sourceByKey.get(key)
  return s?.rage?s.rage+' 气':s?.mp?s.mp+' 神':''
 }
-function tipSkill(k,book=false){
+function tipSkill(k,book=false,stock=''){
  const s=skills[k]
  const heading=book?'<header><strong>'+s.title+'技能书</strong><span>'+('● '.repeat(s.ap))+'</span></header><div class="bookSpell">'+icon(k)+'<div>学到技能<br><b>'+s.title+'</b></div></div>':'<header>'+icon(k)+'<strong>'+s.title+'</strong><span>'+('● '.repeat(s.ap))+'</span></header>'
  return heading+'<section>'+
  (s.power?'<b>'+s.power+({phy:' 物理伤害',mag:' 法术伤害',heal:' 治疗'})[s.type]+'</b><br>':'')+s.desc+
+ (s.mp?'<br>消耗 '+s.mp+' 神':'')+
+ (s.beats?'<br>共 '+s.beats+' 段 · 伤害为整招合计':'')+
+ (stock?'<br>'+stock:'')+
  (s.range?'<br>距离 '+s.range+' 米':'')+(s.radius?'　半径 '+s.radius+' 米':'')+
  (s.cooldown?'<br>冷却 '+s.cooldown+' 回合':'')+
  (s.terrainText?'<div class="reaction">'+s.terrainText+'</div>':'')+'</section><small>'+(schools[s.school]||'战术')+(s.school<5?'灵仙术':'')+'</small>'
@@ -52,15 +56,19 @@ export function drawBar(u,current,busy,portraits,select){
   tool('page',u.page?'切换至技能':'切换至消耗品',(u.page||0)+1,'page')
  if(u.page){
   $('skills').innerHTML=['tonic','dew','fruit'].map((k,j)=>{
+   const denied=u.status.seal||u.status.forbid||(k==='tonic'||k==='fruit')&&venom(u)===7
    const n=u.bag.reduce((sum,s)=>sum+(s.key===k?s.n:0),0)
-   return '<button data-do="quick/'+k+'" data-tip="'+items[k][0]+' · '+items[k][3]+'" class="slot" '+(!n||busy||!u.ap?'disabled':'')+'>'+itemPic(k)+'<sub>'+(j+1)+'</sub><small>'+n+'</small></button>'
+   return '<button data-do="quick/'+k+'" data-tip="'+items[k][0]+' · '+items[k][3]+'" class="slot" '+(denied||!n||busy||!u.ap?'disabled':'')+'>'+itemPic(k)+'<sub>'+(j+1)+'</sub><small>'+n+'</small></button>'
   }).join('')+'<button data-do="page" class="slot">返回</button>'
   return
  }
  $('skills').innerHTML=Array.from({length:29},(_,j)=>{
   const k=bar[start+j],s=skills[k],cd=u.cooldowns[k]
-  const off=busy||u.enemy||!s||u.ap<s.ap||!u.ap||u.used.has(k)||cd
-  return '<button data-slot="'+(start+j)+'" draggable="'+!!(k&&!locked&&!busy&&!u.enemy)+'" class="slot '+(k===current?'chosen ':'')+(off?'off':'')+'" aria-disabled="'+!!off+'" '+(k?'aria-label="'+s.title+'" data-key="'+k+'"':'')+'>'+
+  const sword=s?.effect==='sword',needs=sword&&!u.status.sword
+  const stock=incense(u,s)
+  const blocked=s?restriction(u,s):''
+  const off=blocked||stock?.missing||busy||u.enemy||!s||u.ap<s.ap||!u.ap||u.used.has(k)||cd||needs
+  return '<button data-stock="'+(blocked||stock?.text||'')+'" data-slot="'+(start+j)+'" draggable="'+!!(k&&!locked&&!busy&&!u.enemy)+'" class="slot '+(k===current?'chosen ':'')+(off?'off':sword?'swordReady':'')+'" aria-disabled="'+!!off+'" '+(k?'aria-label="'+s.title+(needs?' · 需五灵归宗':'')+'" data-key="'+k+'"':'')+'>'+
    (k?icon(k):'')+'<sub>'+('1234567890-'[j]||'')+'</sub>'+(cd?'<strong>'+cd+'</strong>':'')+'</button>'
  }).join('')
  for(const node of $('skills').children){
@@ -90,7 +98,7 @@ function tooltips(e){
   state.textContent=node.dataset.reader
   facts.append(state)
  }
- else if(node.dataset.key)t.innerHTML=tipSkill(node.dataset.key)
+ else if(node.dataset.key)t.innerHTML=tipSkill(node.dataset.key,false,node.dataset.stock)
  else t.textContent=node.dataset.tip
  t.hidden=false
  const b=node.getBoundingClientRect()
@@ -100,7 +108,7 @@ function tooltips(e){
  const top=beside?b.top-t.offsetHeight*.35:b.top>t.offsetHeight+8?b.top-t.offsetHeight-5:b.bottom+5
  t.style.top=Math.max(4,Math.min(innerHeight-t.offsetHeight-4,top))+'px'
 }
-export function windows({game,portraits,illustrations,mountModel,locate,atlas,panel,redraw,lock,pause,resume,replay,allow=()=>true,signal}){
+export function windows({game,portraits,illustrations,mountModel,locate,atlas,panel,redraw,lock,pause,resume,replay,aimItem,allow=()=>true,signal}){
  const desk=$('desk'),veil=$('veil'),team=game.units.filter(u=>!u.enemy)
  document.documentElement.style.setProperty('--vitals','url("'+(window.localBattle?.['vitals.svg']||'./vitals.svg')+'")')
  document.documentElement.style.setProperty('--target','url("'+(window.localBattle?.['target.svg']||'./target.svg')+'")')
@@ -199,7 +207,7 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
    (learned.length?learned.map((k,i)=>cell(k,'add',i)).join(''):box('noneLearned',437,391,452,60,'尚未习得此系仙术'))+
    Array.from({length:u.capacity},(_,i)=>cell(u.memory[i],'remove',i)).join('')+
    box('gifts',1037,350+74*Math.ceil(u.capacity/6),456,164,
-    (u.model==='101'?'<div class="passive" data-tip="猎兽 · 提高对野兽的伤害（被动）">'+skillIcon(5500)+'猎兽　·　被动</div>':''))+
+    (u.model==='101'?'<div class="passive" data-tip="猎兽 · 2 级起对兽类物伤提高 10%（被动）">'+skillIcon(5500)+'猎兽　·　被动</div>':''))+
    btn('reset','清空全部记忆',1138,946,292,34,'清空全部记忆','plainSeal resetSeal')
  }
  function spiritRows(h,book){
@@ -269,7 +277,7 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   }else if(tab===2){
    paper=spiritRows(member)
   }else if(tab===3){
-   paper=(h===0?row('猎兽','被动','对兽类造成额外伤害。',glyph('emblems',6)):'')+
+   paper=(h===0?row('猎兽','被动','2 级起对兽类物伤提高 10%。',glyph('emblems',6)):'')+
     group(art.map(k=>row(skills[k].title,sourceCost(k),skills[k].desc+'　'+skills[k].ap+' AP',glyph('techniques',skills[k].id-5501))))+
     '<p>气耗取自原招。本场按行动点结算。</p>'
   }else{
@@ -585,9 +593,18 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
    if(context&&stack.n>1)split={from,stack}
    else if(context)status('只有一件，无法拆分')
    else if(cmd==='take')take(stack,stack.n)
+   else if(throws[stack.key]){
+    if(!aimItem||from!==game.actor)return status('请在该角色回合使用')
+    const key='item'+stack.key,denied=restriction(from,skills[key])
+    if(denied)return status(denied)
+    close();aimItem(key);return
+   }
    else if(items[stack.key][4]){
     if(!wear(from,stack.key,true))status('请先卸下同部位装备')
-   }else if(game.consume(from,stack)){
+   }else if(from.status.seal||from.status.forbid)status('封或禁期间不能使用物品')
+   else if(venom(from)===7&&['tonic','fruit'].includes(stack.key))status('水毒 · 无法恢复精')
+   else if(venom(from)===11&&stack.key==='3006')status('土毒 · 药物无法恢复神')
+   else if(game.consume(from,stack)){
     status('已使用 '+items[stack.key][0]);if(!from.ap)return close()
    }else status(from!==game.actor?'请在该角色回合使用':items[stack.key][3]+' · 当前无法使用')
   }

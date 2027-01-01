@@ -6,8 +6,9 @@ import {createAbilities} from '@astra/engine/abilities'
 import {Battle,abilities,skills,colors,cell,point,land,dist} from './battle.mjs'
 import {campaign} from './chapter.mjs'
 import {summit} from './summit.mjs'
-import {aura} from './aura.mjs'
-import {describe,has,states} from './affinities.mjs'
+import {incense} from './party.mjs'
+import {aura,swordResponse} from './aura.mjs'
+import {describe,has,states,linkedSummary,restriction,venom} from './affinities.mjs'
 import {library,Actor,wardrobe} from './actors.mjs'
 import {$,hud,skillText} from './hud.mjs'
 import {windows} from './windows.mjs'
@@ -292,10 +293,15 @@ function renderUI(){
  resetAim()
 }
 function select(k){
- if(!k||busy||game.actor.enemy||game.result||auto)return
+ if(!k||busy||game.forced||game.actor.enemy||game.result||auto)return
  movingCask=false;$('sceneMenu').hidden=true
  if(game.actor.cooldowns[k])return flash('技能冷却中')
  if(game.actor.used.has(k))return flash('本回合已使用')
+ const denied=restriction(game.actor,skills[k])
+ if(denied)return flash(denied)
+ const missing=incense(game.actor,skills[k])?.missing
+ if(missing)return flash('缺少香料 · '+missing)
+ if(skills[k].effect==='sword'&&!game.actor.status.sword)return flash('需先施放五灵归宗')
  if(skills[k].ap>game.actor.ap)return flash('行动点不足')
  if(skills[k].type==='self'&&!skills[k].id)return perform({key:k,p:game.actor,target:game.actor})
  selected=k;holdTip=false;casting.aim(actors[game.actor.id],skills[k],pace);renderUI()
@@ -337,7 +343,7 @@ function pick(x,y,ground=false){
  return {p,target:null}
 }
 function preview(x,y,click=false){
- if(busy||paused||game.result||game.actor.enemy||auto||!$('sceneMenu').hidden)return
+ if(busy||paused||game.result||game.actor.enemy||game.forced||auto||!$('sceneMenu').hidden)return
  holdTip=false;resetAim()
  const item=pick(x,y,movingCask);if(!item)return
  let {target,p}=item
@@ -370,15 +376,15 @@ function preview(x,y,click=false){
  cursor.visible=!target;cursor.position.copy(spot(p,.1));cursor.material.color.set(plan.error?0xff785b:0xffefaa)
  const s=skills[key]
  const changes=field.preview(s,plan)
- if(!(s.radius&&plan.region)&&!changes.length&&game.explore&&(target?.enemy||plan.path&&p.x>-3||showTags))field.show(field.warning,true)
- if(s.radius){radius.visible=true;radius.scale.setScalar(s.radius);radius.position.copy(spot(p,.15))}
- const points=plan.path?game.trace(plan.path):[game.actor,p],verts=points.map(v=>spot(v,.14))
+ if(!((s.radius||s.shape)&&plan.region)&&!changes.length&&game.explore&&(target?.enemy||plan.path&&p.x>-3||showTags))field.show(field.warning,true)
+ if(s.radius&&s.shape!=='swords'){radius.visible=true;radius.scale.setScalar(s.radius);radius.position.copy(spot(p,.15))}
+ const points=plan.path?game.trace(plan.path):[game.actor,plan.aim??p],verts=points.map(v=>spot(v,.14))
  pathline.geometry.dispose();pathline.geometry=new T.BufferGeometry().setFromPoints(verts)
  pathline.visible=true;pathline.material.color.set(plan.error?0xf78267:0xffdf8f)
  for(const a of plan.targets??[])ahead.add(a.id)
  if(target){
   const n=plan.targets?.includes(target)?(plan.hits[target.id]??plan.damage):0,blocked=Math.min(n,s.type==='phy'?target.armor:s.type==='mag'?target.ward:0)
-  const hp=s.type==='heal'?Math.min(target.max,target.hp+n):Math.max(0,target.hp-n+blocked)
+  const hp=s.type==='heal'?Math.min(target.max,target.hp+n):Math.max(0,target.hp-n+blocked+(plan.defenses?.[target.id]?.absorb??0))
   const armor=target.armor-(s.type==='phy'?blocked:0),ward=target.ward-(s.type==='mag'?blocked:0)
   ui.target(target,dist(game.actor,p).toFixed(1)+' 米 · '+(target.enemy?'敌方':'我方')+(plan.back?' · 背刺':plan.high?' · 高地':''),{hp,armor,ward})
  }
@@ -387,7 +393,27 @@ function preview(x,y,click=false){
  const extra=(plan.back?' · 背刺':'')+(plan.high?' · 高地':'')+(plan.threats?.length?' · 借机攻击 ×'+plan.threats.length:'')
  const names=(plan.targets||[]).filter(v=>v!==target)
  const friendly=names.filter(v=>!v.enemy&&plan.damage&&s.type!=='heal')
- const warnings=[alarm?'进入警戒区 · 将在边界交战':'',plan.contactLoss?'途经危险地表 · 损失 '+plan.contactLoss+' 精':'',friendly.length?'会波及 '+friendly.map(v=>v.name).join('、'):'']
+ const warnings=[alarm?'进入警戒区 · 将在边界交战':'',plan.contactLoss?'移动途中 · 损失 '+plan.contactLoss+' 精':'',friendly.length?'会波及 '+friendly.map(v=>v.name).join('、'):'']
+ if(plan.mp)warnings.push('神 '+game.actor.mp+' → '+(game.actor.mp-plan.mp))
+ if(key==='hit'&&venom(game.actor)===9)warnings.push('雷毒 · 普攻反噬')
+ for(const [id,rows] of Object.entries(plan.linked??{})){
+  const note=linkedSummary(rows)
+  if(note)warnings.push(game.units[id].name+' · '+note)
+ }
+ for(const v of plan.targets??[])if(s.type==='heal'&&s.power&&plan.hits[v.id]===0)warnings.push(v.name+' · 水毒禁疗')
+ if(plan.execute!=null)warnings.push('魂梦魅曲 · 处决')
+ if(plan.block)warnings.push('四方肃敛 · 格挡 '+plan.block)
+ if(plan.counter)warnings.push('五灵归宗 · 御剑反制 '+plan.counter)
+ if(s.shape&&!plan.error)warnings.unshift(plan.targets.length?'命中 '+plan.targets.length+' 人 · '+plan.targets.map(v=>v.name).join('、'):'没有命中目标')
+ for(const [id,d] of Object.entries(plan.defenses??{})){
+  if(d.guard)warnings.push(game.units[id].name+' · '+({wall:'壁 · 免疫物理',spellGuard:'界 · 免疫法术',absorb:'宁 · 恢复 '+d.absorb+' 精'})[d.guard])
+  else if(d.resisted)warnings.push(game.units[id].name+(d.resisted>0?' · 减伤 ':' · 增伤 ')+Math.abs(d.resisted))
+  if(d.mirror)warnings.push('刃风壁 · 反弹 '+d.mirror)
+  if(d.block)warnings.push(game.units[id].name+' · 格挡 '+d.block)
+  if(d.counter)warnings.push(game.units[id].name+' · 御剑反制 '+d.counter+' 物理伤害')
+ }
+ for(const [id,bonus] of Object.entries(plan.hunting??{}))warnings.push('猎兽 · 对'+game.units[id].name+' +'+bonus)
+ for(const [id,reason] of Object.entries(plan.sleep??{}))warnings.push(game.units[id].name+' · '+(reason||'入眠'))
  const k=game.kind(p)
  for(const c of plan.contacts??[])if(c.changes.length)warnings.push(game.units[c.id].name+' · '+c.changes.join('、'))
  if(target)warnings.push(...describe(target,game.units))
@@ -436,7 +462,7 @@ function context(x,y){
 function examine(u){
  if(!u.enemy)return openWindow('i',u)
  paused=true
- $('book').innerHTML='<h2>'+u.name+'</h2><p>'+(u.enemy?'敌方':'我方')+'　·　'+u.title+'</p><p>生命　'+u.hp+' / '+u.max+'<br>物理护甲　'+u.armor+' / '+u.capA+'<br>法术护甲　'+u.ward+' / '+u.capW+'</p><p>'+(land[game.kind(u)]||'玉台')+'　·　'+[...describe(u,game.units),has(u,'frozen')||u.stun?'受控':u.react?'可借机攻击':'借机攻击已用'].join('<br>')+'</p>'
+ $('book').innerHTML='<h2>'+u.name+'</h2><p>'+(u.enemy?'敌方':'我方')+'　·　'+u.title+'</p><p>生命　'+u.hp+' / '+u.max+'<br>物理护甲　'+u.armor+' / '+u.capA+'<br>法术护甲　'+u.ward+' / '+u.capW+'</p><p>'+(land[game.kind(u)]||'玉台')+'　·　'+[...describe(u,game.units),has(u,'frozen')||u.stun||u.status.sleep?'受控':u.react?'可借机攻击':'借机攻击已用'].join('<br>')+'</p>'
  $('panel').showModal()
 }
 function openCask(){
@@ -513,6 +539,7 @@ function contact(){
  obj.rotation.x=-Math.PI/2;scene.add(obj);return obj
 }
 function showEvents(events=game.events){
+ swordResponse(actors,events)
  for(const e of events){
   const a=actors[e.id]
   if(e.revive){a.death=null;a.group.visible=true;a.group.rotation.x=0;a.play('Z01',true)}
@@ -555,7 +582,7 @@ async function move(tracks){
   }
  })
 }
-async function attack(a,key,goal,targets,hit){
+async function attack(a,key,goal,targets,hit,check){
  const u=a.unit,s=skills[key],ranged=s.range>=5
  const clip=s.clip||(key==='guard'?'Z05':ranged?(a.main.asset.tracks.has('Z07')?'Z07':'X01'):'Z03')
  const c=s.fx?colors[s.fx]:0xffd17e
@@ -570,7 +597,10 @@ async function attack(a,key,goal,targets,hit){
   shot={mid,distance:Math.max(12,6+width*2.18/camera.aspect,6+depth*2.15),mix:0}
  }
  if(s.source||s.id&&!u.enemy){
-  if(s.source){game.castingTitle=s.title;$('turn').textContent=s.title}
+  if(s.source){
+   game.castingTitle=s.title;$('turn').textContent=s.title
+   if(s.boss&&!s.ally)field.preview(s,check)
+  }
   const run=(seconds,step)=>tween(seconds,(f,dt)=>{
    if(shot)shot.mix=T.MathUtils.smoothstep(f,0,.16)*(1-T.MathUtils.smoothstep(f,.78,1))
    step(f,dt)
@@ -579,13 +609,16 @@ async function attack(a,key,goal,targets,hit){
    await casting.fire(a,s,goal,targets,run,pace,(places,index)=>{
     for(const v of places){
      field.flash(spot(v,.9),c,index===1?6:3)
-     if(index>1&&v.hp&&v!==u&&s.type!=='heal'){
+     if(index>1&&!s.beats&&s.shape!=='pierce'&&v.hp&&v!==u&&s.type!=='heal'){
       const victim=actors[v.id]
       victim.play('Z04');victim.recoil=.23
      }
     }
-   },hit)
-  }finally{shot=null;delete game.castingTitle}
+   },()=>{
+    if(s.source)field.show()
+    return hit()
+   },check)
+  }finally{shot=null;delete game.castingTitle;if(s.source)field.show()}
   return
  }
  casting.stop()
@@ -628,7 +661,7 @@ async function attack(a,key,goal,targets,hit){
  projectile.removeFromParent();projectile.geometry.dispose();projectile.material.dispose()
 }
 async function perform({key,p,target},automated=false){
- if(busy||game.result||(!automated&&(game.actor.enemy||auto)))return
+ if(busy||game.result||(!automated&&(game.actor.enemy||game.forced||auto)))return
  const u=game.actor,a=actors[u.id],check=game.plan(key,p,target)
  if(check.error){flash(check.error);return}
  const exploring=game.explore
@@ -645,13 +678,14 @@ async function perform({key,p,target},automated=false){
   try{await move(tracks)}finally{for(const actor of actors)delete actor.transit}
   if(exploring&&!game.explore)engage()
  }else{
-  const goal={x:p.x,z:p.z}
+  const goal=check.aim??{x:p.x,z:p.z}
   await attack(a,key,goal,check.targets||[],()=>{
-   const plan=game.apply(key,p,target)
+   const plan=game.apply(key,p,target,{stagger:true})
    if(plan.error)throw Error(plan.error)
    ui.render(selected,true);showEvents()
    if(plan.back||plan.high)flash(plan.back?'背刺 · 会心':'高地 · 增伤')
-  })
+   if(plan.nextHit)return ()=>{if(plan.nextHit()){ui.render(selected,true);showEvents()}}
+  },check)
   const moved=actors.filter(b=>!b.unit.absent&&dist(b.group.position,b.unit)>.02)
   if(moved.length)await tween(.21,t=>moved.forEach(b=>b.group.position.lerpVectors(homePos[b.unit.id],spot(b.unit),t)))
  }
@@ -677,10 +711,10 @@ function endTurn(){
 let timer
 function schedule(){
  clearTimeout(timer)
- if(!(game.actor.enemy||auto)||busy||game.result)return
+ if(!(game.actor.enemy||game.forced||auto)||busy||game.result)return
  timer=setTimeout(()=>{
   if(paused||story.blocked)return schedule()
-  if(busy||game.result||(!game.actor.enemy&&!auto))return
+  if(busy||game.result||(!game.actor.enemy&&!game.forced&&!auto))return
   const action=game.decide()
   if(action)perform(action,true).catch(fatal);else endTurn()
  },450/pace)
@@ -777,6 +811,7 @@ function stageReady(opening,observers=[]){
  auto=false;movingCask=false;selected='move';lastMove=null;holdTip=false;drag=null
  field.reset();home()
  for(const a of actors){
+  aura(a,0,0,false)
   a.group.visible=!!a.unit.hp;a.death=null;a.recoil=0;a.hurtUntil=0
   a.group.rotation.x=0;a.place(a.unit);a.play(opening?'C01':'Z01',true)
   if(opening)for(const w of a.rig.weapons)w.visible=false
@@ -836,7 +871,7 @@ function panel(history=false){
  $('panel').showModal()
 }
 function pauseMenu(){
- if(busy||auto||game.result||entry||story.blocked||paused)return
+ if(busy||auto||game.forced||game.result||entry||story.blocked||paused)return
  paused=true
  const thumb=document.createElement('canvas')
  thumb.width=400;thumb.height=225
@@ -991,7 +1026,7 @@ function update(dt){
   const shadow=shadows[u.id]
   shadow.visible=!!u.hp&&(!talking||!game.storyCast.includes(a));shadow.position.copy(v);shadow.position.y+=.067
   shadow.rotation.set(-Math.PI/2+Math.atan(floor(v.x,v.z+.5)-floor(v.x,v.z-.5)),0,Math.atan(floor(v.x+.5,v.z)-floor(v.x-.5,v.z)),'ZXY')
-  tag.hidden=!(showTags||hovered===u.id||a.hurtUntil>clock||u.stun||states(u).length)||!u.hp||pt.z>=1||pt.z<=-1||pt.y<78||distance<8||pt.y>innerHeight-90
+  tag.hidden=!(showTags||hovered===u.id||a.hurtUntil>clock||u.stun||u.status.sleep||states(u).length)||!u.hp||pt.z>=1||pt.z<=-1||pt.y<78||distance<8||pt.y>innerHeight-90
   if(tag.hidden)continue
   const left=pt.y<388*scale?96*scale:36*badge
   let x=Math.max(left,Math.min(innerWidth-36*badge,pt.x)),y=pt.y
@@ -1065,7 +1100,7 @@ async function boot(){
  }
  await paper.decode()
  ui=hud(game,actors,portraits,select,inspect,html=>{holdTip=!!html;$('tip').innerHTML=html},locate,paper)
- openWindow=windows({game,portraits,illustrations:lib.illustrations,mountModel,locate,atlas:ui.atlas,panel:pauseMenu,redraw:renderUI,lock:()=>busy||auto,replay:()=>story.replay(),
+ openWindow=windows({game,aimItem:select,portraits,illustrations:lib.illustrations,mountModel,locate,atlas:ui.atlas,panel:pauseMenu,redraw:renderUI,lock:()=>busy||auto||game.forced,replay:()=>story.replay(),
   pause:v=>{if(v)casting.stop();paused=v;holdTip=false;lastMove=null;movingCask=false;$('sceneMenu').hidden=true;resetAim()},
   resume:()=>{selected='move';renderUI();if(!story?.speaker&&!game.actor.ap&&!game.actor.enemy)endTurn()}})
  casting=await createCasting(scene,spot)

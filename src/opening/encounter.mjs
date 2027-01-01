@@ -1,8 +1,9 @@
 import * as T from 'three'
 import {createCasting} from '../battle/casting.mjs'
-import {aura} from '../battle/aura.mjs'
-import {has,describe,states,labels} from '../battle/affinities.mjs'
+import {aura,swordResponse} from '../battle/aura.mjs'
+import {has,describe,states,stateName,restriction,linkedSummary} from '../battle/affinities.mjs'
 import {Actor,wardrobe} from '../battle/actors.mjs'
+import {incense,traits} from '../battle/party.mjs'
 import {skillIcon} from '../battle/art.mjs'
 import {windows} from '../battle/windows.mjs'
 import {fieldProps} from '../battle/field.mjs'
@@ -128,11 +129,12 @@ export function encounters({lib,renderer,load}){
    if(game.result){
     const failed=game.result==='败北'
     bar='<strong>'+(failed?'队伍倒下了':'坚持至第 '+game.round+' 回合 · 战斗结束')+'</strong>'+button(failed?'retry':'return',failed?'重试本场':'继续剧情')
-   }else if(acting||u.enemy)bar='<strong>'+notice+'</strong>'
+   }else if(acting||u.enemy||game.forced)bar='<strong>'+notice+'</strong>'
    else{
     const actions=[...u.bar.filter(Boolean),'guard'].map(k=>{
      const s=skills[k],cost=s.ap?s.ap+' AP':'按距离'
-     return button(k,skillIcon(s.id??k)+'<span>'+s.title+'<small>'+cost+'</small></span>',s.ap>u.ap||u.used.has(k)||u.cooldowns[k])
+     const denial=restriction(u,s),missing=incense(u,s)?.missing,locked=denial||missing||s.effect==='sword'&&!u.status.sword
+     return button(k,skillIcon(s.id??k)+'<span>'+s.title+'<small>'+(denial||missing?'不可用':locked?'需五灵归宗':cost)+'</small></span>',locked||s.ap>u.ap||u.used.has(k)||u.cooldowns[k])
     }).join('')
     bar='<img class="readerPic" src="'+lib.heads[u.model]+'"><strong>'+u.name+'<small>'+u.ap+' / 6 AP</small></strong>'+actions+
         button('book','招式 K')+button('end','结束回合')
@@ -140,7 +142,7 @@ export function encounters({lib,renderer,load}){
    hud.innerHTML='<header><strong>石沉溪洞　·　'+(game.mode===2579?'初遇魁召':'再战魁召')+'</strong><span>坚守　'+game.round+' / '+game.limit+' 回合</span></header>'+
     '<div class="caveOrder">'+order+'</div><div class="caveLabels">'+living().map(v=>
      '<button class="unitTag '+(v.enemy?'hostile':'friendly')+'" title="'+describe(v,game.units).join(' · ')+'" data-unit="'+v.id+'">'+v.name+'　'+v.hp+'<i style="--health:'+100*v.hp/v.max+'%"></i>'+
-     (v.enemy&&!states(v).length?'':'<small>'+(v.enemy?'':'法甲 '+v.ward+' ')+states(v).map(s=>labels[s.id]+s.remaining).join(' ')+'</small>')+'</button>').join('')+'</div>'+
+     (v.enemy&&!states(v).length&&!Object.keys(v.status).length?'':'<small>'+(v.enemy?'':'法甲 '+v.ward+' ')+states(v).map(s=>stateName(s)+s.remaining).concat(Object.entries(v.status).map(([k,n])=>(traits[k]??k)+n)).join(' ')+'</small>')+'</button>').join('')+'</div>'+
     '<div class="caveBar"><p id="caveHint">'+(acting?'':notice)+'</p><nav>'+bar+'</nav></div>'
    hud.querySelector('[data-action="'+selected+'"]')?.classList.add('chosen')
    for(const v of game.units){
@@ -162,6 +164,7 @@ export function encounters({lib,renderer,load}){
    draw()
    if(key==='move'){
     const moved=game.apply(key,p,target)
+    swordResponse(cast,game.events)
     a.play(a.main.asset.tracks.has('C03')?'C03':'Z02',true)
     a.transit=moved.departure
     for(const [i,q] of moved.path.slice(1).entries()){
@@ -188,9 +191,11 @@ export function encounters({lib,renderer,load}){
      }
     }
     const apply=()=>{
-     const result=game.apply(key,p,target)
+     const result=game.apply(key,p,target,{stagger:true})
      if(result.error)throw Error(result.error)
+     swordResponse(cast,game.events)
      draw()
+     if(result.nextHit)return ()=>{if(result.nextHit()){swordResponse(cast,game.events);draw()}}
     }
     const feedback=(places,index)=>{
      for(const v of places){
@@ -200,7 +205,7 @@ export function encounters({lib,renderer,load}){
      }
     }
     if(s.source||s.id){
-     await casting.fire(a,s,plan.p,plan.targets,run,rate,feedback,apply)
+     await casting.fire(a,s,plan.aim??plan.p,plan.targets,run,rate,feedback,apply,plan)
     }else{
      // Basic strikes carry ATK events on the attack clip itself. Guard has
      // no receiver. Never send a spell through the basic-action path.
@@ -237,7 +242,7 @@ export function encounters({lib,renderer,load}){
    if(key!=='end'&&!await perform(key,p,target))return
    acting=true
    if(key==='end'||!game.actor.hp||!game.actor.ap)game.end()
-   while(!game.result&&game.actor.enemy){
+   while(!game.result&&(game.actor.enemy||game.forced)){
     while(!game.result&&game.actor.hp&&game.actor.ap){
      const move=game.decide(),before=game.actor.ap
      if(!move||!await perform(move.key,move.p,move.target)||game.actor.ap>=before)break
@@ -268,7 +273,7 @@ export function encounters({lib,renderer,load}){
    const s=skills[selected]
    const changes=field.preview(s,plan)
    aim.position.set(p.x,floor(p.x,p.z)+.12,p.z);aim.visible=true
-   if(!plan.error&&s.radius&&plan.region?.length)aim.visible=false
+   if(!plan.error&&(s.radius||s.shape)&&plan.region?.length)aim.visible=false
    aim.scale.setScalar(s.radius||.5)
    aim.material.color.set(plan.error?0xe0644c:0xf6d185)
    const immune=target?.enemy&&selected==='hit'
@@ -276,8 +281,14 @@ export function encounters({lib,renderer,load}){
    if(!plan.error){
     for(const v of plan.targets??[]){
      markers[v.id].material.color.set(s.type==='heal'?0x86ffc0:v.enemy?0xffbc54:0xff6757)
-     if(immune)info.push('敌人吸收物理伤害')
-     else if(s.type==='heal')info.push(v.name+' 恢复 '+Math.min(plan.damage,v.max-v.hp))
+     const note=linkedSummary(plan.linked?.[v.id]??[])
+     if(note)info.push(v.name+' '+note)
+     if(plan.hunting?.[v.id])info.push('猎兽 +'+plan.hunting[v.id])
+     if(s.effect==='sleep')info.push(v.name+' '+(plan.sleep[v.id]||'入眠'))
+     const d=plan.defenses?.[v.id]
+     if(d?.guard)info.push(v.name+' '+(d.guard==='absorb'?'吸收 +'+d.absorb:'免疫'))
+     else if(immune)info.push('敌人吸收物理伤害')
+     else if(s.type==='heal')info.push(v.name+' 恢复 '+Math.min(plan.hits[v.id]??plan.damage,v.max-v.hp))
      else if(plan.damage){
       const n=plan.hits[v.id]??plan.damage,blocked=Math.min(n,s.type==='phy'?v.armor:v.ward)
       info.push(v.name+(blocked?' 破甲 '+blocked:'')+' −'+Math.min(v.hp,n-blocked))

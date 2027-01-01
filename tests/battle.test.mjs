@@ -224,13 +224,13 @@ test('arrows ignite only connected fuel, distant pools stay intact',()=>{
 })
 test('single target lightning carries through linked water to friends, ice isolates them',()=>{
  const b=new Battle({chapter:true}),u=b.actor,v=b.units[1],ally=b.units[2]
- for(let i=0;i<2;i++)assert.ok(changeRank(u,2,1))
- assert.ok(study(b,u,'5015').equipped)
+ for(let i=0;i<3;i++)assert.ok(changeRank(u,2,1))
+ assert.ok(study(b,u,'5017').equipped)
  Object.assign(ally,{x:5.5,z:0})
  for(let x=3.5;x<=5.5;x+=.5)b.surface.set(cell(x,0),S.water)
- assert.ok(b.plan('5015',v,v).targets.includes(ally))
+ assert.ok(b.plan('5017',v,v).targets.includes(ally))
  b.paint('ice',[cell(4.5,0)])
- const hit=b.apply('5015',v,v)
+ const hit=b.apply('5017',v,v)
  assert.ok(!hit.targets.includes(ally))
  assert.equal(b.kind(v),S.charge);assert.equal(b.kind(ally),S.water)
 })

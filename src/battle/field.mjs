@@ -72,19 +72,34 @@ export function fieldProps(game,scene){
  const N=800,flames=new T.BufferGeometry(),ps=new T.BufferAttribute(new Float32Array(N*3),3),seeds=new T.BufferAttribute(new Float32Array(N),1)
  flames.setAttribute('position',ps);flames.setAttribute('seed',seeds)
  const sparks=new T.Points(flames,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0},pixels:{value:1}},
-  vertexShader:`attribute float seed;uniform float time,pixels;varying float age;
+  vertexShader:`attribute float seed;uniform float time,pixels;varying float age,flame,phase;
   void main(){
+   flame=gl_VertexID%3==1?1.:0.;
+   phase=seed*71.+time*6.;
    age=fract(seed*73.+time*(.91+.42*seed));
    vec3 p=position+vec3(sin(seed*72.+time*5.+age*4.)*.13+age*age*.19,.11+age*(.55+seed*.69),cos(seed*28.)*.19);
+   p.y=mix(p.y,position.y+.24+.34*age,flame);
    vec4 view=modelViewMatrix*vec4(p,1.);
    gl_Position=projectionMatrix*view;
-   gl_PointSize=clamp(pixels*(.09+.37*(1.-age))/-view.z,1.,105.);
+   gl_PointSize=clamp(pixels*mix(.031+.096*(1.-age),.64+.45*seed,flame)/-view.z,1.,105.);
   }`,
-  fragmentShader:`varying float age;
+  fragmentShader:`varying float age,flame,phase;
   void main(){
    vec2 uv=gl_PointCoord-.5;
-   float a=1.-smoothstep(.02,.49,length(uv*vec2(1.3,.9)));
-   gl_FragColor=vec4(1.,.24+.66*a*(1.-age),.045+.19*a,a*(1.-age)*.91);
+   if(flame>.5){
+    float y=.5-uv.y;
+    float x=uv.x+.11*sin(phase+y*4.)*y+.064*sin(y*11.-phase*.7)*y;
+    float thin=abs(x)*(3.3+7.1*y);
+    float curl=.76+.19*sin(y*8.+phase+x*19.)+.12*sin(28.*x-phase);
+    float mask=(1.-smoothstep(.0,curl,thin))*smoothstep(0.,.23,y)*(1.-smoothstep(.29,.94,y));
+    vec3 hue=mix(vec3(1.,.15,.011),vec3(1.,.93,.30),mask);
+    gl_FragColor=vec4(hue,mask*sin(age*3.14159)*.57);
+    return;
+   }
+   // Small airborne cinders sit above the Astra fire volume.
+   float a=1.-smoothstep(.03,.46,length(uv*vec2(2.8,1.)));
+   float flicker=.68+.32*sin(age*23.);
+   gl_FragColor=vec4(1.,.31+.59*a*(1.-age),.042+.24*a,a*(1.-age)*flicker);
   }`}))
  sparks.renderOrder=3;sparks.frustumCulled=false;scene.add(sparks)
  function heat(){
@@ -94,7 +109,7 @@ export function fieldProps(game,scene){
    if(game.surface.kind[i]!==S.fire)continue
    const p=point(i)
    if(clusters.length<3&&clusters.every(q=>dist(q,p)>2))clusters.push(p)
-   for(let j=0;j<5&&n<N;j++,n++){
+   for(let j=0;j<3&&n<N;j++,n++){
     ps.setXYZ(n,p.x+Math.sin(n*13)*.16,floor(p.x,p.z)+.12,p.z+Math.sin(n*8)*.12)
     seeds.setX(n,(i*37+j*67)%113/113)
    }
@@ -107,12 +122,12 @@ export function fieldProps(game,scene){
  }
  function tick(t){
   sparks.material.uniforms.time.value=t;sparks.material.uniforms.pixels.value=innerHeight*devicePixelRatio*1.44
-  fireLights.forEach((l,i)=>l.intensity=4.8+.8*Math.sin(21*t+i)+.56*Math.cos(13*t))
+  fireLights.forEach((l,i)=>l.intensity=2.6+.55*Math.sin(21*t+i)+.31*Math.cos(13*t))
   cast.intensity*=.86
  }
  function preview(skill,plan){
   const changes=plan.changes?.filter(c=>c.from!==c.to)??[]
-  const footprint=new Set(skill.radius?plan.region:[])
+  const footprint=new Set(skill.radius||skill.shape?plan.region:[])
   for(const change of changes)footprint.add(change.i)
   show(footprint,skill.type!=='heal'&&skill.type!=='ground',changes)
   return changes

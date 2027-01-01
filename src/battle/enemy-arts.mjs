@@ -1,3 +1,4 @@
+import {palNames} from './affinities.mjs'
 import {monsters,arts} from './enemy-data.mjs'
 
 // IDs remain authoritative even for different phases using the same skin.
@@ -20,6 +21,13 @@ export function bindEnemy(u,id){
  const keys=artsFor(id)
  if(!u.enemy||u.model!==monsters[id].model)throw Error('怪物与模型不匹配 '+id)
  const special=keys[0]??'hit'
+ // Chapter rosters acquire their monster ID after construction. A form
+ // change keeps spent MP, and a restored save keeps its remaining MP.
+ const maxMp=monsters[id].mp
+ if(u.maxMp!==maxMp){
+  const spent=u.monsterId?Math.max(0,u.maxMp-u.mp):0
+  u.maxMp=maxMp;u.mp=Math.max(0,maxMp-spent)
+ }
  Object.assign(u,{monsterId:id,arts:keys,special,title:enemySkills[special]?.title??'近击'})
 }
 export function enemySlot(monsterId,x,z,options={}){
@@ -42,11 +50,11 @@ const tuned={
  5742:{power:16,radius:2.1,ground:'water',effect:'poison'},
  5744:{power:23,radius:2.6},5745:{power:22,radius:2.6,effect:'chill'},
  5830:{effect:'coldSword',cooldown:3},5831:{power:21,radius:2.7,effect:'dispel'},
- 5832:{power:23,ground:'water',effect:'drain'},5833:{power:25,radius:2.9},
- 5834:{power:26,radius:2.9},5837:{power:34},5839:{power:32,radius:12,cooldown:3},
+ 5832:{power:23,ground:'water',effect:'drain'},5833:{power:25,shape:'swords',radius:1.4,spacing:2.25},
+ 5834:{power:26,shape:'swords',radius:1.4,spacing:2.25},5837:{power:34},5839:{power:32,radius:12,cooldown:3},
  13041:{power:17,radius:1.1},13042:{ap:3,power:20},13043:{power:18,radius:2.5,ground:'wind'},
  13044:{power:15},13045:{ap:3,power:16},15086:{power:25,range:4},
- 15087:{ap:3,power:21,range:8},15100:{power:33}
+ 15087:{ap:3,power:21,range:8},15100:{power:33,range:9,shape:'sweep',angle:46}
 }
 const details={
  armor:'补充物甲',ward:'补充法甲',barrier:'补充双甲',might:'强化物理攻击',haste:'移动消耗减半',
@@ -66,20 +74,15 @@ function adapt(source,r){
   case 9116:
   case 9118:if(ally)effect='heal';else if([13007,13021].includes(source))effect='chill';break
   case 9117:
-   if([5808,5827].includes(source))effect='stun'
    if([15005,15032,15033,15036,15037,15054].includes(source))effect='shove'
-   if([15008,15046,15074].includes(source))effect='slow'
+   if([15008,15074].includes(source))effect='slow'
    break
   case 9000:
-   if(ally)effect=[15044,15049,5543,15076].includes(source)?'armor':
-    [15069,15080].includes(source)?'might':[5741,13034].includes(source)?'haste':
-    source===15095?'reflect':source===13036?'barrier':'ward'
-   else effect=[5565,5566,5568,5569,15029,15081].includes(source)?'seal':'stun'
+   effect='linked'
    break
   case 9106:effect='drain';break
   case 9136:
    if(source===5807)effect='drain'
-   else if(source===5809)effect='stun'
    else {effect='poison';ground='poison'}
    break
   case 9115:effect='summon';break
@@ -90,9 +93,12 @@ function adapt(source,r){
  const support=ally&&effect!=='heal'
  const s={...r,source,school,type,boss,effect,ground,ally,self,fx:[4,3,5,1,6,0][school],
   ap:group&&!boss?3:2,range:self?0:boss?12:physical&&source!==15077?group?5:2.5:10,
-  radius:group?2.2:0,power:support||effect==='stealGold'?0:ally?24:group?20:physical?25:22,
-  cooldown:group||support||['seal','stun'].includes(effect)?2:0,...tuned[source]}
+  radius:group?2.2:0,power:support||effect==='linked'||effect==='stealGold'?0:ally?24:group?20:physical?25:22,
+  cooldown:group||support||effect==='linked'?2:0,...tuned[source]}
  s.desc=[self?'自身':ally?group?'范围友方':'单体友方':group?'范围敌方':'单体敌方',details[s.effect]].filter(Boolean).join(' · ')
+ if(s.shape==='sweep')s.desc='正面 '+s.angle+'° 横斩，焚烧扇形内的地面'
+ if(s.shape==='swords')s.desc='横向三处落剑，重叠处只受一次伤害'
+ if(r.linked)s.desc+=' · '+r.linked.map(([id,p])=>palNames[id]+(p<1?' '+Math.round(p*100)+'%':'')).join('、')
  return s
 }
 export const enemySkills=Object.fromEntries(Object.entries(arts).filter(([,r])=>!r.disabled)
@@ -108,12 +114,28 @@ export function chooseArt(game,u,foes,skills,hazard,at){
  for(const [i,key] of [...keys,'hit'].entries()){
   const s=skills[key]
   if(s.ap>u.ap||u.used.has(key)||u.cooldowns[key])continue
-  const candidates=s.self?[u]:s.ally?friends:foes
-  for(const target of candidates){
-   const plan=game.plan(key,target,target)
+  const candidates=s.self?[u]:s.ally?friends:foes.slice()
+  if(s.shape||s.source===5744||s.source===5745){
+   // Facing bisectors matter for a slash, world-space midpoints for a cast.
+   for(let j=0;j<foes.length;j++)for(const b of foes.slice(j+1)){
+    const a=foes[j]
+    if(s.shape==='sweep'){
+     const unit=v=>Math.max(.01,Math.hypot(v.x-u.x,v.z-u.z))
+     const x=(a.x-u.x)/unit(a)+(b.x-u.x)/unit(b)
+     const z=(a.z-u.z)/unit(a)+(b.z-u.z)/unit(b)
+     if(Math.hypot(x,z)>.1)candidates.push({x:u.x+x,z:u.z+z})
+    }else candidates.push({x:(a.x+b.x)/2,z:(a.z+b.z)/2})
+   }
+  }
+  for(const p of candidates){
+   const target=p.id==null?undefined:p
+   const plan=game.plan(key,p,target)
    if(plan.error)continue
    let value=0
    for(const t of plan.targets){
+    for(const item of plan.linked[t.id]??[]){
+     if(!item.reason&&!plan.defenses[t.id]?.guard&&!t.status[item.key])value+=(s.power?1:s.ally?30:24)*item.chance
+    }
     if(s.ally){
      const missing=t.max-t.hp
      if(s.effect==='heal')value+=Math.min(missing,plan.damage)*(t.hp<t.max*.55?3:1.5)
@@ -141,11 +163,11 @@ export function chooseArt(game,u,foes,skills,hazard,at){
    }
    if(!value)continue
    if(u.status.coldSword&&s.effect==='drain')value+=40
-   for(const t of friends)if(plan.changes.some(c=>c.i===at(t)&&hazard(c.to)))value-=35
+   for(const t of friends)if(plan.changes.some(c=>c.i===at(t)&&hazard(c.to)))value-=t===u?50:35
    if(value<=0)continue
    const rank=((i-order)%keys.length+keys.length)%keys.length
    value=value/plan.cost+(key==='hit'?-5:rank===0?22:rank===1?8:0)
-   if(value>score){score=value;best={key,p:target,target}}
+   if(value>score){score=value;best={key,p,target}}
   }
  }
  return best

@@ -25,7 +25,7 @@ export function scenario(id,key,{ground='dry',ward=0,hero='101'}={}){
  const member=(model,x,z)=>[model,heroes[model],x,z,160,0,ward,'演武','hit']
  const roster=[member(hero,targetX,0),{monsterId:id,x:-targetX,z:0}]
  if(s.ally&&!s.self)roster.push({monsterId:id,x:-targetX,z:1.85})
- else if(s.radius&&!s.self)roster.push(member(hero==='103'?'105':'103',targetX-1.2,-.9))
+ else if((s.radius||s.shape)&&!s.self)roster.push(member(hero==='103'?'105':'103',targetX-1.2,-.9))
  const g=new Battle({growth:'journey',roster})
  g.stage=1;g.index=1;g.base.fill(1);g.floor=()=>.56;g.ford=()=>false
  for(const u of g.units){

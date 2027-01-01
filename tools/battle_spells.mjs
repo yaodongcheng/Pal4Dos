@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {hitTimes,clock} from '../src/atlas/stunts.mjs'
 import {soundEvents,soundTrack} from '../src/atlas/sound.mjs'
-import {entries} from '../src/battle/party.mjs'
+import {entries,register} from '../src/battle/party.mjs'
 import {enemySkills as skills,artKey,artsFor,m19Ids,caveIds} from '../src/battle/enemy-arts.mjs'
 import {monsters,arts} from '../src/battle/enemy-data.mjs'
 const base=fileURLToPath(new URL('../dist/',import.meta.url))
@@ -11,7 +11,8 @@ const read=p=>readFileSync(base+'atlas/'+p,'utf8').trim()
 const data=p=>JSON.parse(read(p).slice('window.atlasData(document.currentScript,'.length,-2))
 globalThis.window={ATLAS:JSON.parse(read('catalog.js').slice('window.ATLAS='.length,-1))}
 const {all,plan}=await import('../src/atlas/library.mjs')
-const pack={},plans={}
+const pack={},plans={},heroRules=Object.fromEntries(entries.map(e=>[e.key,{}]))
+register(heroRules)
 const cave=process.argv.includes('--cave')
 const audit=process.argv.includes('--all-enemies')
 const requested=audit?Object.keys(monsters).map(Number):process.argv.find(a=>a.startsWith('--enemies='))?.split('=')[1].split(',').map(Number)
@@ -77,6 +78,11 @@ for(const {id,model,skill,bindings} of [...players,...owners.values()]){
  }
  if(skill&&!cues.length&&!audit)console.warn('No original sound cue',model,id)
  const hits=hitTimes(stunt,c,layers)
+ const entry=entries.find(e=>e.id===Number(id))
+ if(entry){
+  const beats=heroRules[entry.key].beats
+  if(beats&&hits.length!==beats)throw Error('原版命中段数变化 '+id+' '+hits.length+'/'+beats)
+ }
  if(!hits.length||hits.some(t=>!Number.isFinite(t)||t<0))throw Error('Invalid hit time '+model+'/'+id)
  plans[requested?model+'/'+id:id]={clip:c.name,stunt,...(notes.length?{notes}:{}),layers:layers.map(({e,start,target,bind,stop})=>({e:{name:e.name,asset:e.asset,models:e.models,textures:e.textures,kinds:e.kinds,duration:e.duration},start,target,bind,stop})),hits,duration,cues}
  if(process.argv.includes('--inspect'))console.log(id,c.name,stunt.release,hits.slice(0,3),duration.toFixed(1),c.duration,layers.map(l=>l.e.name+(l.target?'*':'')).join(','),cues.length)

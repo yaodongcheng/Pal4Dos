@@ -145,7 +145,7 @@ def build_frontend():
     package=json.loads((engine/'package.json').read_text())
     if package['version']!='0.33.0': raise ValueError('Astra lock mismatch')
     shutil.copyfile(engine/package['exports']['./fx'],OUT/'fx.js')
-    for name in ('index.html','main.mjs','battle.mjs','aura.mjs','affinities.mjs','enemy-arts.mjs','enemy-data.mjs','art.mjs','casting.mjs','field.mjs','chapter.mjs','battle-save.mjs','frontend.mjs','actors.mjs','windows.mjs','hud.mjs','party.mjs','growth.mjs','progression.mjs'):
+    for name in ('index.html','main.mjs','battle.mjs','aura.mjs','impact.mjs','affinities.mjs','enemy-arts.mjs','enemy-data.mjs','art.mjs','casting.mjs','field.mjs','valley.mjs','chapter.mjs','battle-save.mjs','frontend.mjs','actors.mjs','windows.mjs','hud.mjs','party.mjs','growth.mjs','progression.mjs'):
         shutil.copyfile(ROOT/'src/battle'/name,OUT/name)
     party=OUT/'party.mjs'
     party.write_text(party.read_text(encoding='utf8').replace('../../docs/HERO-SKILLS.json','./HERO-SKILLS.json'),encoding='utf8')

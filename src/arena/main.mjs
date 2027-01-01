@@ -4,7 +4,9 @@ import {createCasting} from './casting.mjs'
 import {fieldProps} from './field.mjs'
 import {summit} from './summit.mjs'
 import {aura} from './aura.mjs'
-import {states,labels,has} from './affinities.mjs'
+import {states,stateName,linkedSummary,has} from './affinities.mjs'
+import {traits} from './party.mjs'
+const effectsOf=v=>states(v).map(e=>stateName(e)+' '+e.remaining).concat(Object.entries(v.status).map(([k,n])=>(traits[k]??k)+' '+n))
 import {skills,colors,land} from './battle.mjs'
 import {monsters} from './enemy-data.mjs'
 import {skillIcon as tile} from './art.mjs'
@@ -123,18 +125,18 @@ function summary(){
  span=Math.max(.1,track?.duration??actors[u.id].rig.asset.bake('Z03').duration,...marks)
  $('markers').innerHTML=marks.map(t=>'<i title="命中 '+t.toFixed(2)+' 秒" style="left:'+100*t/span+'%"></i>').join('')
  $('record').innerHTML=row('目标',v.name)+row('命中',marks.map(t=>t.toFixed(2)).join(' / ')+' 秒')+
-  '<span class="good">'+(plan.contacts.find(c=>c.id===v.id)?.changes.join('、')||land[g.kind(v)])+'</span>'
+  '<span class="good">'+[linkedSummary(plan.linked?.[v.id]??[]),plan.contacts.find(c=>c.id===v.id)?.changes.join('、')||land[g.kind(v)]].filter(Boolean).join(' · ')+'</span>'
 }
 function record(){
  const {game:g,target:v,caster:u}=current
  $('record').innerHTML=row('受招',v.name)+row('当前精',v.hp+' / '+v.max)+row('剩余 AP',u.ap)+
   '<b>'+g.events.map(e=>g.units[e.id].name+' '+e.msg).join(' · ')+'</b><br>'+
   (u.monsterId!==chosen.id?'换形至 '+u.monsterId+'<br>':'')+
-  land[g.kind(v)]+(states(v).length?' · '+states(v).map(e=>labels[e.id]+' '+e.remaining).join('、'):'')
+  [land[g.kind(v)],...effectsOf(v)].join(' · ')
 }
 function refreshLabels(){
  $('labels').innerHTML=actors.map(({unit:v})=>'<div><span class="name">'+v.name+'　'+v.hp+'<i style="--hp:'+100*v.hp/v.max+'%;--ward:'+100*v.ward/Math.max(1,v.capW)+'%"><em></em></i></span>'+
- (states(v).length?'<small>'+states(v).map(e=>labels[e.id]+' '+e.remaining).join('　')+'</small>':'')+'</div>').join('')
+ (effectsOf(v).length?'<small>'+effectsOf(v).join('　')+'</small>':'')+'</div>').join('')
 }
 function buttons(){
  const busy=playing||!current
@@ -253,7 +255,7 @@ async function play(){
   }
  }
  try{
-  if(s.source)await cast.fire(a,s,plan.p,plan.targets,run,speed,feedback,apply)
+  if(s.source)await cast.fire(a,s,plan.aim??plan.p,plan.targets,run,speed,feedback,apply,plan)
   else{
    a.play('Z03',false,speed)
    await run(span,(_,dt)=>{

@@ -61,7 +61,7 @@ try{
        const applied=game.apply(key,v,v)
        if(applied.error)throw Error(applied.error)
        commits++
-      })
+      },plan)
       if(!hits||commits!==1||caster.state||a.clip.name!=='Z01')throw Error('recovery')
       rows.push([m.id,s.source,hits])
      }catch(e){failures.push([m.id,key,e.message])}

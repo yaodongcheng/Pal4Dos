@@ -1,6 +1,7 @@
 import {skills,abilities} from './battle.mjs'
-import {states,has,describe,labels} from './affinities.mjs'
-import {traits} from './party.mjs'
+import {states,has,describe,stateName,stateHints} from './affinities.mjs'
+import {traits,boonIcons} from './party.mjs'
+import {skillIcon} from './art.mjs'
 import {drawBar} from './windows.mjs'
 export const $=id=>document.getElementById(id)
 const icons={
@@ -30,7 +31,7 @@ const bars=(u,large=false,after={})=>'<span class="bars">'+
 const stats=u=>u.name+' · 生命 '+u.hp+'/'+u.max+'　物甲 '+u.armor+'　法甲 '+u.ward+(u.stun?'　受控':'')
 export const skillText=k=>{
  const s=skills[k]
- return '<b>'+s.title+'　'+(s.ap?s.ap+' AP':'')+'</b>'+(s.power?s.power+({phy:' 物伤',mag:' 法伤',heal:' 治疗'})[s.type]:'')+(s.range?'　距离 '+s.range+' 米':'')+'<br>'+s.desc+(s.terrainText?'　'+s.terrainText:'')
+ return '<b>'+s.title+'　'+(s.ap?s.ap+' AP':'')+(s.mp?'　'+s.mp+' 神':'')+'</b>'+(s.power?s.power+({phy:' 物伤',mag:' 法伤',heal:' 治疗'})[s.type]:'')+(s.range?'　距离 '+s.range+' 米':'')+'<br>'+s.desc+(s.terrainText?'　'+s.terrainText:'')
 }
 // The chart is north-up. Its paper and relief are static, all pins use live world coordinates.
 function chart(game,actors,pan,paper){
@@ -127,9 +128,15 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
   const details=describe(u,game.units)
   states(u).forEach(({id,remaining},i)=>list.push([{
    burn:'fire',poison:'poison',wet:'water',chill:'ice',frozen:'ice',shock:'bolt',root:'earth'
-  }[id],labels[id]+' '+remaining,details[i]]))
+  }[id],stateName(states(u)[i])+' '+remaining,details[i]]))
   if(u.stun)list.push(['ice','受控'])
-  for(const [k,n] of Object.entries(u.status))list.push(['guard',(traits[k]??({seal:'封招',coldSword:'淬寒'}[k]??k))+' '+n])
+  for(const [k,n] of Object.entries(u.status)){
+   const note=stateHints[k]?' · '+stateHints[k]:k==='reflect'?(u.mirrorRound===game.round?' · 本轮已反弹':' · 首次物攻反弹 25%'):
+    k==='absorb'?' · 下一招法伤转精':k==='wall'?' · 抵挡一招物攻':k==='spellGuard'?' · 抵挡一招法术':
+    k==='sleep'?' · 直击惊醒':k==='rebirth'?' · 倒下恢复 30% 精':k==='block'?' · 下次物理直击减半':k==='sword'?
+    (u.swordRound===game.round?' · 本轮已反制':' · 可御剑反制'):''
+   list.push([boonIcons[k]??'guard',(traits[k]??k)+' '+n+' 回合'+note,null,n])
+  }
   if(k){
    const icon=['','water','fire','fire','ice','bolt','earth','wind','poison','earth'][k]
    const badge=list.find(([key])=>key===icon)
@@ -138,7 +145,8 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
    else list.push([icon,ground])
   }
   if(u.used.has('guard'))list.push(['guard','守势'])
-  return list.map(([icon,label,detail])=>'<span class="badge" style="--h:'+tints[icon]+'" title="'+(detail??label)+'">'+symbol(icon)+'<em>'+label+'</em></span>').join('')
+  return list.map(([icon,label,detail,n])=>'<span class="badge" style="--h:'+(tints[icon]??tints.guard)+'" title="'+(detail??label)+'">'+
+   (icons[icon]?symbol(icon):skillIcon(icon)+'<small>'+n+'</small>')+'<em>'+label+'</em></span>').join('')
  }
  function target(u,detail='',after){
   const box=$('target');box.hidden=!u
@@ -152,12 +160,12 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
   $('objective').textContent=game.objective
   $('ap').innerHTML=Array.from({length:6},(_,j)=>'<i class="'+(j<u.ap?'on':'')+'"></i>').join('')
   $('ap').title='剩余 '+u.ap+' / 6 AP'
-  $('turn').textContent=game.result||(u.enemy?(game.castingTitle||'敌方行动'):busy?'行动中':current==='move'?'我方回合':skills[current].title)
+  $('turn').textContent=game.result||(game.forced?(u.status.mad?'狂 · 强制攻击':'乱 · 失去控制'):u.enemy?(game.castingTitle||'敌方行动'):busy?'行动中':current==='move'?'我方回合':skills[current].title)
   $('hint').classList.toggle('enemy',u.enemy)
   const bag=$('veil')
   const inspected=bag.hidden?u:game.units[bag.dataset.inspect]??u
   $('meter').innerHTML=bars(inspected,bag.hidden)
-  $('meter').title=stats(inspected)
+  $('meter').title=stats(inspected)+' · 神 '+inspected.mp+'/'+inspected.maxMp
   $('last').textContent=game.log[0]
   document.body.classList.toggle('explore',game.explore)
   $('end').querySelector('span').textContent=game.explore?'发起战斗':'结束回合'
@@ -167,7 +175,7 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
    $('turn').textContent=current==='move'?u.name+' · '+(game.stage===-2?'同门相争':game.detached.has(u.id)?'单独行动':'队伍同行'):skills[current].title+' · 开战'
   }
   const sorted=[...game.order.slice(game.index),...game.order.slice(0,game.index)].filter(a=>a.hp)
-  $('order').innerHTML=sorted.map(a=>'<button data-id="'+a.id+'" title="'+[stats(a),...describe(a,game.units)].join(' · ')+'" class="portrait '+(has(a,'frozen')?'iced ':'')+(a.enemy?'enemy ':'')+(a===u?'active':'')+'">'+avatar(a)+bar('hp',a.hp,a.max)+(a===u?'<b>'+a.name+'</b>':'')+'</button>').join('')
+  $('order').innerHTML=sorted.map(a=>'<button data-id="'+a.id+'" title="'+[stats(a),...describe(a,game.units)].join(' · ')+'" class="portrait '+(has(a,'frozen')||a.status.sleep||a.status.bind?'iced ':'')+(a.enemy?'enemy ':'')+(a===u?'active':'')+'">'+avatar(a)+bar('hp',a.hp,a.max)+(a===u?'<b>'+a.name+'</b>':'')+'</button>').join('')
   const party=game.storyCast?game.storyCast.filter(a=>!a.unit.enemy).map(a=>game.units.find(b=>b.model===a.unit.model)):game.units.filter(a=>!a.enemy&&(!a.absent||game.sceneActors?.has(a.model)))
   $('party').innerHTML=party.map(a=>'<button title="'+stats(a)+'" data-id="'+a.id+'" class="hero '+(a===u?'active':'')+'" '+(game.storyCast||a.hp||skills[current]?.effect==='revive'?'':'disabled')+'>'+avatar(a)+bars(a.absent?{...a,hp:a.max}:a)+'<span class="buffs">'+badges(a)+'</span></button>').join('')
   for(const node of document.querySelectorAll('[data-id]')){
@@ -195,8 +203,8 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
    tag.className='tag '+(a.enemy?'enemy ':'')+(a===u?'active':'')
    tag.innerHTML='<b>'+(has(a,'frozen')?'❄ ':a.stun?'✦ ':'')+a.name+'</b>'+bars(a)
   }
-  drawBar(u,current,busy,portraits,select)
-  $('end').disabled=busy||u.enemy||!!game.result
+  drawBar(u,current,busy||game.forced,portraits,select)
+  $('end').disabled=busy||game.forced||u.enemy||!!game.result
  }
  return {render,tags,target,map:map.update,atlas:map.atlas,cost}
 }
