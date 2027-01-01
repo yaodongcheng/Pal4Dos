@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仙剑四 · 通用控件审阅</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:74px}body{margin:0;background:#101111;color:#e7e1d6;font:15px/1.6 "Microsoft YaHei",sans-serif;--gold:#d6b47d;--line:#39362f}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #49453d;background:#211f1c;padding:6px 14px;border-radius:4px;white-space:nowrap}button:hover,select:hover,button[aria-pressed=true]{color:#ffe0a5;border-color:#bd965d;background:#3b3021}button:focus-visible,select:focus-visible{outline:2px solid #e2bc72}header,nav,main{max-width:1560px;margin:auto}header{padding:28px 30px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}h1,h2,p{margin:0}h1,h2{font-family:SimSun,serif;letter-spacing:1px}h1{font-size:29px}h2{font-size:23px}p{color:#b1aaa0}header p{margin-top:6px;font-size:14px}#count{color:var(--gold);margin-left:auto}nav{display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:3;background:#101111f5;border-block:1px solid var(--line);padding:10px 30px;overflow:auto}nav button{background:none;border-color:transparent}select{margin-left:auto}section{padding:22px 30px 26px;background:#101111}section h2{display:flex;align-items:center;gap:14px;padding:5px 0 15px}section h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#756042,#28251f)}.index{font:17px Georgia;color:var(--gold);letter-spacing:2px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}article{background:#191918;border:1px solid #36332e;border-radius:5px;overflow:hidden}.open{white-space:normal;background:transparent;border:0;padding:0;display:block;width:100%;text-align:left;color:#efe9dd}.open:hover{background:#25221e}.caption{display:flex;gap:11px;align-items:center;padding:10px 14px}.caption b{font-size:16px;font-weight:500}.flag{font-size:12px;color:#a39e94;margin-left:auto}.flag[data-value=通过]{color:#8ad1ae}.flag[data-value=返工]{color:#ff9987}.pic{height:174px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#252525,#131414);border-block:1px solid #302f2b;padding:13px}.pic img{max-height:100%;max-width:100%;object-fit:contain}.sub{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#a8a299;font-size:12px;padding:7px 14px}.sub i{font-style:normal;color:#c4a879}#empty{text-align:center;padding:36px}dialog{width:min(1460px,97vw);background:#171716;color:inherit;max-height:95dvh;border:1px solid #766143;border-radius:7px;padding:20px;overscroll-behavior:contain}dialog::backdrop{background:#000c}body:has(dialog[open]){overflow:hidden}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}#close{margin-left:auto}#variants{margin:12px 0}#comparison{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}#comparison.paired{grid-template-columns:repeat(2,minmax(0,1fr))}figure{margin:0;min-width:0}figcaption{color:#bfb4a1;font-size:13px;margin-bottom:6px}.stage{height:clamp(228px,42vh,550px);display:flex;background:#0d0e0e;overflow:auto;border:1px solid var(--line)}.stage img{margin:auto;display:block;max-width:100%;max-height:100%;object-fit:contain;flex-shrink:0}.zoom .stage img{max-width:none;max-height:none}#detail{margin:13px 0;color:#ded0bb}.marks{border-top:1px solid var(--line);padding-top:12px}textarea{font:inherit;width:100%;background:#101110;color:#fff6e3;border:1px solid #48433b;padding:8px 12px;margin:11px 0 0;resize:vertical}#save{font-size:13px;color:#acaa9f}#zoom{margin-left:auto}[hidden]{display:none!important}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section,header,nav{padding-inline:15px}}
+@media(max-width:760px){.grid,#comparison.paired{grid-template-columns:minmax(0,1fr)}.stage{height:190px}dialog{padding:12px}h1{font-size:22px}h2{font-size:19px}header{gap:7px}#count{margin:0 auto 0 0}button,select{font-size:13px;padding:6px 10px}nav{gap:3px}#variants{gap:6px}.caption b{font-size:15px}}
+</style>
+<style>.whole{color:#ffe4ac;background:#76361f;border:1px solid #c28859;padding:6px 10px;border-radius:4px;text-decoration:none;white-space:nowrap;font-size:14px}.whole:hover{background:#92492a}</style>
+<header><div><h1>仙剑四　·　通用控件审阅</h1><p id="desc"></p></div><span id="count"></span><a class="whole" href="ui/full/index.html">整屏查看与标注</a><button id="export">导出审阅记录</button></header>
+<nav><button id="all">全部</button><select id="filter" aria-label="按审阅结果筛选"><option value="">所有进度</option><option>待审</option><option>返工</option><option>通过</option></select></nav>
+<main></main><p id="empty" hidden>当前分类下没有符合条件的控件。</p>
+<dialog><div class="row"><span class="index" id="num"></span><h2></h2><a class="whole" id="whole">全屏标注</a><button id="close">关闭　Esc</button></div>
+<div id="variants" class="row"></div><div id="comparison"></div><p id="detail"></p>
+<div class="row marks"><button data-mark="通过">通过</button><button data-mark="返工">返工</button><button data-mark="待审">待审</button><span id="save"></span><span style="flex:1"></span><button id="prev">← 上一项</button><button id="next">下一项 →</button></div>
+<textarea id="comment" rows="2" placeholder="写下要改的地方，备注保存在当前浏览器。完成后可导出审阅记录。" aria-label="返工备注"></textarea></dialog>
+<script>
+const {items,groups}=/*DATA*/
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),dialog=$('dialog'),key='pal4dos-controls-v1'
+let group=-1,current,zoom=0,variant=0,feedback={},subset=items
+try{feedback=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+const record=c=>feedback[c.title]||{mark:'待审',text:''}
+$('#desc').textContent=items.length+' 组控件　·　'+items.filter(c=>c.states.some(s=>s.ref)).length+' 组附参考图　·　点图看状态和细节，左右键换项'
+function el(tag,cls,text){const node=document.createElement(tag);node.className=cls;node.textContent=text||'';return node}
+function button(text,fn){const b=el('button','',text);b.onclick=fn;return b}
+function fill(c){
+ const r=record(c),label=$('#c'+c.id+' .flag')
+ label.textContent=(r.text?'✎　':'')+r.mark;label.dataset.value=r.mark
+}
+function filter(){
+ subset=items.filter(c=>(group<0||group===c.group)&&(!$('#filter').value||record(c).mark===$('#filter').value))
+ for(const c of items)$('#c'+c.id).hidden=!subset.includes(c)
+ all('section').forEach((s,i)=>s.hidden=!subset.some(c=>c.group===i))
+ all('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',group===i-1))
+ $('#empty').hidden=subset.length>0;count()
+}
+function count(){$('#count').textContent=['待审','通过','返工'].map(m=>m+' '+items.filter(c=>record(c).mark===m).length).join('　')}
+function scope(i){group=i;filter();scrollTo(0,0)}
+$('#filter').onchange=()=>scope(group);$('#all').onclick=()=>scope(-1)
+groups.forEach((name,i)=>{
+ $('nav').insertBefore(button(name,()=>scope(i)),$('#filter'))
+ const section=el('section'),heading=el('h2','',name),grid=el('div','grid')
+ heading.prepend(el('span','index',String.fromCharCode(65+i)))
+ section.append(heading,grid);$('main').append(section)
+ for(const c of items.filter(x=>x.group===i)){
+  const a=el('article'),open=button('',()=>show(c)),caption=el('div','caption'),pic=el('div','pic'),sub=el('div','sub')
+  a.id='c'+c.id;open.className='open'
+  caption.append(el('span','index',c.id),el('b','',c.title),el('span','flag'))
+  const s=c.states[0],im=new Image()
+  im.src=s.url;im.alt=c.title;im.style.width=s.w*(s.w<350?1.65:1.15)+'px'
+  pic.append(im)
+  sub.append(el('span','',c.states.filter(s=>!s.ref).map(s=>s.label).join('　/　')),el('i','',c.states.some(s=>s.ref)?'查看对照　↗':'放大　↗'))
+  open.append(caption,pic,sub);a.append(open);grid.append(a);fill(c)
+ }
+})
+function compare(){
+ const states=current.states.filter(s=>!s.ref),ref=current.states.find(s=>s.ref),box=$('#comparison')
+ $('#variants').replaceChildren()
+ states.forEach((s,i)=>{const b=button(s.label,()=>{variant=i;compare()});b.setAttribute('aria-pressed',i===variant);$('#variants').append(b)})
+ const z=button(['适应窗口','原尺寸 1×','放大 2×'][zoom],()=>{zoom=(zoom+1)%3;compare()})
+ z.id='zoom';z.title='切换适应窗口、原尺寸和两倍放大';$('#variants').append(z)
+ box.className=(ref?'paired ':'')+(zoom?'zoom':'');box.replaceChildren()
+ for(const s of [ref,states[variant]].filter(Boolean)){
+  const figure=el('figure'),stage=el('div','stage'),im=new Image()
+  im.src=s.url;im.alt=s.label;im.style.width=(zoom||2)*s.w+'px';im.style.height=zoom?s.h*zoom+'px':'auto'
+  stage.append(im);stage.tabIndex=0
+  figure.append(el('figcaption','',(s.ref?'参考　·　神界原罪 2':'项目　·　'+s.label)+'　　 '+s.w+' × '+s.h),stage);box.append(figure)
+ }
+}
+function mark(){all('[data-mark]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mark===record(current).mark))}
+function save(m){
+ feedback[current.title]={mark:m||record(current).mark,text:$('#comment').value}
+ try{localStorage.setItem(key,JSON.stringify(feedback));$('#save').textContent='已存于本机'}catch{$('#save').textContent='请导出记录以保留修改'}
+ fill(current);count();mark()
+}
+function show(c){
+ $('#whole').href='ui/full/index.html#'+c.page
+ current=c;variant=0;zoom=0
+ $('#num').textContent=c.id+' / '+items.length;$('dialog h2').textContent=c.title
+ $('#detail').textContent=c.note;$('#save').textContent='';$('#comment').value=record(c).text
+ compare();mark()
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0;history.replaceState(null,'','#c'+c.id)
+}
+function step(n){const i=subset.indexOf(current);if(subset.length)show(subset[(i+n+subset.length)%subset.length])}
+function dismiss(){dialog.close();filter();if(location.hash)history.replaceState(null,'',location.href.split('#')[0])}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').onclick=dismiss
+dialog.oncancel=e=>{e.preventDefault();dismiss()}
+document.onkeydown=e=>{if(!dialog.open||e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}}
+all('[data-mark]').forEach(b=>b.onclick=()=>save(b.dataset.mark));$('#comment').oninput=()=>save()
+$('#export').onclick=()=>{
+ const a=el('a'),data=items.map(c=>[c.id,c.title,record(c).mark,record(c).text.replaceAll('\n',' ')].join('　'))
+ a.href=URL.createObjectURL(new Blob(['\ufeff仙剑四 · 通用控件审阅\n'+data.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='仙剑四-控件审阅.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+filter()
+const linked=items.find(c=>'#c'+c.id===location.hash)
+if(linked)show(linked)
+</script></html>

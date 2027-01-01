@@ -26,7 +26,7 @@ function equip(c){
  $('.nameplate').textContent=role+'　·　'+(tab===1?'三十级':'十级')
  all('[data-do^="tab/"]').forEach((b,i)=>{b.classList.toggle('lit',i===tab);link(b,sid(i,h));b.title=tabs[i]})
  $('.tabHeader').textContent=tabs[tab]+['','　·　余 6 点','　·　仙灵点 5','　·　专属','　·　本回合'][tab]
- $('.equipment').innerHTML='<img alt="装备模型" style="top:60px"><p>♥　精　　　 '+r[0]+' / '+r[0]+'<br>●　气　　　 30 / 100<br>◈　神　　　 '+r[1]+' / '+r[1]+'</p>'
+ $('.equipment').innerHTML='<img alt="装备模型" style="top:60px"><p><span>精<b>'+r[0]+' / '+r[0]+'</b></span><span>气<b>30 / 100</b></span><span>神<b>'+r[1]+' / '+r[1]+'</b></span></p>'
  const m=$('.equipment img'),drag=$('[data-do=illustration]')
  function spin(){m.src=ART.models[h][yaw[h]]}
  spin()
@@ -46,7 +46,7 @@ function equip(c){
  const arts=DB.skills.filter(s=>s[0]===role).map(s=>row(s[2],s[1]===5500?'被动':s[3].split(' · ')[0],'skill'+s[1],look(s[1]))).join('')+'<p>点招式查看等级、武器与施放条件。</p>'+row('全部快捷方式','查看 ›','manual')
  const st=row('定力','60 / 60','ledger')+row('借机攻击','可用','threat')+row('地面','浅水','land')+row('湿身','离水后 1 回合','control0')+row('伤势','查看 ›','ledger')+'<br>'+row('五灵克制','查看 ›','elements')+row('控制与解除','查看 ›','control1')+row('反应与反制','查看 ›','control10')
  $('.parchment').innerHTML=[attrs,tree,spirit,arts,st][tab]
- if(tab===1){$('.equipment p').innerHTML='◇　感悟点　　 6 / 6<br>◇　一阶　　　 1 点<br>◇　二阶 / 三阶　2 / 3 点'}
+ if(tab===1){$('.equipment p').innerHTML='<span>感悟点<b>6 / 6</b></span><span>一阶<b>1 点</b></span><span>二阶 / 三阶<b>2 / 3 点</b></span>'}
  all('.socket').forEach(b=>link(b,'gear'))
  all('[data-go="bag"]').forEach(b=>link(b,sid(2,h)))
  library(c,h)
@@ -68,14 +68,12 @@ function library(c,h){
  const stock=[5000,5006,5012,5018,5024].filter(k=>!known.has(k)&&!(missing&&k===5000))
  if(id==='picked')stock.push(5001,5019)
  if(!stock.includes(focus)&&!missing&&!learnt)stock.unshift(focus)
- function counts(){all('.bags .bagGrid').forEach(g=>g.previousElementSibling.querySelector('small').textContent=(21+g.querySelectorAll('[data-book]').length)+' 件　▾')}
 
  const clear=()=>all('.bookMenu,#tooltip').forEach(b=>b.remove())
  function feedback(text){$('#notice')?.remove();$('#desk').insertAdjacentHTML('beforeend','<div id="notice">'+text+'</div>')}
  let points=rest
  const detail=k=>spellStudy(k,known,points,DB.raw)
  function sync(){
-  counts()
   if(c.tab!==2)return
   $('.tabHeader').textContent='五灵　·　仙灵点 '+points
   const vals=all('.parchment div b')
@@ -112,7 +110,6 @@ function library(c,h){
    const who=document.createElement('small');who.textContent=names[h];menu.firstElementChild.append(who)
    all('.bags .bagGrid').forEach((dest,i)=>{if(dest!==b.parentElement)option('交给'+names[i],()=>{
     const source=b.parentElement;source.append(document.createElement('i'));dest.querySelector(':scope > i')?.replaceWith(b)
-    counts()
    })})
    option('取消',()=>{})
    if(reason()){menu.style.height='266px';menu.insertAdjacentHTML('beforeend','<div class="learnBlock">'+reason()+'</div>')}
@@ -132,11 +129,12 @@ function library(c,h){
 }
 function chest(){
  const loot=[5001,5019].map(k=>'<button title="'+sk(k)[2]+'技能书" data-go="picked"><span class="tome">'+look(k)+'</span></button>').join('')
- wrap('<div id="desk" style="transform:translate(-50%,-50%)">'+box('sheet satchel',409,236,636,602)+box('lootGrid',582,356,286,229,loot+'<i></i>'.repeat(18))+'<button class="plainSeal" data-go="picked" style="left:549px;top:672px;width:354px;height:48px">全部拾取　·　云天河</button></div>','x')
+ wrap('<div id="desk" style="transform:translate(-50%,-50%)">'+box('sheet satchel',409,236,636,602)+box('lootGrid',582,356,286,229,loot+'<i></i>'.repeat(18))+'<button class="plainSeal" title="全部拾取 · 云天河" data-go="picked" style="left:661px;top:311px;width:128px;height:39px">全部拾取</button></div>','x')
 }
 function book(){
  wrap(TPL.book,'k')
  all('.glyph,.empty,.gifts,.memoryCount,.resetSeal,.passive').forEach(b=>b.remove())
+ all('.note')[0].classList.remove('memoryCost')
  all('.note')[0].textContent='点选招式查看消耗与适用条件'
  all('.note')[1].textContent='快捷栏　第一页　·　移除不失传'
  all('.sectionTitle')[1].textContent='快捷方式'

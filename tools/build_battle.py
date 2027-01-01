@@ -1,8 +1,9 @@
 """Build local P03 from the provided loose models, never from a stale preview."""
 from pathlib import Path
 import xml.etree.ElementTree as ET
-import json, shutil, struct, sys
+import json, shutil, struct, sys, subprocess, os
 import numpy as np
+from dialogue_ui import dialogue_sheet
 from pal4_glb import export_actor_glb
 from pal4_rw import parse_actor_dff
 
@@ -45,7 +46,7 @@ VARIANTS = ['237','485Z','486Z','487Z','101T02','101T03','101T04','101T06']
 CLIPS = {'C01','C02','C03','Z01','Z02','Z03','Z04','Z05','Z07','Z12','Z14','T01','T02','T03','T04','T05','T06','X01','X02','X03','X04'}
 
 def interface_frames():
-    """Decode the local comparison frames for windows_review.mjs, outside the game."""
+    """Read local UI footage for journal surfaces and review comparisons."""
     import cv2
     path=ROOT/'input/神界原罪2系统复刻/神界原罪2UI展示.mp4'
     video=cv2.VideoCapture(str(path))
@@ -118,6 +119,36 @@ def weapon(model, outdir=None, texture=None):
     shutil.copyfile(folder/((texture or model)+'.png'),outdir/(model+'.png'))
     return draws
 
+def build_frontend():
+    from build_preview import publish_texture
+    from standalone import LOADING_IDS
+    gallery=ROOT/'input/仙剑四壁纸'
+    for page in (*LOADING_IDS,977):
+        if not (gallery/f'{page}.jpg').is_file():
+            raise FileNotFoundError(f'Missing {gallery}/{page}.jpg (https://youxi.zol.com.cn/desk/{page}.html)')
+    publish_texture(ROOT/'input/scene-original/world/q06/Q06Q/rukougao.dds',OUT/'q06-gate.png')
+    # This sprite sheet is local to the supplied reference set.
+    ps=shutil.which('pwsh') or 'powershell.exe'
+    source=ROOT/'tools/menu-atlas.ps1'
+    # Windows PowerShell 5 expects a BOM on Chinese script files.
+    target=OUT/'menu-atlas.png'
+    subprocess.run([ps,'-NoProfile','-NonInteractive','-Command',
+        '& ([scriptblock]::Create([IO.File]::ReadAllText($env:PAL_MENU_CODE))) -Source $env:PAL_MENU_INPUT -Output $env:PAL_MENU_OUTPUT'],
+        env={**os.environ,'PAL_MENU_INPUT':str(ROOT/'input/神界原罪2系统复刻/通用界面'),
+             'PAL_MENU_CODE':str(source),'PAL_MENU_OUTPUT':str(target)},check=True)
+    for page in LOADING_IDS:
+        shutil.copyfile(gallery/f'{page}.jpg',OUT/f'loading-{page}.jpg')
+    (OUT/'loading.mjs').write_text('export default '+json.dumps(LOADING_IDS)+'\n',encoding='utf8')
+    for name in ('qionghua.png','frozen.png'):
+        shutil.copyfile(ROOT/'assets/battle'/name,OUT/name)
+    for name in ('index.html','main.mjs','chapter.mjs','frontend.mjs','actors.mjs','windows.mjs','hud.mjs','party.mjs','growth.mjs','progression.mjs'):
+        shutil.copyfile(ROOT/'src/battle'/name,OUT/name)
+    party=OUT/'party.mjs'
+    party.write_text(party.read_text(encoding='utf8').replace('../../docs/HERO-SKILLS.json','./HERO-SKILLS.json'),encoding='utf8')
+    if not all((OUT/name).is_file() for name in ('codex.png','journal.png')): interface_frames()
+    (OUT/'battle.css').write_text(dialogue_sheet()+'\n'.join((ROOT/'src/battle'/name).read_text(encoding='utf8')
+        for name in ('battle.css','windows.css','frontend.css')),encoding='utf8')
+
 def build():
     OUT.mkdir(parents=True,exist_ok=True)
     deps=ROOT/'node_modules'
@@ -135,10 +166,7 @@ def build():
         shutil.copyfile(deps/'three'/f,dest)
     for f in (ROOT/'src/battle').iterdir():
         if f.is_file(): shutil.copyfile(f,OUT/f.name)
-    (OUT/'battle.css').write_text('\n'.join((ROOT/'src/battle'/name).read_text(encoding='utf8')
-        for name in ('battle.css','windows.css')),encoding='utf8')
-    party=OUT/'party.mjs'
-    party.write_text(party.read_text(encoding='utf8').replace('../../docs/HERO-SKILLS.json','./HERO-SKILLS.json'),encoding='utf8')
+    build_frontend()
     shutil.copyfile(ROOT/'docs/HERO-SKILLS.json',OUT/'HERO-SKILLS.json')
     for sheet in ('techniques.png','spells.png','emblems.png','silk.png','commands.png','river.png','items.png',
                   'walnut.png','paper.png','clasp.png','compass.png','silver.png','vitals.svg','target.svg',
@@ -175,5 +203,9 @@ def build():
 if __name__=='__main__':
     if sys.argv[1:]==['--review-frames']:
         interface_frames()
+    elif sys.argv[1:]==['--frontend']:
+        build_frontend()
+        from standalone import pack
+        pack(OUT)
     else:
         build()

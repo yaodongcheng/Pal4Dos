@@ -1,0 +1,300 @@
+{
+  "date": "2027-01-01",
+  "scope": "通用 UI 整体评阅通过。图像摘要用于定位版本，不代表逐图投票。",
+  "plates": [
+    {
+      "id": "P01",
+      "group": "P01",
+      "title": "战斗全景",
+      "sha256": "2fb712d646b733843f95c0282c41bdaa84a5b01cf71b51ac1ad3e2052785af72"
+    },
+    {
+      "id": "P02",
+      "group": "P01",
+      "title": "移动路径与行动预估",
+      "sha256": "4601b912bab9e1f6d8052fc271e4e52e57f2d8d1800c46c53c7168a852adba3c"
+    },
+    {
+      "id": "P03",
+      "group": "P01",
+      "title": "消耗品快捷栏",
+      "sha256": "91a92e4c73cd8309150dea6bb9d5e99a57c094db0a21ff984f4e44909f403203"
+    },
+    {
+      "id": "P04",
+      "group": "P01",
+      "title": "招式悬停提示",
+      "sha256": "5ab232f9a58bc0c4b4c81a78d46926c3014003743a182c3eae29730394fa4ba3"
+    },
+    {
+      "id": "P05",
+      "group": "P05",
+      "title": "瞄准与伤害预览",
+      "sha256": "3ec85c65b7c6821a99fee879e7109ae3806a1311f1b50e322507c121a86fa32a"
+    },
+    {
+      "id": "P06",
+      "group": "P06",
+      "title": "角色检查",
+      "sha256": "4aba66c73f225b52bd275a726b3c2ff39ea1810513a058923f4e28177fa148ae"
+    },
+    {
+      "id": "P07",
+      "group": "P06",
+      "title": "场景右键操作",
+      "sha256": "9ce7787206a022ea234bc04a0d4f906963c8488f00aad4ee2b992463724a1260"
+    },
+    {
+      "id": "P10",
+      "group": "P10",
+      "title": "属性、装备与背包",
+      "sha256": "e640177b01bda4b3a54a8aea084a0402a6a363ef20e25bfd155163f29ea52f83"
+    },
+    {
+      "id": "P11",
+      "group": "P10",
+      "title": "五灵与队伍背包",
+      "sha256": "12c9a2b833b6a971ae9dd27be1dcd4dd79cdcae77174fd1807010107898220f0"
+    },
+    {
+      "id": "P12",
+      "group": "P10",
+      "title": "特技与分类",
+      "sha256": "8bf0e499d386327f52a172a7afbe5385022df242314df0b286dc5d3c12c34c78"
+    },
+    {
+      "id": "P13",
+      "group": "P10",
+      "title": "感悟试算",
+      "sha256": "a7fa69c61a21f33446e12fbc8ed96af20f7955b0de6033cbb5f161b43577234a"
+    },
+    {
+      "id": "P14",
+      "group": "P10",
+      "title": "本场状态",
+      "sha256": "c69b91995f86453f3012b88fc3e2a7ed5f47efa4a0bae288c03907201c46513c"
+    },
+    {
+      "id": "P15",
+      "group": "P10",
+      "title": "全身立绘",
+      "sha256": "6f47a5105d7d87085a365b7e4c41731cadf0f05228dce63cfc3676655f859f3d"
+    },
+    {
+      "id": "P16",
+      "group": "P10",
+      "title": "只看个人背包",
+      "sha256": "5a37e9cc9be3a29fb056c88a2c31cdd942c99f5ad8f2cbeb5386b47e0d4ded98"
+    },
+    {
+      "id": "P17",
+      "group": "P10",
+      "title": "物品栏收起",
+      "sha256": "4a77148233910a795333d4cecf403abb6a2894014402f4f1c60a25be77ba299b"
+    },
+    {
+      "id": "P18",
+      "group": "P10",
+      "title": "分包折叠",
+      "sha256": "6091eacf7106b8341a81867aaa65a62f4e5d9f75be158ef13d274dd15b88a463"
+    },
+    {
+      "id": "P20",
+      "group": "P20",
+      "title": "五灵加点与技能书",
+      "sha256": "3c100ab3f7d2e5bf486d4bf6ab0e264846340ae22d497b798c72cb69b1bbd11e"
+    },
+    {
+      "id": "P21",
+      "group": "P20",
+      "title": "悬停与学习条件",
+      "sha256": "517c6807038a10029b63ee0d6f91360efc90f3b8ca7a580800d8426182346c6e"
+    },
+    {
+      "id": "P22",
+      "group": "P20",
+      "title": "战斗中禁用学习",
+      "sha256": "7b8544fb2adb43cee2f433c0a180f23a08f4dae93a4664d635e87f4ee7fbf400"
+    },
+    {
+      "id": "P23",
+      "group": "P20",
+      "title": "分类筛选",
+      "sha256": "55cc89bab9458ab9d67706b43c24bfeaf2f48a28c14a01667a2184bc778b69db"
+    },
+    {
+      "id": "P24",
+      "group": "P20",
+      "title": "读书后",
+      "sha256": "c59fe42d674d65baad23e2c9bb9cb2e9a38b965c2db432165cfa555d91747e3e"
+    },
+    {
+      "id": "P25",
+      "group": "P25",
+      "title": "容器与拾取",
+      "sha256": "d882527821c1464d0bb097669b76967f97d9df38c5af60278ced76d7300bb2b2"
+    },
+    {
+      "id": "P26",
+      "group": "P25",
+      "title": "拆分与数量滑杆",
+      "sha256": "9e3086b680d6e5119c1647061fe9ad35db7634565358e2d4604d9e526c75d3b8"
+    },
+    {
+      "id": "P30",
+      "group": "P30",
+      "title": "招式管理",
+      "sha256": "910d73e58def58055e376446c61c77a075d55fcad89d0b86382aa5b15761f372"
+    },
+    {
+      "id": "P31",
+      "group": "P30",
+      "title": "单系筛选",
+      "sha256": "368c0085a0d62cfd87cbe38f8e780116d361218ac2b4544772c377584e6ef7e2"
+    },
+    {
+      "id": "P32",
+      "group": "P30",
+      "title": "技能书叠加工坊",
+      "sha256": "bf7974e2123014eead96ba295c66d526e6eb35ff86b62ce23746ea6f65733461"
+    },
+    {
+      "id": "P33",
+      "group": "P33",
+      "title": "工坊与合成",
+      "sha256": "a2b0af13cfcdf32622cc0bfcc0d9cf684bcbba2268883faf7cc824f193a71bf7"
+    },
+    {
+      "id": "P34",
+      "group": "P33",
+      "title": "配方清单",
+      "sha256": "c9eeb844235cdb0f00c65a64669a812463cbd6e8a57467ecf9ba5c18554ae71d"
+    },
+    {
+      "id": "P35",
+      "group": "P33",
+      "title": "装备镶嵌",
+      "sha256": "52fe75ee8f59b7a9a80dd0d55b4d9c6d7f66b384dfd24dae1551d5c6c9c4db4f"
+    },
+    {
+      "id": "P36",
+      "group": "P36",
+      "title": "区域地图",
+      "sha256": "c40809cee831739cfc14f2e3b4303f02969de06bac11dcce6bcfc2b231e3fae0"
+    },
+    {
+      "id": "P37",
+      "group": "P37",
+      "title": "日志与教学",
+      "sha256": "c28d3717bda28d4dbd4be1d900026e3b863afbe5ea1d1388847a5d0426f931b9"
+    },
+    {
+      "id": "P38",
+      "group": "P37",
+      "title": "教学分页",
+      "sha256": "fcbf9f74cce02b7413106c01dfcc31748c700449d3a74e1fa14122312fa933c8"
+    },
+    {
+      "id": "P39",
+      "group": "P37",
+      "title": "对话记录入口",
+      "sha256": "5a9ac2d6b8684837afd5c5d5df99da28b42c005a94dbf83b9b5ce582b504ab04"
+    },
+    {
+      "id": "P40",
+      "group": "P40",
+      "title": "剧情对白",
+      "sha256": "fc6fb6d12722d569d90d2e7e7e12ec7d06c384a41e3c4761015a6e12ecbcb919"
+    },
+    {
+      "id": "P41",
+      "group": "P40",
+      "title": "历史回看",
+      "sha256": "6f24458674930f8e17837c89e8830dc54ae044498079d0fa7774fee42762aab7"
+    },
+    {
+      "id": "P42",
+      "group": "P40",
+      "title": "单行继续",
+      "sha256": "e3edf573dff95acbcfc14ffd5b104bed5f5ae9742d9622bee5db5c5249bbb5fe"
+    },
+    {
+      "id": "P43",
+      "group": "P43",
+      "title": "系统设置",
+      "sha256": "3a5970eaea61b51b1bb5085bbfb506f411f7f7f5baf9643e6e86baa66fba3b1c"
+    },
+    {
+      "id": "P44",
+      "group": "P43",
+      "title": "战报",
+      "sha256": "deea23e188d7b9ff53ce4a0edf9a13484b741ba1ff6feea584e20e28bd64cfae"
+    },
+    {
+      "id": "P45",
+      "group": "P45",
+      "title": "标题与主菜单",
+      "sha256": "83b286a8f90225bc630d1b8b095caf2b79af59e36fc32cec1b327cd7b66a818d"
+    },
+    {
+      "id": "P48",
+      "group": "P45",
+      "title": "故事模式",
+      "sha256": "265bea2bca743c0aa12999c9da383cc9498e2e0d83f274805f0f284c46205caf"
+    },
+    {
+      "id": "P46",
+      "group": "P45",
+      "title": "章节选择",
+      "sha256": "93f4db3b3121ca32c22ca07a3676d9e09899e432ea3b8109cc026ffea2172e6d"
+    },
+    {
+      "id": "P47",
+      "group": "P45",
+      "title": "游戏讯息",
+      "sha256": "6b8ac02e3ff8d5cefe6e298524cbadb5972b6ad6e8cf1fd83961019a032d9823"
+    },
+    {
+      "id": "P49",
+      "group": "P49",
+      "title": "暂停菜单",
+      "sha256": "bf7a804ab2d25684c8dd5708de9d3f94229e70632da8b7b968b1655641136bda"
+    },
+    {
+      "id": "P50",
+      "group": "P49",
+      "title": "确认返回主菜单",
+      "sha256": "d105f09896de9766a2968e5f6c73ea093f328c37b3d8fae3d254c1cd95518a4b"
+    },
+    {
+      "id": "P51",
+      "group": "P51",
+      "title": "战斗存读档",
+      "sha256": "57f2064fafe0eec22044bbc837b4d453957235e0bb08e62f0ad8739d855b6473"
+    },
+    {
+      "id": "P52",
+      "group": "P51",
+      "title": "载入游戏",
+      "sha256": "6d4d51438970d1769142c564d50730521f2bec10372f52bb213267e61e40b393"
+    },
+    {
+      "id": "P53",
+      "group": "P51",
+      "title": "新存档命名",
+      "sha256": "3fc36d82de8f1e117050953f4537efa33b576aa3054489a6b633f7029aa950d0"
+    },
+    {
+      "id": "P54",
+      "group": "P51",
+      "title": "空存档",
+      "sha256": "83ad5b0df5ae555386229c9ced93435de941619fa6992e839df2e09d189d0809"
+    },
+    {
+      "id": "P55",
+      "group": "P55",
+      "title": "加载画面",
+      "sha256": "f50708a5ff50493d80a3eeaafdbea7425367bbcb3798849d2f327389c34f1054"
+    }
+  ]
+}

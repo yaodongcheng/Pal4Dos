@@ -1,0 +1,81 @@
+import {chromium} from '../.local/browser-test/node_modules/playwright-core/index.mjs'
+import {fileURLToPath} from 'node:url'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',timeout:150000,args:['--disable-gpu-compositing','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+try{
+ const p=await browser.newPage({viewport:{width:1920,height:1080},offline:true})
+ p.setDefaultTimeout(45000)
+ const errors=[]
+ p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+ const key=k=>p.keyboard.press(k), click=s=>p.locator(s).first().click(), act=k=>click('[data-do="'+k+'"]')
+ const snap=async (id,stay=false)=>{
+  if(!stay)await p.mouse.move(1670,850)
+  await p.waitForTimeout(330)
+  const path=fileURLToPath(new URL('../.local/'+(id.startsWith('+')?'ui/review/battle-'+id.slice(1):'dos/'+id)+'.jpg',import.meta.url))
+  await p.screenshot({path,quality:95})
+  console.log(id)
+ }
+ const load=async query=>{
+  await p.goto(new URL('../../dist/Pal4Dos.html'+query,import.meta.url).href,{timeout:240000})
+  await p.waitForFunction(()=>window.battleView,null,{timeout:180000})
+ }
+ if(!process.argv.includes('--windows')){
+  await load('')
+  await click('#playStory');await click('#BtnNewGame')
+  await p.waitForSelector('#forward')
+  assert.equal(await p.locator('#historyTalk').count(),0)
+  const cam=p.locator('#camMode')
+  assert.equal(await p.locator('.talkTools #camMode + #playTalk').count(),1)
+  assert.ok(await p.locator('#talkInventory').evaluate(el=>getComputedStyle(el).backgroundImage.startsWith('url("data:image/png')))
+  await snap('+response')
+  await cam.click()
+  assert.equal(await cam.innerText(),'俯视镜头')
+  await cam.click()
+  assert.equal(await cam.innerText(),'仙剑镜头')
+  for(let i=0;i<3;i++){await click('#forward');await p.waitForTimeout(260)}
+  const wheel=deltaY=>p.locator('.lineBox').dispatchEvent('wheel',{deltaY,bubbles:true,cancelable:true})
+  await wheel(-120);await p.waitForSelector('#linesRead');await snap('+transcript')
+  await wheel(1200);await wheel(1200);await p.waitForSelector('#transcript',{state:'hidden'})
+ }
+ await load('?battle')
+ if(!process.argv.includes('--preserve-journal')){
+ await key('l');await snap('log')
+ await act('shelve');await act('deferred')
+ assert.equal(await p.locator('[data-do="jump/0"]').count(),0)
+ await act('deferred');await act('jump/0');await act('shelve')
+ await act('archive/1');assert.equal(await p.locator('.chapter p').count(),0);await act('archive/0')
+ await act('read/h');await act('jump/1');await snap('tutorial')
+ await act('read/d');await snap('+diary')
+ await key('Escape')
+ }
+ await key('i')
+ const ice=p.locator('[data-book="ice"]').first()
+ await ice.click({button:'right'});await snap('+disabled',true)
+ assert.ok(await p.locator('[data-do=learn]').isDisabled())
+ assert.equal(await p.locator('[data-do^="spirit/"]:enabled').count(),0)
+ await key('Escape')
+ await p.evaluate(()=>{battleView.game.explore=true})
+ await act('who/1');await act('tab/2')
+ assert.equal(await p.locator('[data-do^="spirit/"]').count(),10)
+ const points=()=>p.evaluate(()=>battleView.game.units[2].spirit)
+ for(let i=0;i<4;i++)await act('spirit/0/1')
+ await act('spirit/0/-1')
+ assert.equal(await points(),7)
+ assert.deepEqual(await p.locator('.elementRow b').allTextContents(),['3','0','0','0','0'])
+ await snap('five-schools')
+ await ice.hover();await snap('book-tip',true)
+ await ice.click({button:'right'})
+ await act('spirit/0/1');assert.equal(await points(),6)
+ await act('spirit/0/-1')
+ await p.mouse.move(1800,100)
+ await snap('book-menu',true)
+ assert.match(await p.locator('.bookMenu button').first().innerText(),/学习技能.*韩菱纱/s)
+ assert.match(await p.locator('.parchment').innerText(),/另付仙灵点\s*2 点/)
+ await act('learn');assert.equal(await points(),5)
+ assert.equal(await ice.count(),0)
+ assert.ok(await p.locator('[data-do="spirit/0/-1"]').isDisabled())
+ await snap('book-read')
+ await key('Escape');await p.evaluate(()=>{battleView.game.explore=false})
+ await key('j');await p.waitForSelector('#forward');await snap('talk')
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

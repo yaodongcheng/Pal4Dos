@@ -261,7 +261,7 @@ def title(out):
         (out/('title-'+name+'.png')).write_bytes((base/'uiWorld/zjm'/(name+'.png')).read_bytes())
     return layout
 
-def build_map(code,out,source=None,native=None,aliases=None):
+def build_map(code,out,source=None,native=None,aliases=None,*,diffuse_only=False):
     if source is not None:
         # New story maps name their exact original BSP; no ordering or
         # single-character map-code assumption is made here.
@@ -290,7 +290,7 @@ def build_map(code,out,source=None,native=None,aliases=None):
     for g in mesh['materials']:
         name=g['texture']
         if not name:continue
-        a=groups.setdefault(name+'@'+g['lightmap'],dict(tex=texture(name),lm=texture(g['lightmap']),p=[],uv=[],uv1=[],idx=[],rgb=[]))
+        a=groups.setdefault(name+'@'+g['lightmap'],dict(tex=texture(name),lm='' if diffuse_only else texture(g['lightmap']),p=[],uv=[],uv1=[],idx=[],rgb=[]))
         offset=len(a['p'])//3
         for dest,src in [('p','positions'),('uv','uvs'),('uv1','uv1s')]:
             a[dest].extend(np.ravel(g[src]).round(6).tolist())

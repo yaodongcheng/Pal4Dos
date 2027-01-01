@@ -25,7 +25,7 @@ const enter=async i=>{
 try{
  await p.goto(new URL('../dist/Pal4Dos.html',import.meta.url).href,{timeout:120000})
  await wait(()=>window.battleView,120000)
- await click('#BtnNewGame')
+ await click('#playStory');await click("#BtnNewGame")
  assert.match(await p.locator('#forward').innerText(),/慕容紫英.*可恨/)
  assert.ok(await p.locator('.talkTools').evaluate(el=>el.getBoundingClientRect().left>el.parentElement.getBoundingClientRect().left&&
   [...el.children].every(b=>b.offsetHeight<38)))

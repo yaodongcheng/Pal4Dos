@@ -1,6 +1,8 @@
 # Local original-game data and extracted research inputs. These are never
 # distributable: keep source archives and decoded original members out of Git.
 /input/
+# Local sprite packed from the supplied dialogue screenshot.
+/assets/battle/dialogue-inventory.png
 /dist/
 /node_modules/
 /OpenPAL4/

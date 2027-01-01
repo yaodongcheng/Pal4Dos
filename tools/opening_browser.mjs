@@ -23,6 +23,7 @@ const settle=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>request
 async function enterFromM19(){
  await p.goto(new URL('../dist/Pal4Dos.html',import.meta.url).href,{timeout:120000})
  await wait(()=>window.battleView,null,120000)
+ await p.click('#playStory',{timeout:90000})
  await p.waitForSelector('#BtnOpening',{timeout:60000})
  assert.equal(await p.locator('#BtnOpening').innerText(),'青鸾峰 · 新游戏开场')
  await shot('m19-title-with-opening-entry')
@@ -102,7 +103,7 @@ try{
  s=await state();assert.equal(s.view.playing,true);assert.equal(s.view.to,'N01/MC003/003')
  await advanceTo('40005')
  s=await state();assert.equal(s.view.playing,true)
- await click('#historyTalk');await wait(()=>!document.querySelector('#transcript').hidden)
+ await p.locator('.lineBox').dispatchEvent('wheel',{deltaY:-120,bubbles:true,cancelable:true});await wait(()=>!document.querySelector('#transcript').hidden)
  assert.equal(await p.locator('#linesRead p').count(),5)
  assert.ok((await p.locator('#linesRead p').last().innerText()).includes('山猪叫太凶'))
  await shot('history')

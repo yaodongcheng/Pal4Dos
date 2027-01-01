@@ -11,25 +11,42 @@
   <linearGradient id="jade" x2=".6" y2="1">
    <stop stop-color="#ddfff2"/><stop offset=".45" stop-color="#68d5c6"/><stop offset=".55" stop-color="#2a8c79"/><stop offset="1" stop-color="#184836"/>
   </linearGradient>
+  <linearGradient id="lip" x2="0" y2="1">
+   <stop stop-color="#947e6e"/><stop offset=".32" stop-color="#5f4d43"/><stop offset=".52" stop-color="#857466"/><stop offset="1" stop-color="#392926"/>
+  </linearGradient>
+  <linearGradient id="shield">
+   <stop stop-color="#58463f"/><stop offset=".43" stop-color="#42352f"/><stop offset=".49" stop-color="#796253"/>
+   <stop offset=".54" stop-color="#302623"/><stop offset="1" stop-color="#1c1716"/>
+  </linearGradient>
+  <linearGradient id="inset" x2="0" y2="1">
+   <stop stop-color="#020101"/><stop offset=".43" stop-color="#0b0808"/><stop offset="1" stop-color="#1b1413"/>
+  </linearGradient>
   <g id="rail">
-   <path fill="url(#bronze)" stroke="#100d0c" d="M5 68V33Q5 8 34 5L39 1Q37 10 60 10H246L253 7H268V68Z"/>
-   <path fill="url(#shadow)" d="M14 67V39Q14 15 39 15H245L256 26H268V70H0Z"/>
-   <path stroke="#181111" fill="#735d4e" d="M55 8H144V12H55ZM146 8H235L239 12H146Z"/>
-   <path fill="none" stroke="#d6bda0" d="M57 9H143M147 9H234M6 32Q7 12 31 8"/>
-   <path fill="none" stroke="#8b7258" d="M7 42Q4 21 18 17Q29 13 26 22Q23 28 19 24Q18 21 23 21M14 20Q31 17 32 10"/>
-   <path d="M8 45L14 52L8 59L2 52Z" fill="#39291e" stroke="#846d58"/>
-   <path d="M8 48L11 52L8 56L5 52Z" fill="url(#jade)"/>
-   <path d="M41 27L48 18H240L248 27Z" fill="#070606" stroke="#635044"/>
-   <path fill="none" stroke="#755c48" d="M32 18Q18 28 22 44Q23 52 31 53H214L220 58H268"/>
+   <path d="M0 69V53L6 51V29Q6 9 35 4Q33 14 43 8L55 11H252L261 17H269V69Z" fill="url(#shadow)" stroke="#0d0908"/>
+   <path d="M6 51V28Q6 11 35 4L29 14Q16 17 15 30V51Z" fill="url(#bronze)" stroke="#211914" stroke-width=".8"/>
+   <path d="M7 25Q10 10 34 5M8 25Q13 16 28 14L34 6" fill="none" stroke="#af9480" stroke-width=".75"/>
+   <path d="M15 51V30Q17 14 35 14H246L261 29H269V51Z" fill="url(#inset)"/>
+   <path d="M29 14L35 4Q33 14 43 8Q45 11 55 11V14Z" fill="url(#lip)"/>
+   <path d="M35 11H42M46 12H53" stroke="#a38a76" stroke-width=".7"/>
+   <path d="M57 10.5H130.5V14.5H57ZM133 10.5H239V14.5H133Z" stroke="#110c0c" fill="url(#lip)"/>
+   <path d="M58 12H129M134 12H238" stroke="#b19b8b" stroke-width=".6"/>
+   <path d="M54 30L61 23H245L252 30Z" stroke="#060303" stroke-width="2.4" fill="#161112"/>
+   <path d="M54 30H252L245 23" stroke="#51403b" stroke-width=".8" fill="none"/>
+   <path d="M15 51H6L3 54M0 69H268" fill="none" stroke="#4e3b33"/>
+   <path d="M0 69H43V72H0ZM46 69H266V72H46Z" fill="url(#lip)" stroke="#170f0c"/>
   </g>
  </defs>
  <use href="#rail"/><use href="#rail" transform="translate(536 0) scale(-1 1)"/>
- <path d="M244 12L251 6H285L292 12L278 27H258Z" fill="url(#bronze)" stroke="#120b0b"/>
- <path d="M259 13L268 7L277 13L268 25Z" stroke="#957754" fill="#17100e"/>
- <path d="M263 14L268 10L273 14L268 21Z" fill="url(#jade)"/>
- <path d="M29 39L38 29H498L507 39L498 49H38Z" fill="#0d0709" stroke="#785955"/>
- <path d="M30 60L35 54H501L506 60L501 66H35Z" fill="#090707" stroke="#4a372d"/>
- <path d="M32 60H254L259 57M504 60H282L277 57" fill="none" stroke="#453329"/>
- <path d="M260 60L268 52L276 60L268 68Z" fill="url(#jade)" stroke="#0d332e"/>
- <path d="M264 60L268 56L272 60L268 64Z" fill="#b6fbef"/>
+ <path d="M240 14L248 7H288L296 14H291L280 30H256L245 14Z" fill="#241b19" stroke="#0c0807"/>
+ <path d="M248 7.5H288M258 29.5H278" stroke="#493831" stroke-width=".8"/>
+ <path d="M261 11L268 9 275 11V20Q275 23 268 27Q261 23 261 20Z" fill="url(#shield)" stroke="#0d0908" stroke-width="1.6"/>
+ <path d="M262.5 13V20Q262.5 22 268 25.5Q273.5 22 273.5 20V13M264 11.5L268 10 272 11.5" stroke="#927764" stroke-width=".65" fill="none"/>
+ <path d="M31 41L39 33H497L505 41L497 49H39Z" stroke="#392b29" stroke-width="1.2" fill="#190911"/>
+ <path d="M33 41L39 34H497L503 41" fill="none" stroke="#64504a" stroke-width=".7"/>
+ <path d="M33 59L38 54H498L503 59L498 64H38Z" fill="#040303" stroke="#392923" stroke-width=".75"/>
+ <path d="M259 60L268 51L277 60L268 69Z" fill="#030909"/>
+ <path d="M260.5 60L268 52.5L275.5 60L268 67.5Z" fill="url(#jade)"/>
+ <path d="M268 53V60H261Z" fill="#99fae7"/>
+ <path d="M268 60H275L268 67Z" fill="#40c0ac" opacity=".58"/>
+ <path d="M265 59L268 54V59Z" fill="#f6fffa"/>
 </svg>

@@ -245,7 +245,7 @@ function resetExploreCamera(){
 }
 function labelCam(){
  const el=$('camMode'),el2=$('exploreCam')
- if(el)el.textContent=overhead?'俯':'仙'
+ if(el){el.textContent=overhead?'俯视镜头':'仙剑镜头';el.title='切换镜头 (C)'}
  if(el2)el2.textContent=overhead?'俯视 · C':'仙剑 · C'
 }
 
@@ -330,7 +330,6 @@ function drawDialogue(){
  $('replayVoice').disabled=!cue.voiceFile
  $('replayVoice').title=cue.voiceFile?'重播语音 (V)':'原版此句无录音'
  $('talkInventory').disabled=true
- $('historyTalk').disabled=current===0
  const face=$('speechFace');face.replaceChildren()
  if(cue.portrait?.name){
   const key=cue.portrait.name
@@ -342,13 +341,13 @@ function drawDialogue(){
   }
  }
  $('speechFace').title=row[1]
- $('historyTalk').setAttribute('aria-expanded','false');$('transcript').hidden=true
+ $('transcript').hidden=true
  // Last portrait state can be a different side; retain the original flag for comparison.
  $('sceneTalk').dataset.portraitLeft=String(cue.portrait?.left??true)
 }
 function showLog(open){
  const history=$('transcript'),log=$('linesRead')
- history.hidden=!open;$('historyTalk').setAttribute('aria-expanded',String(open))
+ history.hidden=!open
  if(!open)return
  log.replaceChildren()
  for(const [id,who,text] of data.rows.slice(0,current+1)){
@@ -725,10 +724,10 @@ function buildDialogueDom(){
   <div class="inlay left"></div><div class="inlay right"></div>
   <div class="lineText"><div class="speaker" id="speechFace"></div><p aria-live="polite"><b id="speechName"></b><span id="speechText"></span></p></div>
   <div class="answer"><div class="speaker reply" hidden></div><button id="forward"></button></div>
-  <button id="talkInventory" title="背包（开场未接入）" aria-label="背包" disabled><span>Ⅰ</span></button>
+  <button id="talkInventory" title="背包（开场未接入）" aria-label="背包" disabled></button>
   <button id="replayVoice" title="重播语音 (V)" aria-label="重播语音">♪</button>
-  <nav><button id="prior" title="上一句 (←)" aria-label="上一句">◂</button><button id="camMode" aria-label="切换镜头"></button></nav>
-  <div class="talkTools"><button id="historyTalk" aria-expanded="false" aria-controls="transcript">记录</button><button id="playTalk">自动</button><button id="omit" title="跳过本段 (Esc)">跳过本段  ››</button></div>
+  <nav><button id="prior" title="上一句 (←)" aria-label="上一句">◂</button></nav>
+  <div class="talkTools"><button id="camMode" aria-label="切换镜头"></button><button id="playTalk">自动</button><button id="omit" title="跳过本段 (Esc)">跳过本段  ››</button></div>
   <div id="transcript" hidden><div class="logHead">对话记录<button id="latest">返回当前 ↓</button></div><div id="linesRead" tabindex="0"></div></div>
  </div>`
  $('forward').onclick=advance
@@ -736,7 +735,6 @@ function buildDialogueDom(){
  $('omit').onclick=skipStory
  $('replayVoice').onclick=()=>{const cue=currentCue();if(!cue?.voice)return;speak(cue.voice);startedAt=performance.now();scheduleAuto()}
  $('camMode').onclick=toggleCamera
- $('historyTalk').onclick=()=>showLog($('transcript').hidden)
  $('latest').onclick=()=>showLog(false)
  $('playTalk').onclick=()=>{autoplay=!autoplay;scheduleAuto()}
  speech.querySelector('.lineText').onclick=advance

@@ -154,7 +154,7 @@ export async function library(progress,dataFile='battle-data.json'){
    }
    weapons.forEach((w,i)=>{w.matrix.fromArray(out,(n+i)*16);w.matrixWorldNeedsUpdate=true})
   }
-  return {asset,root,pose,write,weapons,byName,bones}
+  return {asset,root,pose,write,weapons,byName,bones,ankles:feet.map(({i})=>bones[i])}
  }
  return {instantiate,finish,heads,illustrations,prop:key=>gear[key].clone()}
 }
@@ -209,6 +209,16 @@ export class Actor{
    this.onMark?.(mark)
   }
   if(!this.loop&&time===clip.duration)this.freeze=true
+ }
+ // Some attack clips displace both feet relative to the navigation origin.
+ footprint(point){
+  const [a,b]=this.rig.ankles
+  if(!a||!b){point.copy(this.group.position);return .56}
+  a.getWorldPosition(point)
+  const p=b.getWorldPosition(this.otherFoot??=new V())
+  const radius=Math.hypot(point.x-p.x,point.z-p.z)*.5+.32
+  point.lerp(p,.5)
+  return Math.max(.54,radius)
  }
  joint(name){
   const b=this.rig.byName.get(name)

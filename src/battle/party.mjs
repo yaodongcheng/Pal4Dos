@@ -64,7 +64,22 @@ const byKey=new Map(texts.map(t=>[t.key,t]))
 const sourceById=Object.fromEntries(entries.filter(e=>e.kind==='Magic').map(e=>[e.id,{...e.source,name:e.name}]))
 export function studyDetails(u,key){
  const ids=new Set(u.known.map(k=>byKey.get(k)?.id).filter(Boolean))
- return spellStudy(byKey.get(key).id,ids,u.spirit,sourceById)
+ const t=byKey.get(key),reserved=u.reservedSpirit??[0,0,0,0,0]
+ const result=spellStudy(t.id,ids,u.spirit+reserved[t.school],sourceById)
+ const credit=Math.min(result.price,reserved[t.school])
+ return {...result,reserved,credit,due:result.price-credit,allocated:result.spent.map((n,i)=>n+reserved[i])}
+}
+// A point belongs to the selected hero and school. Only unspent points can be
+// reassigned. Book prerequisites continue to require actually learned spells.
+export function assignSpirit(game,u,school,delta){
+ if(!game.explore||game.result||!game.units.includes(u)||!u?.studyByBook||u.enemy||!u.hp||
+    !Number.isInteger(school)||school<0||school>=5||![1,-1].includes(delta))return false
+ const {reserved,allocated}=studyDetails(u,texts[0].key)
+ if(delta>0?u.spirit<1||allocated[school]>=36:reserved[school]<1)return false
+ u.reservedSpirit=reserved.slice()
+ u.reservedSpirit[school]+=delta
+ u.spirit-=delta
+ return true
 }
 export const initialPoints=3,maxRank=3
 export function changeRank(u,i,delta){
@@ -78,13 +93,13 @@ export function changeRank(u,i,delta){
 export const bookId=key=>'book:'+key
 export const bookKey=id=>id?.startsWith('book:')?id.slice(5):null
 export function studyError(game,u,key){
- if(game.growth==='qionghua'&&!game.explore)return '战斗中无法学习'
+ if(u?.studyByBook&&!game.explore)return '战斗中无法学习'
  const t=byKey.get(key)
  if(!t||!game.units.includes(u)||!u.ranks||u.enemy)return '无法修习'
  if(game.result||!u.hp)return '当前无法修习'
  if(u.known.includes(key))return '已学会'
  if(!Number.isSafeInteger(game.books[key])||game.books[key]<1)return '仙术书已用完'
- if(game.growth==='qionghua')return studyDetails(u,key).missing.join(' · ')
+ if(u.studyByBook)return studyDetails(u,key).missing.join(' · ')
  if(u.ranks[t.school]<t.rank)return '需要'+schools[t.school]+'灵 '+t.rank+' 阶'
  return ''
 }
@@ -95,7 +110,11 @@ export function study(game,u,key,owner,copy){
  const from=owner??game.units.find(v=>!v.enemy&&v.bag.some(s=>s.key===id&&s.n>0))
  const stack=copy??from?.bag.find(s=>s.key===id)
  if(!from||from.enemy||!game.units.includes(from)||!from.bag.includes(stack)||stack?.key!==id||!Number.isSafeInteger(stack.n)||stack.n<1)return {error:'书册已移动'}
- if(game.growth==='qionghua')u.spirit-=sourceById[byKey.get(key).id].points
+ if(u.studyByBook){
+  const {due,credit}=studyDetails(u,key)
+  u.spirit-=due
+  if(credit)u.reservedSpirit[byKey.get(key).school]-=credit
+ }
  if(!--stack.n)from.bag.splice(from.bag.indexOf(stack),1)
  u.known.push(key)
  const equipped=remember(u,key)

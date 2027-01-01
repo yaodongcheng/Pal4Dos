@@ -38,7 +38,7 @@ try{
  await book('ice').click({button:'right'})
  await action('send/0')
  await action('who/1')
- await action('tab/1')
+ await action('tab/2')
  await book('ice').click({button:'right'})
  await action('learn')
  assert.deepEqual(await inventory(),[0,10,5,true])

@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仙剑四 · 通用界面对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1780px;padding:20px;background:#131110;color:#eee5d8;font:15px/1.6 'Microsoft YaHei',sans-serif}
+h1{margin:0;font:28px KaiTi,serif;color:#efdfc7}
+nav,header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+nav{margin:18px 0 8px}
+button,a{background:#211e1c;border:1px solid #57483c;color:#d2c4b5;text-decoration:none;font:inherit;padding:4px 14px;cursor:pointer}
+[aria-pressed=true],button:hover,a:hover{background:#3b3028;color:#fff1de;border-color:#b99974}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{min-width:0;margin:0}
+figcaption{padding:10px 0;color:#cbbeac}
+.crop{position:relative;overflow:hidden;outline:1px solid #584b40;background:#080706}
+img{position:absolute;display:block;max-width:none}
+p{color:#d4caba;margin:8px 0}
+#err{color:#ffbf95}
+@media(max-width:900px){section{grid-template-columns:1fr}}
+</style>
+<header><h1>仙剑四　·　通用界面对照</h1><div><a href="../.local/GROWTH.html">成长校准</a> <a href="../.local/V1-UI.html">界面图册</a></div></header>
+<nav></nav><p id="note"></p>
+<section>
+<figure><figcaption>参考　·　神界原罪 2</figcaption><div class="crop"><img alt="本地参考图"></div></figure>
+<figure><figcaption>项目　·　仙剑四战斗实机</figcaption><div class="crop"><img alt="浏览器运行截图"></div></figure>
+</section>
+<p id="err"></p>
+<script>
+const views=[
+ ['人物窗','属性加点','inventory',0,0,676,1013,'看标题、姓名、页签、属性底纸与装备栏。实机用琼华样板数值。'],
+ ['物品栏','属性加点','inventory',1244,0,676,600,'对照纹饰范围、筛选按钮、背包分组与物品格。'],
+ ['技能书','技能管理','skills',283,0,1354,1013,'对照上下木纹、折页阴影、图标边框和技能分类。'],
+ ['标题与页签','属性加点','inventory',0,144,676,180,'对照姓名栏、五枚页签和分组标题的字号与层级。'],
+ ['技能图标','技能管理','skills',395,287,555,314,'同坐标查看图标大小、间距、色边和纸面字色。'],
+ ['快捷栏','属性加点','inventory',0,1006,810,74,'对照格位内沿、键位、轮廓和小字号。'],
+ ['全屏','属性加点','inventory',0,0,1920,1080,'两侧均采用 1920 × 1080 画面，人物、物品数量与环境不同。'],
+ ['总金钱与窗口按钮','属性加点','inventory',1576,0,344,64,'放大检查金钱标签、金币、数字基线以及收起和关闭按钮的金属内框。'],
+ ['分包右侧','属性加点','inventory',1576,184,344,52,'右图显示全队共享余额。当前没有负重数据，砝码旁留空值。'],
+ ['装备数值','属性加点','inventory',338,823,331,135,'装备下方三行按实机数据展示，琼华战斗第三行是记忆槽。'],
+ ['背包血条','属性加点','inventory',684,934,552,92,'开人物或物品栏时，底部条对应查看中的队员。关闭后恢复行动者和数值。'],
+ ['技能书书脊','技能管理','skills',283,0,1354,254,'检查左右木板、居中换人、流派筛选和双栏标题。右侧保留人物姓名。'],
+ ['底栏按钮','下方技能栏说明','hud',0,1006,360,74,'按原尺寸检查系统按钮是否可辨认。按键按本项目现有功能排列。'],
+ ['对白区','对话框','talk',283,680,1354,400,'查看发言头像、回复区和边栏。没有队友接话时只显示继续，右下保留回看、自动和跳过。'],
+ ['技能书侧栏','技能管理','skills',0,0,214,333,'开技能书时检查队员头像的位置、暗化与边框。状态数量与队伍构成以实际战斗为准。'],
+ ['角色标签','角色标签','labels',0,224,342,660,'核对标签的红色标题条、说明和分隔线。当前展示队伍身份与已有专属招式。'],
+ ['查看容器','查看容器','sack',366,30,722,826,'对照拾取按钮、物品网格、关闭按钮。左侧为木箱，项目现有的容器为行囊。']
+]
+const nav=document.querySelector('nav')
+function show(i){
+ const [name,ref,img,x,y,w,h,note]=views[i]||views[0]
+ document.querySelector('#note').textContent=note
+ document.querySelector('#err').textContent=''
+ for(const [j,b] of [...nav.children].entries())b.setAttribute('aria-pressed',j===i)
+ for(const [j,el] of [...document.images].entries()){
+  el.parentElement.style.aspectRatio=w+'/'+h
+  el.style.cssText='width:'+192000/w+'%;left:'+(-x*100/w)+'%;top:'+(-y*100/h)+'%'
+  el.onerror=()=>document.querySelector('#err').textContent='缺少本机截图，请检查 input 参考图和 docs/.local/dos 实机截图。'
+  el.src=j?'../.local/dos/'+img+'.jpg':'../../input/神界原罪2系统复刻/神界原罪2'+ref+'.png'
+ }
+}
+views.forEach(([title],i)=>{
+ const b=document.createElement('button');b.textContent=title;b.onclick=()=>location.hash=String(i);nav.append(b)
+})
+window.onhashchange=()=>show(Number(location.hash.slice(1))||0)
+window.onhashchange()
+</script></html>

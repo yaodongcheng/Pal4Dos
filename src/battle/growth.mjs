@@ -12,7 +12,11 @@ export function setupGrowth(game,mode){
  game.rewardIds=new Set()
  const party=game.units.filter(u=>!u.enemy)
  game.growth=mode
- for(const u of party)u.studyByBook=mode==='qionghua'
+ for(const u of party){
+  u.studyByBook=mode==='qionghua'
+  // A JSON round trip must preserve the hero shape before the first allocation.
+  u.reservedSpirit??=[0,0,0,0,0]
+ }
  // Books live only in bag stacks. Keep the party-wide counts as a read-only view.
  game.books={}
  for(const {key} of texts)Object.defineProperty(game.books,key,{enumerable:true,get(){
@@ -36,10 +40,10 @@ export function grant(game,id,{heroes=[],books=[]}){
   stock[e.key]=count(stock[e.key]+count(n))
   if(n)incoming.set(e.key,(incoming.get(e.key)||0)+n)
  }
- for(const {model,attributes=0,spirit=0,stunts=[]} of heroes){
+ for(const {model,attributes=0,spirit=0,spiritFloor=0,stunts=[]} of heroes){
   const u=game.units.find(v=>!v.enemy&&v.model===model)
   if(!u||jobs.has(u))throw Error('角色不存在或重复 '+model)
-  const next={points:count(u.points+count(attributes)),spirit:count(u.spirit+count(spirit)),
+  const next={points:count(u.points+count(attributes)),spirit:Math.max(count(spiritFloor)-(u.reservedSpirit?.reduce((sum,n)=>sum+n,0)??0),count(u.spirit+count(spirit))),
    known:[...u.known],memory:[...u.memory],bar:[...u.bar],capacity:u.capacity}
   const arts=stunts.map(id=>{
    const e=catalog.get(id)

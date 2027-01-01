@@ -4,6 +4,47 @@ import {Battle,skills} from '../src/battle/battle.mjs'
 import {skillIcon,region} from '../src/battle/art.mjs'
 import {allocate,craft,remember,transfer,wear,entries,items,texts,study,changeRank} from '../src/battle/party.mjs'
 import {readFileSync} from 'node:fs'
+import {assignSpirit,studyDetails} from '../src/battle/party.mjs'
+
+test('journey keeps independent, JSON-stable school balances even before the first allocation',()=>{
+ const game=new Battle({growth:'journey',explore:true})
+ const heroes=game.units.filter(u=>!u.enemy)
+ const snapshot=()=>heroes.map(({model,spirit,reservedSpirit})=>({model,spirit,reservedSpirit}))
+ const check=()=>assert.deepEqual(JSON.parse(JSON.stringify(snapshot())),snapshot())
+ check()
+ const [a,b]=heroes
+ assert.deepEqual(a.reservedSpirit,[0,0,0,0,0])
+ assert.notEqual(a.reservedSpirit,b.reservedSpirit)
+ a.studyByBook=true;a.spirit=1
+ assert.ok(assignSpirit(game,a,3,1))
+ check()
+ assert.deepEqual(b.reservedSpirit,[0,0,0,0,0])
+})
+
+test('five schools reserve points, refund only unused credit and preserve learned point requirements',()=>{
+ const g=new Battle({growth:'qionghua',chapter:true,explore:true})
+ const [a,b]=g.units.filter(x=>!x.enemy)
+ for(let i=0;i<6;i++)assert.ok(assignSpirit(g,b,0,1))
+ assert.ok(assignSpirit(g,b,0,-1))
+ assert.ok(assignSpirit(g,b,1,1))
+ assert.equal(assignSpirit(g,b,2,-1),false)
+ assert.equal(assignSpirit(g,b,5,1),false)
+ assert.match(studyDetails(b,'5001').missing.join(''),/水系尚差 5 点/)
+ assert.deepEqual([b.spirit,studyDetails(b,'ice').due,a.spirit],[4,0,10])
+ g.explore=false
+ assert.equal(assignSpirit(g,b,1,-1),false)
+ assert.ok(study(g,b,'ice').error)
+ g.explore=true
+ assert.ok(!study(g,b,'ice').error)
+ assert.deepEqual(studyDetails(b,'ice').allocated,[5,1,0,0,0])
+ assert.equal(b.spirit,4)
+ assert.equal(assignSpirit(g,b,0,-1),false)
+ const fire=texts.find(t=>t.school===1)
+ assert.equal(studyDetails(b,fire.key).due,4)
+ assert.ok(!study(g,b,fire.key).error)
+ assert.deepEqual([b.spirit,...studyDetails(b,'ice').allocated],[0,5,5,0,0,0])
+ assert.equal(assignSpirit(g,b,1,1),false)
+})
 
 test('inventory and command sprites match the painted atlas bounds',()=>{
  const ids=Object.values(items).filter(item=>item[2]!==5).map(item=>item[1])

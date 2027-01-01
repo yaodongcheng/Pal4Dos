@@ -39,6 +39,8 @@ def copy_runtime():
         source = (ROOT / "src/battle" / name) if name in ("actors.mjs", "battle.css") else (
             ROOT / "src/opening" / name if name == "opening.css" else ROOT / "assets/battle" / name)
         shutil.copyfile(source, OUT / name)
+    from dialogue_ui import dialogue_sheet
+    (OUT/'battle.css').write_text(dialogue_sheet()+(ROOT/'src/battle/battle.css').read_text(encoding='utf8'),encoding='utf8')
     shutil.copyfile(ROOT / "src/opening/index.html", OUT / "index.html")
     shutil.copyfile(ROOT / "src/opening/main.mjs", OUT / "main.mjs")
     shutil.copyfile(ROOT / "src/opening/story.mjs", OUT / "story.mjs")

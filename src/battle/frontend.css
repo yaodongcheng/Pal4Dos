@@ -1,0 +1,114 @@
+/* Native 2560×1440 interface plane. Only scenery covers the viewport. */
+#titleScreen{background:#111 var(--qionghua) center/cover no-repeat;isolation:isolate}
+/* Use the original seal script from Q06Q in the gateway's sign recess.
+   Position in the same cover plane as the 1672 × 941 painting. */
+#titleScreen:not(.inStory)::before,.slotPreview:not([style])::before{content:"";position:absolute;top:50%;left:50%;width:46px;height:107px;pointer-events:none;transform-origin:0 0;transform:scale(var(--gate-scale)) translate(-180px,-165px) skewX(-.6deg) skewY(2deg) scale(.79,.78);background:var(--q06-gate) -280px 0 / 337px 295px no-repeat;filter:brightness(.8);box-shadow:inset 0 3px 6px #180e07,0 0 2px #311704}
+.slotPreview:not([style])::before{--gate-scale:0.38696}
+#titleScreen.inStory{background-image:var(--frozen);background-position:40% 22%}
+.menuRail,.frontPage,#loadArt,#chapters{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--ui-scale));font:28px/1.1 KaiTi,STKaiti,serif;text-align:center;color:#f7eddf}
+.menuRail{width:586px;height:1440px;background:var(--menu-atlas) 0 0 no-repeat;box-shadow:0 0 56px #0009}
+.menuRail:before,.menuRail:after{content:"";position:absolute;left:0;width:100%;height:100vh;min-height:1440px;bottom:100%;background:#171113;border-inline:8px double #453425;box-sizing:border-box}
+.menuRail:after{top:100%;bottom:auto}
+.menuRail button,#chapters button,.frontPage button{display:block;position:absolute;left:50%;transform:translateX(-50%);background:var(--menu-atlas) -600px 0 no-repeat;height:70px;width:480px;font:inherit;line-height:1;border:0;padding:0 0 4px;outline:none;color:#fff7f1;text-shadow:0 2px 2px #000;white-space:nowrap}
+.menuRail button:hover:enabled,.menuRail button:focus-visible,#chapters button:is(:hover,:focus-visible),.frontPage button:is(:hover:enabled,:focus-visible){filter:brightness(1.85);text-shadow:0 0 12px #ecd5bc}
+.menuRail button:active,.frontPage button:active{filter:brightness(.88)}
+.menuRail button.short{width:404px;height:42px;background-position:-600px -72px;font-size:22px;padding-bottom:1px}
+.menuRail #scoreToggle[data-locked=true]{font-size:24px;color:#ffd698}
+.palMark{position:absolute;width:686px;height:304px;top:113px;left:50%;transform:translateX(-50%) scale(.95);pointer-events:none;background:var(--menu-atlas) -3000px 0 no-repeat;filter:drop-shadow(0 0 2px white) drop-shadow(0 0 4px white) drop-shadow(0 0 10px #d7e7ff) drop-shadow(0 5px 5px #000)}
+#titleScreen :is(.menuRail,#chapters){
+ left:min(74.336%,calc(100% - 350px * var(--title-scale)));
+ transform:translate(-50%,-50%) scale(var(--title-scale));
+ font-size:clamp(28px,calc(15px / var(--title-scale)),34px);
+}
+#titleScreen .menuRail{display:flex;flex-direction:column;align-items:center;padding-top:454px;gap:12px}
+#titleScreen :is(.menuRail,#chapters) button{
+ display:grid;place-items:center;position:static;transform:none;flex:none;margin:0;padding:0;
+ line-height:1.15;letter-spacing:0;text-indent:0;
+}
+#titleScreen .menuRail .short{font-size:clamp(22px,calc(13px / var(--title-scale)),27px)}
+#titleScreen #menuBoard{padding-top:526px;gap:24px}
+#titleScreen #scoreToggle{margin-top:112px;color:#d2c1a4;background:none}
+#titleScreen #storyBack{margin-top:32px}
+.pauseRail .saved{position:absolute;top:974px;width:100%;color:#eed6a8}
+.pauseRail button:disabled{filter:brightness(.52)}
+#chapters{width:586px;height:1440px;background:var(--menu-atlas) 0 0 no-repeat;z-index:1;padding:268px 53px 0}
+#chapters h2{color:#ffe7b2;font-size:48px;margin:0 0 45px}
+#chapters p{font:26px/1.65 KaiTi,serif;color:#d6c7b3;margin:0 18px 56px;text-wrap:pretty}
+#titleScreen #chapters button+button{margin-top:12px}
+#titleScreen #chapters button:last-child{margin-top:56px}
+#titleScreen:has(#chapters:not([hidden])) .menuRail{visibility:hidden}
+body:has(#frontDialog[open] .saveShelf) #titleScreen .menuRail{visibility:hidden}
+#frontDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;overflow:hidden;margin:0;border:0;padding:0;box-shadow:none;outline:0}
+#frontDialog::backdrop,#panel::backdrop{background:#000b;backdrop-filter:none}
+#frontDialog button{margin:0}
+#frontDialog .slotInfo b{color:#30211c}
+.frontPage,#loadArt{width:2560px;height:1440px}
+.menuRail.pauseRail{transform:translate(-50%,-50%);left:50%;font-size:24px}
+.pauseRail .palMark{top:23px;transform:translateX(-50%) scale(.67)}
+.frontMask{position:fixed;inset:-250%;display:grid;place-items:center;background:#0009}
+.question{position:relative;width:928px;height:452px;background:var(--menu-atlas) -600px -700px no-repeat;font-size:26px}
+.question.naming{background-position:-600px -150px}
+.question strong{display:block;margin-top:80px;font-size:48px;font-weight:400}
+.question.naming strong{margin-top:61px}
+.question p{margin-top:50px}
+.question input{display:block;width:600px;position:absolute;top:130px;left:164px;height:62px;border:0;text-align:center;color:#fff;background:#252525;font:28px 'Microsoft YaHei',sans-serif;outline:0;user-select:text}
+.frontPage button.affirm{background-position:-600px -610px;font:bold 26px 'Microsoft YaHei',sans-serif}
+.frontPage button.decline{width:208px;height:44px;background-position:-1082px -610px;font:bold 19px 'Microsoft YaHei',sans-serif;padding:0}
+.saveShelf{position:absolute;left:560px;top:2px;width:1440px;height:1352px;background:var(--menu-atlas) -1540px 0 no-repeat;font:20px 'Microsoft YaHei',sans-serif}
+.shelfTitle{display:block;line-height:44px;font-size:20px;font-weight:400}
+.frontPage button.closeShelf{width:44px;height:44px;left:auto;right:21px;transform:none;background:transparent}
+.frontPage button.closeShelf:hover{box-shadow:inset 0 0 15px #edc693}
+.frontPage button.newSlot{background-position:-600px -1232px;width:368px;height:48px;left:400px}
+.frontPage button.useSlot{background-position:-600px -1160px;width:464px;left:1052px;font:25px KaiTi,serif}
+.slotRows{position:absolute;left:92px;width:623px;bottom:77px;overflow:auto;direction:rtl;scrollbar-gutter:stable;scrollbar-color:#963348 #1e130e}
+.frontPage .slotRows button{position:static;transform:none;direction:ltr;width:100%;display:flex;justify-content:space-between;align-items:center;height:53px;border-bottom:1px solid #58423399;color:#af9f92;background:transparent;padding:0 14px;font:27px/1.2 'Times New Roman',KaiTi,serif}
+.slotRows time{font-variant-numeric:tabular-nums}
+.slotRows span{overflow:hidden;text-overflow:ellipsis;max-width:345px}
+.frontPage .slotRows button.sel{background:linear-gradient(90deg,#30221d,#46352a,#30221d);color:#fff}
+.slotPreview{position:absolute;left:729px;top:46px;width:647px;height:363px;background:linear-gradient(transparent 82%,#000b),var(--qionghua) center/cover;background-size:cover}
+.slotInfo{position:absolute;top:425px;left:756px;width:595px;color:#38251c;display:grid;grid-template-columns:46% 54%;gap:0;text-align:left;font:23px/37px KaiTi,serif}
+.slotInfo b{grid-column:span 2;height:183px;font:30px/48px KaiTi,serif;text-align:center;margin-top:43px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.slotInfo span{border-bottom:1px solid #83654f77;padding-inline:11px}
+.slotInfo span:nth-of-type(odd){text-align:right;color:#896b56}
+.shelfNotice{position:absolute;bottom:24px;left:106px;width:550px;text-align:right;color:#d6c6b3}
+/* Paint once, edge to edge. Only the controls use the reference UI scale. */
+#loading{display:block;background:#0b090a var(--wallpaper,none) 83% 10.5vh / cover no-repeat;overflow:hidden;z-index:30}
+/* The hero portraits start at the very top of the source pictures.
+   Anchor them inside the opening between the two full-width rails. */
+#loading:not([data-wallpaper="22105"]):before{content:"";position:absolute;inset:12% 0;background:var(--wallpaper) 83% top / max(100vw,166vh) auto no-repeat}
+#loading:not([data-wallpaper="22105"]) #loadArt:before{content:"";position:absolute;bottom:14.6%;left:50%;width:686px;height:304px;transform:translateX(-50%);background:var(--menu-atlas) -3000px 0 no-repeat;filter:drop-shadow(0 2px 2px #fff9) drop-shadow(0 5px 12px #100610b0)}
+#loading[data-wallpaper="22105"]{background-position:85% max(0px,calc(14vh - 6vw))}
+#loading[data-wallpaper="22113"]:before{background-position:45% top}
+#loadArt{width:calc(100vw / var(--ui-scale));height:calc(100vh / var(--ui-scale))}
+.loadTop,.loadBottom{position:absolute;width:100%;left:0;background:linear-gradient(#151619,#282624);color:#ffedcf}
+.loadTop{top:0;height:12.15%;padding-top:calc(1.35vh / var(--ui-scale));font:36px 'Microsoft YaHei',sans-serif}
+.loadBottom{bottom:0;height:12.65%;background:linear-gradient(#100d0df7,#040305)}
+.loadTop small{display:block;margin-top:20px;font-size:26px}
+.loadTop:after,.loadBottom:before,.loadBottom:after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:2560px;background:var(--menu-atlas) no-repeat;pointer-events:none}
+.loadTop:after{bottom:-20px;height:48px;background-position:-600px -1406px;clip-path:polygon(0 36%,48.5% 36%,50% 0,51.5% 36%,100% 36%,100% 68%,51.5% 68%,50% 100%,48.5% 68%,0 68%)}
+.loadBottom:before{top:-19px;height:40px;background-position:-600px -1460px}
+.loadBottom:after{top:21px;width:1300px;height:84px;background-position:-600px -1502px}
+#loading progress{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:1;width:1210px;height:10px;appearance:none;background:#150807;border:none}
+#loading progress::-webkit-progress-bar{background:#150807}
+#loading progress::-webkit-progress-value{background:linear-gradient(90deg,#66071b,#e53943,#961326)}
+#status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+
+/* Battle reports, inspection, options and results share the inventory frame. */
+#panel{padding:14px;max-width:min(568px,96vw);max-height:94dvh;overflow:hidden;border:0;background:linear-gradient(#160e0ecd,#0b0708e6),var(--walnut) center/cover;box-shadow:var(--ridge),0 12px 50px #000b;color:#e1d6c7}
+#panel::after{content:"";position:absolute;inset:0;border-image:var(--clasp) 110 / 26px;pointer-events:none}
+#panel #close{background:var(--seal-close) center/cover;width:24px;height:24px;right:13px;top:13px;margin:0;padding:0;font-size:0;z-index:2}
+#book{max-height:calc(94dvh - 28px);overflow:auto;scrollbar-color:#903445 #1e130e;text-align:center;padding:0 4px 12px;font:16px/1.6 KaiTi,STKaiti,serif;text-shadow:0 1px 2px black}
+#book :is(h1,h2){position:sticky;top:0;z-index:1;background:#100c0b var(--grain) center/cover;box-shadow:var(--rail-edge);font:normal 21px/36px KaiTi,serif;color:#f1e4cc;letter-spacing:.06em}
+#book p,#book div{text-align:left;margin:10px 16px}
+#book div+div{border-top:1px solid #70534370;padding-top:8px}
+#book b{color:#f6d59b}
+#panel #book button{width:min(240px,100%);height:35px;border:none;box-shadow:none;padding:0 0 2px;background:var(--menu-atlas) -300px 0 / 2048px 1024px no-repeat;margin:4px 0 0;color:#f6e8d7;text-shadow:0 1px 2px black;font:16px KaiTi,serif}
+#book button:hover,#panel #close:hover{filter:brightness(1.65)}
+#book:has(h1) p{text-align:center}
+#panel:has(.preferences){position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;box-shadow:none}
+#panel:has(.preferences):before,#panel:has(.preferences):after{display:none}
+#panel .preferences{display:flex;align-items:center;flex-direction:column;gap:21px;padding:390px 0 0;font-size:25px}
+#panel .preferences .palMark{margin:0;top:23px;transform:translateX(-50%) scale(.67)}
+#panel #book .preferences button,#panel:has(.preferences) #close{margin:0;padding:0;position:static;transform:none;width:480px;height:70px;background:var(--menu-atlas) -600px 0 no-repeat;font:25px KaiTi,serif}
+#panel:has(.preferences) #close{position:absolute;left:50%;top:calc(50% + 252px * var(--ui-scale));transform:translateX(-50%) scale(var(--ui-scale));transform-origin:top;font-size:0}
+#panel:has(.preferences) #close:after{content:"返回游戏";font-size:25px}

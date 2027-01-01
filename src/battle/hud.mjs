@@ -143,8 +143,10 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
   $('ap').title='剩余 '+u.ap+' / 6 AP'
   $('turn').textContent=game.result||(u.enemy?(game.castingTitle||'敌方行动'):busy?'行动中':current==='move'?'我方回合':skills[current].title)
   $('hint').classList.toggle('enemy',u.enemy)
-  $('meter').innerHTML=bars(u,true)
-  $('meter').title=stats(u)
+  const bag=$('veil')
+  const inspected=bag.hidden?u:game.units[bag.dataset.inspect]??u
+  $('meter').innerHTML=bars(inspected,bag.hidden)
+  $('meter').title=stats(inspected)
   $('last').textContent=game.log[0]
   document.body.classList.toggle('explore',game.explore)
   $('end').querySelector('span').textContent=game.explore?'发起战斗':'结束回合'

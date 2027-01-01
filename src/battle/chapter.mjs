@@ -1,13 +1,14 @@
 import {createMediaPair} from '@astra/engine/audio'
 import {chapters} from './battle.mjs'
+import {frontend,restoreSnapshot} from './frontend.mjs'
 
 const $=id=>document.getElementById(id)
 const asset=name=>window.localBattle?.[name]||'./'+name
 const direct=new URLSearchParams(location.search).has('battle')
 const order=[-2,-1,1,2]
 const speakers={'云天河':'101','韩菱纱':'103','柳梦璃':'106','慕容紫英':'105','夙瑶':'B19','玄霄':'B20','虚凉':'485Z','九天玄女':'237','？？':'237'}
-export async function campaign(game,faces,stageReady,stage){
- const {title,lines,cues}=await (await fetch(asset('chapter.json'))).json()
+export async function campaign(game,faces,stageReady,stage,prepare){
+ const {lines,cues}=await (await fetch(asset('chapter.json'))).json()
  const root=$('titleScreen'),speech=$('sceneTalk')
  const theme=new Audio(),voice=new Audio()
  const sound=document.createElement('button')
@@ -47,38 +48,14 @@ export async function campaign(game,faces,stageReady,stage){
   const retry=()=>{if(voice.dataset.track===id&&$('replayVoice'))$('replayVoice').title='点击重播语音'}
   media.speak(asset(id+'.mp3')).then(state=>{if(state==='blocked')retry()}).catch(retry)
  }
- const board=document.createElement('div');board.id='menuBoard'
- label();root.append(board,sound)
- for(const [key,[bounds,...frames]] of Object.entries(title)){
-  const actions={BtnNewGame:['新的开始',()=>start(-2)],BtnLoadGame:['旧的回忆',choose],
-   BtnInfomation:['游戏讯息',help],BtnExit:['离开游戏',rest]}
-  const cmd=actions[key]
-  if(key.startsWith('Btn')&&!cmd)continue
-  const node=document.createElement(cmd?'button':'span')
-  node.id=key
-  const [x,y,r,b]=bounds
-  node.style.cssText='left:'+x/8+'%;top:'+y/6+'%;width:'+(r-x)/8+'%;height:'+(b-y)/6+'%'
-  for(const [sheet,l,t,w,h] of frames){
-   const img=new Image()
-   img.src=asset(sheet+'.png');img.alt=''
-   img.style.cssText='position:absolute;width:'+102400/w+'%;height:'+102400/h+'%;left:'+-100*l/w+'%;top:'+-100*t/h+'%'
-   node.append(img)
+ label()
+ const menu=frontend({root,sound,game,choose,help,start,rest,
+  restore:data=>{
+   restoreSnapshot(game,data,prepare)
+   stageReady(false,data.observers)
+   music(game.chapter.music)
   }
-  if(cmd){node.setAttribute('aria-label',cmd[0]);node.onclick=cmd[1]}
-  board.append(node)
- }
- // The true NewGame opening lives in its own chapter package so M19's single
- // file and regression entry stay intact. This is an explicit optional entry.
- if(!direct){
-  const opening=document.createElement('button')
-  opening.id='BtnOpening';opening.textContent='青鸾峰 · 新游戏开场'
-  opening.title='从 script.csb 的 NewGame 进入青鸾峰开场'
-  opening.onclick=()=>{
-   const href=new URL(location.pathname.includes('/battle/')?'../QingLuanFeng.html':'./QingLuanFeng.html',location.href).href
-   location.href=href
-  }
-  board.append(opening)
- }
+ })
  const dialog=document.createElement('div');dialog.id='chapters';dialog.hidden=true;root.append(dialog)
  function card(head,info,buttons){
   dialog.hidden=false;dialog.innerHTML='<h2>'+head+'</h2><p>'+info+'</p>'
@@ -93,17 +70,23 @@ export async function campaign(game,faces,stageReady,stage){
   card('暂别琼华','可关闭本页退出游戏。',[['回到标题',()=>{dialog.hidden=true;music('p01-1')}]])
  }
  function choose(){
-  card('旧的回忆','从指定战斗开始，使用初始装备和五灵点数。',order.map(i=>[chapters[i].area+'　·　'+chapters[i].name,()=>start(i)]))
+  card('旧的回忆','载入本机存档，或选择关卡重新开始。',[
+   ...order.map(i=>[chapters[i].area+'　·　'+chapters[i].name,()=>start(i)]),
+   ['载入游戏',()=>{dialog.hidden=true;menu.loadSlots()}]
+  ])
  }
  function help(){
-  card('琼华终战','新的开始从前山进入。旧的回忆可选战。<br>点接话或空格前进，向上滚动查看记录，Esc 跳过剧情。<br>战前点头像切换主控，右键分队。按 I 学仙术，按 K 记忆。对白中按 C 切换镜头，V 重播语音。',[['镜头 · '+cameraLabel(),()=>{switchCamera();help()}]])
+  card('游戏讯息','空格继续对白，滚轮回看，Esc 跳过剧情。<br>按 C 切换镜头，V 重播语音。<br>战前按 I 学仙术，按 K 记忆。战斗中按 Esc 可保存或载入。',[
+   ['镜头 · '+cameraLabel(),()=>{switchCamera();help()}],
+   [theme.muted||unlock?'开启音乐':'关闭音乐',()=>{toggleMusic();help()}]
+  ])
  }
  let advance=null,skip=null,back=null,speaker=null,cue=null,autoplay=false
  function cameraLabel(){return overhead?'俯视镜头':'仙剑镜头'}
  function switchCamera(){
   overhead=!overhead
   try{localStorage.setItem('qionghua.camera',overhead?'top':'pal')}catch{}
-  if($('camMode')){$('camMode').title=cameraLabel()+' · 切换镜头 (C)';$('camMode').textContent=overhead?'俯':'仙'}
+  if($('camMode')){$('camMode').title=cameraLabel()+' · 切换镜头 (C)';$('camMode').textContent=cameraLabel()}
   if($('cameraOption'))$('cameraOption').textContent=cameraLabel()+' · 切换'
  }
  function playSequence(tag,done,opening=false){
@@ -114,10 +97,10 @@ export async function campaign(game,faces,stageReady,stage){
    <div class="inlay left"></div><div class="inlay right"></div>
    <div class="lineText"><div class="speaker"></div><p aria-live="polite"><b></b><span></span></p></div>
    <div class="answer"><div class="speaker reply"></div><button id="forward"></button></div>
-   <button id="talkInventory" title="背包 (I)" aria-label="背包"><span>Ⅰ</span></button>
+   <button id="talkInventory" title="背包 (I)" aria-label="背包"></button>
    <button id="replayVoice" title="重播语音 (V)" aria-label="重播语音">♪</button>
-   <nav><button id="prior" title="上一句 (←)" aria-label="上一句">◂</button><button id="camMode" aria-label="切换镜头"></button></nav>
-   <div class="talkTools"><button id="historyTalk" aria-expanded="false" aria-controls="transcript">记录</button><button id="playTalk">自动</button><button id="omit" title="跳过本段 (Esc)"></button></div>
+   <nav><button id="prior" title="上一句 (←)" aria-label="上一句">◂</button></nav>
+   <div class="talkTools"><button id="camMode" aria-label="切换镜头"></button><button id="playTalk">自动</button><button id="omit" title="跳过本段 (Esc)"></button></div>
    <div id="transcript" hidden><div class="logHead">对话记录<button id="latest">返回当前 ↓</button></div><div id="linesRead" tabindex="0"></div></div>
   </div><span class="talkMark">•••</span><span class="talkMark">•••</span>`
   const markers=speech.querySelectorAll('.talkMark')
@@ -129,7 +112,7 @@ export async function campaign(game,faces,stageReady,stage){
   $('omit').textContent=opening?'跳过剧情  ››':tag==='finale'?'跳过尾声  ››':'返回战斗  ››'
   function showLog(open){
    history.hidden=!open
-   $('historyTalk').setAttribute('aria-expanded',String(open))
+
    if(!open)return
    log.replaceChildren()
    for(const [,who,said] of rows.slice(0,cursor+1)){
@@ -139,7 +122,7 @@ export async function campaign(game,faces,stageReady,stage){
    }
    log.scrollTop=log.scrollHeight
   }
-  $('historyTalk').onclick=()=>showLog(history.hidden)
+
   $('latest').onclick=()=>showLog(false)
   speech.querySelector('.lineBox').onwheel=e=>{
    const area=e.target.closest('.lineText p,#forward')
@@ -211,7 +194,7 @@ export async function campaign(game,faces,stageReady,stage){
      button.append('1.　',title,'　'+reply[2])
     }else button.textContent=next?'1. （继续）':opening&&tag!=='after'?'1. （进入战斗）':'1. （结束）'
     button.scrollTop=0
-    $('historyTalk').disabled=cursor===0
+
     speech.querySelector('.lineText b').textContent=name
     speech.querySelector('.lineText p span').textContent=' – '+text
     speech.querySelector('.lineText p').scrollTop=0
@@ -223,7 +206,7 @@ export async function campaign(game,faces,stageReady,stage){
    $('replayVoice').title=cue.voice?'重播语音 (V)':'静默'
    $('replayVoice').onclick=()=>{speak(cue.voice);started=performance.now();schedule()}
    $('camMode').title=cameraLabel()+' · 切换镜头 (C)'
-   $('camMode').textContent=overhead?'俯':'仙'
+   $('camMode').textContent=cameraLabel()
    $('camMode').onclick=switchCamera
    $('prior').onclick=back;$('forward').onclick=advance;$('omit').onclick=skip
    speech.querySelector('.lineText').onclick=advance
@@ -244,8 +227,6 @@ export async function campaign(game,faces,stageReady,stage){
   present()
  }
  function titleMenu(){
-  root.style.backgroundImage='url("'+asset('title-yun.png')+'")'
-  root.style.setProperty('--peaks','url("'+asset('title-yj01.png')+'")')
   root.hidden=false
   root.addEventListener('pointerdown',e=>{
    if(e.target!==sound&&theme.paused&&!theme.muted)music('p01-1')
@@ -268,10 +249,13 @@ export async function campaign(game,faces,stageReady,stage){
    if(['Enter',' ','ArrowRight','1'].includes(e.key)){e.preventDefault();advance()}
    else if(e.key==='ArrowLeft')back()
    else if(e.key==='Escape')skip()
-  }else if(e.key==='Escape')dialog.hidden=true
+  }else if(e.key==='Escape'){
+   if(!dialog.hidden)dialog.hidden=true
+   else menu.escape()
+  }
   else if(e.code==='KeyM')toggleMusic()
-  else if(e.key==='Enter'&&dialog.hidden&&document.activeElement===document.body)start(-2)
+  else if(e.key==='Enter'&&dialog.hidden&&document.activeElement===document.body)$(root.classList.contains('inStory')?'BtnOpening':'playStory').click()
  },true)
  if(!direct)titleMenu()
- return {direct,present,theme,playSequence,replay:()=>playSequence(game.chapter.dialog,()=>music(game.chapter.music)),switchCamera,cameraLabel,toggleMusic,get overhead(){return overhead},get camera(){return cue?.camera},get speaker(){return speaker},get blocked(){return !root.hidden||!speech.hidden}}
+ return {direct,present,theme,playSequence,pause:menu.pause,replay:()=>playSequence(game.chapter.dialog,()=>music(game.chapter.music)),switchCamera,cameraLabel,toggleMusic,get overhead(){return overhead},get camera(){return cue?.camera},get speaker(){return speaker},get blocked(){return !root.hidden||!speech.hidden||menu.modal}}
 }

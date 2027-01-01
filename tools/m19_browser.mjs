@@ -25,7 +25,7 @@ async function line(delta,name){
 try{
  await p.goto(new URL('../dist/Pal4Dos.html',import.meta.url).href,{timeout:120000})
  await wait(()=>window.battleView,120000)
- await click('#BtnNewGame')
+ await click('#playStory');await click("#BtnNewGame")
  assert.equal(await p.evaluate(()=>battleView.dialogue.overhead),false)
  await click('#camMode')
  await line(0,'gate-top')

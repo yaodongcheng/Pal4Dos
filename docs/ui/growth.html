@@ -1,0 +1,170 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>仙剑四 · 成长与投放校准</title>
+<style>
+/*STYLE*/
+#veil{background:linear-gradient(#10161644,#0009),var(--field) center/cover}
+#desk{width:1384px;height:1013px}
+#desk .parchment div{height:34px}
+#desk .parchment small{color:#855334;margin-left:10px}
+#desk .parchment .sel{background:#96582524}
+#desk .parchment [data-stat]{cursor:pointer}
+#desk .parchment [data-stat]:hover{background:#96582517}
+#desk .controls{left:728px;top:45px;width:636px;height:944px;background:linear-gradient(transparent 119px,#0c0909ca 119px)}
+#desk .line{display:flex;align-items:center;gap:10px;padding:9px 15px;line-height:1.5;min-height:50px}
+#desk .line button,#desk select,#desk input{background:var(--plank);box-shadow:var(--ridge);color:#ffe4b4;padding:4px 13px;min-height:36px;font:17px var(--ui-face);border:0}
+#desk select,#desk input{background:#110d0c;box-shadow:var(--well);max-width:370px;color:var(--panel-text);font:20px var(--brush)}
+#desk input{width:108px}
+#desk .line button.on{color:#fff5de;background:linear-gradient(#94685450,#50312e38),var(--plank);outline:1px solid #c7ab84;outline-offset:-3px}
+#desk .line output{margin-left:auto;color:#ead5b7;font:18px var(--ui-face)}
+#desk .controls .bagGrid{padding:6px 15px;gap:10px;grid-template-columns:repeat(5,60px) auto;align-items:center}
+#desk .controls .bagGrid>span{background:none;box-shadow:none}
+#desk .controls .bagGrid>button{height:56px;width:56px}
+#desk .logline{color:#eecb94;padding:10px 18px;line-height:1.35}
+#desk .label{color:#dbb77b;margin-right:8px}
+#desk .diagnostic{font:19px/30px var(--brush);color:#e7d9c7;max-width:595px}
+#desk .diagnostic strong{color:#efce96}
+#desk .footer{position:absolute;bottom:10px;width:100%;border-top:1px solid #624633;padding-top:9px}
+#desk .bookMenu{position:absolute;left:980px;top:660px;width:300px}
+#desk .bookMenu p{margin:5px 16px;line-height:1.4}
+#desk .controls h3{font:19px var(--ui-face)}
+#desk .controls h3 small{font:17px var(--brush);color:#ccba9f}
+#desk .controls .line button{color:var(--panel-text)}
+#desk .controls .line button.on{color:#ffe1a8}
+#desk .controls .line button:hover:not(:disabled){filter:brightness(1.15);color:#fff}
+#desk #xp{font:21px var(--figures);font-variant-numeric:tabular-nums}
+#desk .artlist{height:118px;padding:6px 12px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:3px;font:17px/23px var(--brush);color:#cebda6}
+#desk .artlist .ready{color:#eae4d9}
+#desk .artlist .learned{color:#edc37c}
+</style>
+<script type="importmap">/*IMPORTS*/</script>
+<div id="veil"></div>
+<script>/*DATA*/</script>
+<script type="module">
+import {Progression,elements} from 'progression'
+import {texts,studyDetails} from 'party'
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+for(const [name,uri] of Object.entries(assets)){
+ const [mime,body]=uri.split(',')
+ const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(body),c=>c.charCodeAt(0))],{type:mime.slice(5,-7)}))
+ document.documentElement.style.setProperty('--'+name,'url('+url+')')
+}
+$('#veil').innerHTML=TPL.desk
+const desk=$('#desk'),models=['101','103','106','105'],yaw=[0,0,0,0]
+const titles={wu:'武',defense:'防',speed:'速',luck:'运',ling:'灵',hp:'精上限',mp:'神上限',water:'水',fire:'火',thunder:'雷',wind:'风',earth:'土'}
+const portraits=all('.portraitCell')
+const badges=all('.parchment div > span').map(s=>s.firstElementChild?.outerHTML||'')
+for(const el of [...desk.children]){
+ if(parseInt(el.style.left)>=1244){
+  if(el.matches('.sheet,.panelHeading,.cornerBadge'))el.style.left=parseInt(el.style.left)-536+'px'
+  else el.remove()
+ }else if(el.matches('.socket,.seal'))el.remove()
+}
+all('.panelHeading')[1].textContent='成长校准　·　独立试算'
+desk.insertAdjacentHTML('beforeend','<div class="controls bags"></div>')
+function fit(){desk.style.transform='translate(-50%,-50%) scale('+Math.min((innerWidth-12)/1384,(innerHeight-12)/1013)+')'}
+window.onresize=fit;fit()
+let game,index=0,stat='wu',tab=0,boost=false,snapshot,prop=0,status=false
+const hero=()=>game.units[index]
+const panel=()=>game.panel(hero().model,{effects:boost?[{group:'增武',percent:{wu:20}}]:[],activeProps:[prop],statuses:status?[7445]:[]})
+function reset(level){
+ game=new Progression(db,models.map(model=>({model,level,spirit:0})))
+ boost=false;status=false;prop=0
+ draw('四人按 '+level+' 级裸装建档。入队等级和书册供校准使用。')
+}
+portraits.forEach((el,i)=>{
+ el.querySelector('img').src=ART.faces[[0,2,4,6][i]]
+ el.onclick=()=>{index=i;boost=status=false;prop=0;draw()}
+})
+const tabs=['属性','成长','五灵','特技','装备']
+all('.tabIcon').forEach((b,i)=>{
+ b.title=tabs[i];b.setAttribute('aria-label',tabs[i]);b.onclick=()=>{tab=i;draw()}
+})
+$('.equipment').innerHTML='<img alt="角色模型"><p></p>'
+function spin(){$('.equipment img').src=ART.models[index][yaw[index]]}
+const drag=$('[data-do=illustration]')
+let start
+drag.onpointerdown=e=>{start=[yaw[index],e.clientX];drag.setPointerCapture(e.pointerId)}
+drag.onpointermove=e=>{if(start){yaw[index]=((start[0]+Math.round((e.clientX-start[1])/16))%24+24)%24;spin()}}
+drag.onlostpointercapture=()=>start=null
+drag.ondblclick=()=>{yaw[index]=0;spin()}
+drag.setAttribute('aria-label','左右拖动旋转，双击复位')
+const button=(id,text,on=false)=>'<button id="'+id+'" class="'+(on?'on':'')+'">'+text+'</button>'
+const line=s=>'<div class="line">'+s+'</div>'
+const head=s=>'<h3><span>'+s.replace('　·　','　<small>')+'</small></span></h3>'
+const signed=v=>v>0?'+'+v:String(v)
+const starters=texts.filter(t=>[5000,5006,5012,5018,5024].includes(t.id))
+function draw(message='点击左侧数值查看构成。拖动人物可旋转。'){
+ $('.bookMenu')?.remove()
+ const u=hero(),m=u.model,p=panel(),s=p.stats,v=s[stat]
+ portraits.forEach((el,i)=>el.classList.toggle('current',i===index))
+ all('.tabIcon').forEach((b,i)=>b.classList.toggle('lit',i===tab))
+ $('.nameplate').textContent=u.name+'　·　'+p.level+' 级'
+ $('.tabHeader').textContent=tabs[tab]+(tab===1?'　当前 → 下一级':'')
+ all('.tabHeader')[1].textContent='人物　·　'+u.name
+ spin()
+ $('.equipment p').innerHTML='<span>精<b>'+u.hp+' / '+s.hp.value+'</b></span><span>气<b>'+u.qi+' / 100</b></span><span>神<b>'+u.mp+' / '+s.mp.value+'</b></span>'
+ const row=(n,val,key='')=>'<div '+(key?'data-stat="'+key+'" class="'+((key===stat?'sel ':'')+(s[key].value>s[key].base?'raised':s[key].value<s[key].base?'lowered':''))+'"':'')+'><span>'+n+'</span><b>'+val+'</b></div>'
+ const rows=Object.keys(titles).map((k,i)=>row((i<7?badges[i]||'':'')+titles[k],s[k].value+(tab===1?' → '+(p.next?.[k].value??'满级'):''),k))
+ const levels=row('累计经验',u.xp)+row('距升级',p.nextXp?p.nextXp-u.xp:'满级')+row('感悟额度',p.insight)+row('仙灵点',u.spirit)
+ const arts=p.arts.map(a=>row(a.name,a.known?(a.passive?'被动':'已学'):'未学')+'<div><small>'+(a.missing.join(' · ')||'条件满足')+'</small></div>').join('')
+ const gear=u.equipped.map(k=>db.gear[u.gear.find(g=>g.uid===k).id])
+ const slots=['武器','头部','身体','足部','饰品'].map(slot=>row(slot,gear.find(g=>g.slot===slot)?.name||'—')).join('')
+ $('.parchment').innerHTML=[rows.slice(0,7).join('')+'<br>'+rows.slice(7).join('')+'<br>'+levels,
+ rows.join('')+'<br>'+levels,elements.map((k,i)=>row(titles[k]+'灵',s[k].value,k)+row('　已投',p.spent[i]+' / 36')).join('')+'<br>'+row('仙灵点',u.spirit)+u.known.map(k=>row(texts.find(t=>t.key===k).name,'已学')).join(''),arts,slots+'<br>'+Object.keys(titles).map(k=>row(titles[k],signed(s[k].gear),k)).join('')][tab]
+ const usable=Object.entries(db.gear).filter(([id,g])=>g.limits[m]>0&&g.limits[m]<=p.level)
+ const selected=Number(u.equipped.at(-1)?.split('-')[1])||(m==='101'&&p.level===10?3503:0)
+ const opts=usable.map(([id,g])=>'<option value="'+id+'" '+(+id===selected?'selected':'')+'>'+g.name+'　'+g.slot+' · '+g.limits[m]+' 级</option>').join('')
+ const books=starters.map(t=>'<button data-book="'+t.id+'" title="'+t.name+' · 右键查看" '+(!game.books[t.key]?'disabled':'')+'>'+(game.books[t.key]?'<span class="tome">'+ART.icons[t.id]+'</span>':'')+'</button>').join('')
+ const gates=m==='101'?'<select id="prop"><option value="0">无弓资格</option>'+Object.entries(db.props).map(([id,n])=>'<option value="'+id+'" '+(+id===prop?'selected':'')+'>'+n+'</option>').join('')+'</select>':m==='105'?button('stance','五灵归宗',status):''
+ $('.controls').innerHTML=head('同级对照　·　重新建档')+
+ line([1,10,30,60,99].map(l=>button('l'+l,l+' 级',l===p.level)).join(''))+
+ line('经验 <input id="xp" type="number" min="0" value="'+(p.nextXp?p.nextXp-u.xp:0)+'">'+button('gain','结算')+'<output>感悟 '+p.insight+'　仙灵点 '+u.spirit+'</output>')+
+ head('装备与增益　·　'+u.name)+line('<select id="gear">'+(opts||'<option>暂无可用装备</option>')+'</select>'+button('wear','换上')+button('off','取下'))+
+ line(button('boost','天罡战气　武 +20%',boost)+gates)+
+ line('<span class="diagnostic"><strong>'+titles[stat]+'　'+v.value+'</strong>　基础 '+v.base+'　装备 '+signed(v.gear)+'　修习 '+signed(v.learned)+'　状态 '+signed(v.rate)+'%</span>')+
+ head('专属特技　·　金色表示已学但缺条件')+
+ '<div class="artlist">'+p.arts.map(a=>'<span class="'+(a.ready||a.passive&&a.known?'ready':a.known?'learned':'')+'">'+a.name+'　'+(a.missing.join('、')||(a.passive?'被动':'可用'))+'</span>').join('')+'</div>'+
+ head('教学投放　·　全队共用一份书册')+
+ line(button('lesson','发放入门书')+'<span class="diagnostic">每系一册，每人补足至 5 点</span>')+
+ '<div class="bagGrid">'+books+'<span class="diagnostic">右键书册学习</span></div>'+
+ '<div class="footer">'+line(button('save','存档')+button('load','读档')+'<span class="diagnostic">仅本页有效，试算状态不保存</span>')+'<div class="logline" role="status">'+message+'</div></div>'
+ const bind=(id,f)=>{const el=$('#'+id);if(el)el.onclick=()=>{try{draw(f())}catch(e){$('.logline').textContent=e.message}}}
+ for(const l of [1,10,30,60,99])$('#l'+l).onclick=()=>reset(l)
+ for(const el of all('[data-stat]'))el.onclick=()=>{stat=el.dataset.stat;draw()}
+ bind('gain',()=>{
+  const xp=$('#xp').valueAsNumber
+  game.award('xp-'+game.rewardIds.size,{heroes:[{model:m,xp}]})
+  return u.name+'　'+p.level+' 级 → '+panel().level+' 级　累计经验 '+u.xp
+ })
+ $('#gain').disabled=!p.nextXp
+ bind('boost',()=>{boost=!boost;stat='wu'})
+ bind('stance',()=>{status=!status})
+ if($('#prop'))$('#prop').onchange=e=>{prop=Number(e.target.value);draw('仅切换剧情物品资格，不增加武。')}
+ for(const id of ['wear','off']){
+  $('#'+id).disabled=!usable.length
+  bind(id,()=>{
+   const key=Number($('#gear').value),uid=m+'-'+key,g=db.gear[key]
+   if(id==='off'&&!u.equipped.includes(uid))return '该装备未穿戴'
+   if(id==='wear')game.award('gear-'+uid,{heroes:[{model:m,gear:[{uid,id:key}]}]})
+   game.equip(m,uid,id==='wear')
+   stat=Object.keys(g.stats)[0]||'wu'
+   return (id==='wear'?'换上':'取下')+g.name+'　'+Object.entries(g.stats).map(([k,n])=>titles[k]+signed(n)).join('　')
+  })
+ }
+ bind('lesson',()=>game.award('trial-teach',{heroes:models.map(model=>({model,spiritFloor:5})),books:starters.map(t=>({id:t.id,n:1}))})?'已入包，选择学习者后右键书册。':'该教学奖励已领取，未重复发放。')
+ bind('save',()=>{snapshot=game.save();return '已保存四人的成长、装备、书册和奖励记录。'})
+ $('#load').disabled=!snapshot
+ bind('load',()=>{game=Progression.restore(db,snapshot);boost=status=false;prop=0;return '已从保存的来源重算，临时试算已清除。'})
+ for(const el of all('[data-book]'))el.oncontextmenu=e=>{
+  e.preventDefault()
+  if(el.disabled)return
+  $('.bookMenu')?.remove()
+  const id=Number(el.dataset.book),t=texts.find(t=>t.id===id),info=studyDetails(u,t.key)
+  desk.insertAdjacentHTML('beforeend','<div class="bookMenu"><p>'+u.name+' · '+t.name+'<br>消耗 '+info.price+' 仙灵点<br>'+info.missing.join(' · ')+'</p>'+button('learn','学习技能')+'</div>')
+  $('#learn').disabled=!!info.missing.length
+  bind('learn',()=>game.read(m,id).error||game.message)
+ }
+}
+document.onpointerdown=e=>{if(!e.target.closest('.bookMenu'))$('.bookMenu')?.remove()}
+document.onkeydown=e=>{if(e.key==='Escape')$('.bookMenu')?.remove()}
+reset(10)
+</script></html>

@@ -18,7 +18,7 @@ const place=(x,z,y=.04)=>p.evaluate(([x,z,y])=>battleView.project(battleView.spo
 try{
  await p.goto(new URL('../dist/Pal4Dos.html',import.meta.url).href,{timeout:100000})
  await wait(()=>window.battleView,90000)
- await click('#BtnNewGame');await click('#omit')
+ await click('#playStory');await click("#BtnNewGame");await click('#omit')
  if(await p.evaluate(()=>battleView.game.explore))await p.keyboard.press('Space')
  await wait(()=>!battleView.state.entering&&battleView.dialogue.motions.length===0)
  const goal=await p.evaluate(()=>battleView.project(battleView.spot(battleView.game.units[10],.8)))
@@ -30,7 +30,12 @@ try{
   await click(sword);await p.mouse.move(goal.x,goal.y)
   await wait(()=>battleView.casting?.elapsed>=2.55,60000)
   const state=await p.evaluate(()=>battleView.casting)
-  assert.match(await p.locator('#tip').innerText(),/39/)
+  assert.equal(await p.locator('#tip').innerText(),'')
+  const preview=await p.locator('#target:not([hidden]) .bars').evaluate(el=>{
+   const damage=bar=>(parseFloat(bar.style.getPropertyValue('--w'))-parseFloat(bar.style.getPropertyValue('--next')))*Number(bar.textContent.split('/')[1])/100
+   return Math.round(damage(el.querySelector('.armor'))+damage(el.querySelector('.hp')))
+  })
+  assert.equal(preview,39)
   console.log(state)
   assert.equal(state.id,5521)
   assert.ok(state.layers.includes('H_TM06.1')&&!state.layers.includes('H_TM06.2'))

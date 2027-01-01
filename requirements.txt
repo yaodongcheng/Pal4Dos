@@ -1,3 +1,4 @@
 # Versions used for the local P03.2 build.
 numpy==2.5.2
 Pillow==12.3.0
+opencv-python==4.11.0.86

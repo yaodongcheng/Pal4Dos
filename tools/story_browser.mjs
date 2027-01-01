@@ -43,7 +43,7 @@ async function play(edge,normal=false){
   }
   if(id==='40048')assert.equal(await p.evaluate(()=>openingView.actors['103'].visible),true)
   if(i===1){
-   await click('#historyTalk');await p.keyboard.press('Escape')
+   await p.locator('.lineBox').dispatchEvent('wheel',{deltaY:-120,bubbles:true,cancelable:true});await p.keyboard.press('Escape')
    assert.equal(await p.locator('#transcript').isVisible(),false)
    assert.equal((await state()).finished,false)
    await click('#prior')
