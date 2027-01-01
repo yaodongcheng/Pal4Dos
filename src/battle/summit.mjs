@@ -3,9 +3,9 @@ import * as T from 'three'
 import {surfaceLayers} from './valley.mjs'
 
 // M19B's arena centre is at PAL height 0.5. Leave room for the circle of stone finials.
-export async function summit(scene,game){
+export async function summit(scene,game,{arena=false}={}){
  const asset=k=>window.localBattle?.[k]||'./'+k
- const maps=await Promise.all(['M19A','M19B','M19C'].map(async name=>[name,await (await fetch(asset(name+'.json'))).json()]))
+ const maps=await Promise.all((arena?['M19B']:['M19A','M19B','M19C']).map(async name=>[name,await (await fetch(asset(name+'.json'))).json()]))
  const tex={},loader=new T.TextureLoader(),areas={}
  const files=new Set(['title-yun.png'])
  for(const [,data] of maps)for(const {tex,lm} of Object.values(data)){files.add(tex);if(lm)files.add(lm)}
@@ -68,7 +68,7 @@ export async function summit(scene,game){
  const noise=new T.DataTexture(grain,256,256)
  noise.wrapS=noise.wrapT=T.RepeatWrapping;noise.magFilter=noise.minFilter=T.LinearFilter;noise.needsUpdate=true
  const air=atmosphere(scene,noise,time)
- const stories=await Promise.all([1,2].map(id=>storyWorld(scene,id,asset,noise)))
+ const stories=arena?[]:await Promise.all([1,2].map(id=>storyWorld(scene,id,asset,noise)))
  const tactics=new T.Group();scene.add(tactics)
  // M19 packs large cloud shadows, fractured frost and fine capillary detail
  // separately from the particle noise used by the surrounding sky.
@@ -175,13 +175,13 @@ export async function summit(scene,game){
   }
  }
  const daylight=new T.Color(0xbddff8),mist=new T.Color(0xcbe6fc)
- return {ground,updateSurface,reflect,site:id=>stories[id-1].userData.site,peakFloor:stories[1].userData.floor,tick(t){
+ return {ground,updateSurface,reflect,site:id=>stories[id-1].userData.site,peakFloor:stories[1]?.userData.floor,tick(t){
   const story=game.storyMap||game.site?.id||0
   air(game)
   stories.forEach((root,i)=>root.visible=i+1===story)
   tactics.visible=!!game.site||!story;cloud.visible=!story
   for(const [name,root] of Object.entries(areas))root.visible=!story&&name===game.chapter.map
-  spires.visible=!story&&game.stage>0
+  spires.visible=!arena&&!story&&game.stage>0
   rings.forEach(m=>m.visible=!story&&game.stage>0)
 
   time.value=t;phase.value=!story&&game.stage===2?1:0

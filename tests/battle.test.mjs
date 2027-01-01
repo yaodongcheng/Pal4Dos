@@ -61,9 +61,10 @@ test('M19 setup can separate, choose a leader, enter fire and stop at an alarm',
  const goal={x:-5.5,z:-4.5},plan=b.plan('move',goal)
  assert.equal(plan.danger.length,1)
  assert.equal(b.formation(plan.path).length,1)
- const ward=u.ward
+ const {ward,hp}=u
  b.apply('move',goal)
- assert.equal(u.ward,ward-11)
+ assert.equal(u.ward,ward);assert.equal(hp-u.hp,Math.round(u.max*.04))
+ assert.equal(plan.contactLoss,hp-u.hp);assert.equal(u.elements.states[0].id,'burn')
  assert.ok(b.events[0].step>0)
  assert.equal(u.ap,4)
  assert.ok(!b.open(b.cask,u))
@@ -128,12 +129,12 @@ test('boulders, tactical wall and steam block sight; wind can disperse steam',()
  b.end();b.end();assert.equal(b.clear(u,v),false)
  b.end();b.end();assert.ok(b.clear(u,v))
 })
-test('water + lightning breaks ward, stuns and skips exactly one enemy turn',()=>{
+test('water + direct lightning breaks ward, subtracts 2 AP for one action turn',()=>{
  const [b,u,v]=duel()
  b.paint('water',[cell(v.x,v.z)]);assert.equal(b.kind(v),S.water)
- b.apply('bolt',v,v);assert.equal(b.kind(v),S.charge);assert.equal(v.stun,1)
- b.end();assert.equal(b.actor,u);assert.equal(v.stun,0)
- b.end();assert.equal(b.actor,v)
+ b.apply('bolt',v,v);assert.equal(b.kind(v),S.charge);assert.equal(v.stun,0)
+ b.end();assert.equal(b.actor,v);assert.equal(v.ap,2)
+ v.ap=0;b.end();assert.equal(b.actor,u);b.end();assert.equal(b.actor,v);assert.equal(v.ap,4)
 })
 test('ice insulates a connected stream; oil propagates and fire steams',()=>{
  const [b]=duel()
@@ -236,7 +237,7 @@ test('single target lightning carries through linked water to friends, ice isola
 test('poison and rubble interact with movement, clean and thaw have separate timers',()=>{
  const [b,u,v]=duel(),i=cell(v.x,v.z)
  b.paint('poison',[i]);v.ward=0;b.hazard(v)
- assert.equal(v.status.poison,2)
+ assert.equal(v.elements.states.find(e=>e.id==='poison').remaining,2)
  b.paint('clean',[i]);assert.equal(b.kind(v),S.dry)
  b.paint('rubble',[i]);assert.equal(b.kind(v),S.rubble)
  b.paint('ice',[i]);b.end();b.end();b.end();b.end()

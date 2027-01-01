@@ -43,7 +43,7 @@ RAW = ROOT/'input/original'
 OUT = ROOT/'dist/battle'
 ACTORS = ['101','103','106','105','101T01','B18','B19','B20','B21','B15']
 VARIANTS = ['237','485Z','486Z','487Z','101T02','101T03','101T04','101T06']
-CLIPS = {'C01','C02','C03','Z01','Z02','Z03','Z04','Z05','Z07','Z12','Z14','T01','T02','T03','T04','T05','T06','X01','X02','X03','X04'}
+CLIPS = {'C01','C02','C03','Z01','Z02','Z03','Z04','Z05','Z07','Z12','Z14','T01','T02','T03','T04','T05','T06','X01','X02','X03','X04','X05'}
 
 def interface_frames():
     """Read local UI footage for journal surfaces and review comparisons."""
@@ -141,7 +141,11 @@ def build_frontend():
     (OUT/'loading.mjs').write_text('export default '+json.dumps(LOADING_IDS)+'\n',encoding='utf8')
     for name in ('qionghua.png','frozen.png'):
         shutil.copyfile(ROOT/'assets/battle'/name,OUT/name)
-    for name in ('index.html','main.mjs','chapter.mjs','frontend.mjs','actors.mjs','windows.mjs','hud.mjs','party.mjs','growth.mjs','progression.mjs'):
+    engine=ROOT/'node_modules/@astra/engine'
+    package=json.loads((engine/'package.json').read_text())
+    if package['version']!='0.33.0': raise ValueError('Astra lock mismatch')
+    shutil.copyfile(engine/package['exports']['./fx'],OUT/'fx.js')
+    for name in ('index.html','main.mjs','battle.mjs','aura.mjs','affinities.mjs','enemy-arts.mjs','enemy-data.mjs','art.mjs','casting.mjs','field.mjs','chapter.mjs','battle-save.mjs','frontend.mjs','actors.mjs','windows.mjs','hud.mjs','party.mjs','growth.mjs','progression.mjs'):
         shutil.copyfile(ROOT/'src/battle'/name,OUT/name)
     party=OUT/'party.mjs'
     party.write_text(party.read_text(encoding='utf8').replace('../../docs/HERO-SKILLS.json','./HERO-SKILLS.json'),encoding='utf8')

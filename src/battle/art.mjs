@@ -1,3 +1,5 @@
+import {enemySkills,artKey} from './enemy-arts.mjs'
+
 // The painted sheets have irregular row heights. Bounds are brush edges,
 // in native pixels. Keep a small inset so scaling never samples a neighbour.
 const sheets={
@@ -25,11 +27,24 @@ export function glyph(sheet,index){
  return '<i class="art" data-sprite="'+sheet+'-'+index+'" style="background-image:var(--'+sheet+');background-size:'+100*w/width+'% '+100*h/height+'%;background-position:'+100*left/(w-width)+'% '+100*top/(h-height)+'%"></i>'
 }
 export function skillIcon(id){
+ // Magic 5018 and 5702 share H_XS019. 5701 shares H_XS021 with 风卷尘生.
+ if(typeof id==='number'&&enemySkills[artKey(id)])id=artKey(id)
+ if(id==='sealFire')return skillIcon(5018)
+ if(id==='caveGust')return skillIcon(5021)
  if(['thrust','thunder','breeze'].includes(id))return skillIcon({thrust:5521,thunder:5012,breeze:5023}[id])
  if(id==='solarFlame')return '<span class="sigil">'+glyph('commands',0)+'</span>'
  if(id==='skySword'||id==='restore')return '<span class="sigil">'+glyph('emblems',id==='skySword'?7:8)+'</span>'
  const boss=['snow','frostBlade','rain','wangshu','burn','xihe'].indexOf(id)
  if(boss>=0)return '<span class="sigil">'+glyph('emblems',boss)+'</span>'
+ // Only player hotbar skills have a unique painted tile. Reuse existing
+ // family symbols for the bestiary and enemy logs, never grant a player art.
+ const enemy=enemySkills[id]
+ if(enemy){
+  const alias={lightning:5014,iceCharm:5000,windCharm:5018,taiyi:5522,coldSword:5004,waterDraw:5001}
+  const family=enemy.ally?(enemy.power?5023:5025):enemy.effect==='poison'?5511:
+   [5000,5006,5012,5018,5024,5521][enemy.school]
+  return skillIcon(alias[id]??family)
+ }
  if(id===5500)return '<span class="sigil">'+glyph('emblems',6)+'</span>'
  const spell=id>=5000&&id<=5029
  const special=id>=5501&&id<=5524

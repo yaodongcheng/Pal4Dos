@@ -15,8 +15,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
-from pal4_glb import decompose_frame_matrix, export_actor_glb  # noqa: E402
-from pal4_rw import parse_actor_dff  # noqa: E402
+from pal4_glb import decompose_frame_matrix, export_actor_glb, _quaternion_to_matrix  # noqa: E402
+from pal4_rw import parse_actor_dff, parse_original_anm  # noqa: E402
 
 
 RAW_ACTOR_ROOT = ROOT / "input" / "original" / "PALActor"
@@ -34,6 +34,48 @@ class TrsTests(unittest.TestCase):
 
 @unittest.skipUnless((RAW_ACTOR_ROOT / "101" / "101.dff").is_file(), "extracted PALActor inputs unavailable")
 class GlbExportTests(unittest.TestCase):
+    def test_sheared_rest_and_absolute_anm(self):
+        for model, index, clip in [('310',27,'C01'),('324',43,'C01'),('413',26,'Z01')]:
+            with self.subTest(model=model), tempfile.TemporaryDirectory() as directory:
+                folder = RAW_ACTOR_ROOT / model
+                actor = parse_actor_dff((folder / f'{model}.dff').read_bytes())
+                anm = parse_original_anm((folder / f'{clip}.anm').read_bytes(), clip)
+                output = Path(directory) / f'{model}.glb'
+                export_actor_glb(model, folder, output, animation_names=[clip])
+                raw = output.read_bytes()
+                size, = struct.unpack_from('<I', raw, 12)
+                doc = json.loads(raw[20:20+size])
+                nodes = doc['nodes']
+                helper, = [i for i,n in enumerate(nodes) if n.get('extras',{}).get('pal4AnmRest')]
+                self.assertEqual(nodes[helper]['children'], [index])
+                self.assertIn(helper, nodes[actor.frame_parents[index]]['children'])
+                self.assertEqual(doc['skins'][0]['joints'], list(actor.hierarchy))
+
+                def matrix(node):
+                    m = np.eye(4)
+                    m[:3,:3] = _quaternion_to_matrix(node['rotation']) * node.get('scale', [1,1,1])
+                    m[:3,3] = node.get('translation', [0,0,0])
+                    return m
+
+                np.testing.assert_allclose(matrix(nodes[helper]) @ matrix(nodes[index]),
+                    np.array(actor.frame_locals[index]).reshape(4,4).T, atol=1e-7, rtol=0)
+                animation, = doc['animations']
+                def channel(node, path):
+                    record, = [c for c in animation['channels'] if c['target']==dict(node=node,path=path)]
+                    sampler = animation['samplers'][record['sampler']]
+                    accessor = doc['accessors'][sampler['output']]
+                    view = doc['bufferViews'][accessor['bufferView']]
+                    offset = 28 + size + view['byteOffset'] + accessor.get('byteOffset',0)
+                    return np.frombuffer(raw, '<f4', view['byteLength']//4, offset).reshape(accessor['count'],-1)
+
+                for path, expected in [('translation',[0,0,0]),('rotation',[0,0,0,1]),('scale',[1,1,1])]:
+                    np.testing.assert_array_equal(channel(helper, path), [expected])
+                keys = anm.tracks[actor.hierarchy.index(index)]
+                np.testing.assert_allclose(channel(index,'translation'), [k.translation for k in keys], atol=1e-6)
+                rotations = np.array([k.rotation for k in keys])
+                rotations /= np.linalg.norm(rotations,axis=1,keepdims=True)
+                np.testing.assert_allclose(channel(index,'rotation'), rotations, atol=1e-6)
+
     def test_export_101_glb_structure(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "101.glb"

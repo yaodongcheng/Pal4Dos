@@ -53,34 +53,8 @@ function slots(){
 }
 // Serialize the tactical state only. Keep live meshes, bound getters, terrain
 // methods and the original actor/unit references owned by their runtimes.
-const fields=['round','index','explore','spurs','gold','loot','log','cask','spectators','sceneEffects']
-export function snapshot(game){
- const f=game.surface
- return JSON.parse(JSON.stringify({
-  stage:game.stage,site:!!game.site,order:game.order.map(u=>u.id),
-  state:Object.fromEntries(fields.map(k=>[k,game[k]])),
-  units:game.units,detached:[...game.detached],rewardIds:[...game.rewardIds],
-  observers:[...(game.sceneActors||[])].filter(([,a])=>a.group.visible&&a.shade?.visible)
-   .map(([key,a])=>[key,a.group.position.toArray(),a.group.rotation.y,a.clip.name]),
-  ground:[...f.active].map(i=>[i,f.kind[i],f.ttl[i],f.amount[i],f.sources.get(i)])
- },(_,v)=>v instanceof Set?{setValues:[...v]}:v))
-}
-export function restoreSnapshot(game,raw,prepare){
- const s=JSON.parse(JSON.stringify(raw),(_,v)=>Array.isArray(v?.setValues)?new Set(v.setValues):v)
- if(![-2,-1,1,2].includes(s.stage)||s.units.length!==game.units.length||
-    s.units.some((u,i)=>u.model!==game.units[i].model||u.id!==i)||!game.units[s.order[s.state.index]]||
-    s.order.some(i=>!game.units[i]))throw Error('存档版本不匹配')
- game.start(s.stage)
- if(s.site)prepare()
- else {delete game.site;game.sceneActors=new Map()}
- for(const k of fields)game[k]=s.state[k]
- for(const u of s.units)Object.assign(game.units[u.id],u)
- game.order=s.order.map(i=>game.units[i])
- game.detached=new Set(s.detached);game.rewardIds=new Set(s.rewardIds)
- const f=game.surface
- for(const i of [...f.active])f.set(i,0)
- for(const [i,k,duration,depth,source] of s.ground)f.set(i,k,{duration,depth,source:source??undefined})
-}
+import {snapshot} from './battle-save.mjs'
+export {snapshot,restoreSnapshot} from './battle-save.mjs'
 export function frontend({root,sound,game,choose,help,start,rest,restore}){
  const main=make('div',root,'menuRail');main.id='menuBoard'
  const story=make('div',root,'menuRail');story.hidden=true;story.id='storyBoard'

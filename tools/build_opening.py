@@ -23,7 +23,7 @@ OUT = ROOT / "dist" / "opening"
 BATTLE = ROOT / "dist" / "battle"
 DEST = ROOT / "dist" / "QingLuanFeng.html"
 SHARED_FILES = ["actors.mjs", "battle.css", "opening.css", "walnut.png", "clasp.png", "satchel.png", "silk.png"]
-ENGINE = ["audio.js", "core.js", "animation.js", "mesh-query.js"]
+ENGINE = ["audio.js", "core.js", "animation.js", "mesh-query.js", "elements.js"]
 
 
 def copy_runtime():
@@ -39,6 +39,9 @@ def copy_runtime():
         source = (ROOT / "src/battle" / name) if name in ("actors.mjs", "battle.css") else (
             ROOT / "src/opening" / name if name == "opening.css" else ROOT / "assets/battle" / name)
         shutil.copyfile(source, OUT / name)
+    for name in ("affinities.mjs","enemy-data.mjs"):
+        shutil.copyfile(ROOT / "src/battle" / name, OUT / name)
+        data["files"].append(name)
     from dialogue_ui import dialogue_sheet
     (OUT/'battle.css').write_text(dialogue_sheet()+(ROOT/'src/battle/battle.css').read_text(encoding='utf8'),encoding='utf8')
     shutil.copyfile(ROOT / "src/opening/index.html", OUT / "index.html")

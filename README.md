@@ -1,6 +1,6 @@
 # Pal4Dos
 
-[剧情试玩](dist/QingLuanFeng.html) · [系统现状](docs/story/RUNTIME.md) · [全剧情进度](docs/story/README.md) · [DSFlash 生产说明](docs/DSFLASH.md) · [恢复与验证](docs/REBUILD.md) · [进展](docs/PROGRESS.md)
+[剧情试玩](dist/QingLuanFeng.html) · [万妖演武](dist/EnemyArena.html) · [敌方招式与操作](docs/ENEMY-ARTS.md) · [系统现状](docs/story/RUNTIME.md) · [全剧情进度](docs/story/README.md) · [DSFlash 生产说明](docs/DSFLASH.md) · [恢复与验证](docs/REBUILD.md) · [进展](docs/PROGRESS.md)
 
 ## 战术战斗与角色成长 V1.0
 

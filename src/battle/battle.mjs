@@ -1,7 +1,10 @@
+import {enemySkills,artsFor,bindEnemy,enemySlot,m19,m19Ids,chooseArt} from './enemy-arts.mjs'
+import {monsters} from './enemy-data.mjs'
 import {createHeightField} from '@astra/engine/terrain'
 import {createGridPlanner,smoothRoute} from '@astra/engine/navigation'
 import {createMeshQuery} from '@astra/engine/mesh-query'
-import {createSurface} from '@astra/engine/elements'
+import {clock,contact,has,canReact,settle,loss} from './affinities.mjs'
+import {createSurface,createReactions} from '@astra/engine/elements'
 import {prepare,register,items} from './party.mjs'
 import {bookId} from './party.mjs'
 import {setupGrowth,grant} from './growth.mjs'
@@ -76,23 +79,9 @@ export const skills={
  guard:skill('守势',1,0,0,'self','恢复 14 点双甲，仅每回合一次。',0)
 }
 register(skills)
-// Role, skill and X clip ids from the supplied Monster / Magic / Stunt tables.
-for(const [key,source,title,clip,fx,effect,power,radius,desc] of [
- ['snow',5745,'雪舞冰封','X01',4,'ice',22,2.6,'凝结水面，法甲耗尽后减速。'],
- ['frostBlade',5837,'凝冰剑','X03',4,'ice',34,0,'寒剑穿透法甲，冻结湿身目标。'],
- ['rain',5742,'雨恨云愁','X01',1,'poison',16,2.1,'落雨积水，破法甲后中毒。'],
- ['wangshu',5831,'望舒冰舞','X04',4,'ice',21,2.7,'驱散强攻和反击，冻结水面。'],
- ['burn',5744,'燃冰焚炎','X01',3,'fire',23,2.6,'引燃地面，融冰化水。'],
- ['xihe',15100,'羲和斩','X03',3,'fire',33,0,'挥剑斩击，点燃落点。'],
- ['skySword',5833,'剑啸九天','X02',4,'ice',25,2.9,'剑气落下，冰封目标区域。'],
- ['solarFlame',5834,'羲和玄炎','X02',3,'fire',26,2.9,'玄炎落下，引燃目标区域。'],
- ['restore',5839,'归元真决','X04',1,'heal',32,12,'恢复己方全体生命。']
-])skills[key]={...skill(title,2,12,power,effect==='heal'?'heal':'mag',desc,fx,radius),source,clip,effect,
- boss:true,school:effect==='fire'?1:0,cooldown:key==='restore'?3:0}
-skills.thrust={...skill('刺芒剑',2,4,25,'phy','近身剑击。',4),source:15086,clip:'X01'}
-skills.thunder={...skill('雷咒',2,10,17,'mag','沿水面传导。',5,1.1),source:13041,effect:'bolt',clip:'X01'}
-skills.breeze={...skill('如沐春风',2,9,18,'heal','治疗一名同门。',1),source:13043,clip:'X01'}
-export const bossArts={'485Z':['thrust'],'487Z':['breeze'],'486Z':['thunder'],B20:['skySword','frostBlade','snow'],B19:['rain','wangshu'],B21:['solarFlame','xihe','burn','restore']}
+Object.assign(skills,enemySkills)
+// Compatibility for the M19 art inspector only. Combat uses monster IDs.
+export const bossArts=Object.fromEntries(m19Ids.map(id=>[monsters[id].model,artsFor(id)]))
 // Ground reactions are separate from damage and status. Only skills with
 // a physical footprint change the map. No extra actions are granted.
 const footprints={
@@ -101,37 +90,40 @@ const footprints={
  5012:'bolt',5014:'bolt',5015:'bolt',5017:'bolt',5018:'wind',5021:'wind',5022:'wind',
  5024:'rubble',5027:'sand',5029:'rubble',
  5501:'spark',5502:'spark',5506:'spark',5511:'poison',5513:'water',5515:'clean',
- 5742:'water',5744:'fire',5745:'ice',5831:'ice',5833:'ice',5834:'fire',5837:'ice',15100:'fire',
- 13041:'bolt',13043:'wind'
+
 }
 const terrainText={water:'洒水灭火，可结冰或导电',ice:'凝霜成冰，遇火融为水',fire:'点燃油脂与毒液，融冰蒸水',
  spark:'可引燃油脂与毒液',bolt:'沿相连水面传导',wind:'吹散蒸汽',rubble:'留下碎石，阻缓移动',
  sand:'铺设可燃油砂',poison:'留下可燃毒液',clean:'净化毒液与带电水面'}
 for(const s of Object.values(skills)){
- const ground=footprints[s.id??s.source]
+ const ground=s.ground??footprints[s.id]
  if(!ground)continue
  s.ground=ground
  s.groundRadius=s.radius||({spark:.65,rubble:1.25,sand:1.65,wind:2,bolt:.65}[ground]??1.25)
  s.terrainText=terrainText[ground]
 }
+const touch={[S.water]:'water',[S.fire]:'fire',[S.charge]:'charge',[S.poison]:'poison',[S.ice]:'frost'}
 export const hazardous=k=>k===S.fire||k===S.charge||k===S.poison
-export const abilities=u=>u.enemy?['move','hit',u.special]:u.bar
+export const abilities=u=>u.enemy?['move','hit',...(u.arts??[u.special])]:u.bar
 const cells=Array.from({length:W*H},(_,i)=>point(i))
 const area=(p,r)=>cells.flatMap((q,i)=>dist(p,q)<=r?[i]:[])
 const at=u=>cell(u.x,u.z)
 const face=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z)
 function unit(slot,i){
- const [model,name,x,z,hp,armor,ward,title,special]=slot,enemy=model.startsWith('B')||model.endsWith('Z')
- return {id:i,model,name,x,z,hp,max:hp,armor,ward,capA:armor,capW:ward,title,special,enemy,yaw:enemy?-Math.PI/2:Math.PI/2,ap:4,stun:0,react:true,used:new Set()}
+ if(!Array.isArray(slot))slot=enemySlot(slot.monsterId,slot.x,slot.z,slot)
+ const [model,name,x,z,hp,armor,ward,title,special,monsterId]=slot,enemy=!!monsterId||model.startsWith('B')||model.endsWith('Z')
+ const u={id:i,model,name,x,z,hp,max:hp,armor,ward,capA:armor,capW:ward,title,special,enemy,yaw:enemy?-Math.PI/2:Math.PI/2,ap:4,stun:0,react:true,used:new Set()}
+ if(monsterId)bindEnemy(u,monsterId)
+ return u
 }
 export class Battle{
- constructor({explore=false,chapter=false,growth='sample',rewards={}}={}){
+ constructor({explore=false,chapter=false,growth='sample',rewards={},roster}={}){
   this.stage=chapter?1:0
   this.spurs=[]
   this.floor=chapter?(x,z)=>this.site?.heightAt(x,z)??.56:floor
   this.base=chapter?Float32Array.from(cells,p=>Math.hypot(p.x,p.z)<=11.45?1:0):base
   this.ford=chapter?()=>false:ford
-  this.units=(chapter?peak:mapSlots).map(unit)
+  this.units=(roster??(chapter?peak:mapSlots)).map(unit)
   for(const u of this.units)u.floor=this.floor
 
   this.explore=explore
@@ -147,6 +139,7 @@ export class Battle{
   if(growth==='qionghua')this.loot.bag.push({key:bookId('5001'),n:1},{key:bookId('5019'),n:1})
   this.round=1;this.index=0;this.log=[];this.result='';this.events=[]
   this.surface=createSurface(W,H)
+  if(roster)return
   cells.forEach(({x,z},i)=>{if(this.ford(x,z))this.surface.set(i,S.water)})
   if(chapter){this.start(1,explore);return}
   for(const p of [{x:4,z:-1},{x:-4,z:2}])for(const i of area(p,1.1))this.surface.set(i,S.oil)
@@ -184,15 +177,19 @@ export class Battle{
   for(const u of this.units){
    const s=peak[u.id],absent=!ids.includes(u.id)
    Object.assign(u,{absent,name:s[1],x:s[2],z:s[3],hp:absent?0:u.max,armor:u.capA,ward:u.capW,
-    yaw:u.enemy?-Math.PI/2:Math.PI/2,ap:4,stun:0,react:true,acted:u.id===ids[0],status:{},cooldowns:{},robbed:false})
+    yaw:u.enemy?-Math.PI/2:Math.PI/2,ap:4,stun:0,react:true,acted:u.id===ids[0],status:{},elements:null,exposed:{},awake:false,cooldowns:{},robbed:false})
    u.used.clear()
   }
+  this.bindChapterEnemies()
   if(stage===-2){
    Object.assign(this.units[10],{name:'虚凉',x:3,z:0})
    Object.assign(this.units[6],{x:-3,z:0})
   }
   if(stage===-2)this.log=[]
   this.say(this.chapter.name+' · '+this.objective)
+ }
+ bindChapterEnemies(){
+  for(const u of this.units)if(u.enemy)bindEnemy(u,this.stage===-2&&u.id===10?2726:m19[u.id])
  }
  lead(u){
   if(!this.explore||!this.living.includes(u)||u.enemy)return false
@@ -261,12 +258,12 @@ export class Battle{
    if(j>=0)route.length=j+1
   }
   const danger=route.filter((q,i)=>i&&hazardous(this.kind(q))&&this.kind(q)!==this.kind(route[i-1]))
-  return {path:route,danger,cost:this.explore?0:Math.ceil(path.cost/5*(u.status.haste?.5:1)*(u.status.slow?2:1)-1e-7)}
+  return {path:route,danger,cost:this.explore?0:Math.ceil(path.cost/5*(u.status.haste?.5:1)*(u.status.slow?2:1)/clock(u).multiplier('speed')-1e-7)}
  }
  // The planner owns discrete costs and hazard events. Keep their step numbers
  // while replacing grid zigzags with safe continuous movement.
  trace(path,u=this.actor){
-  const threats=this.explore||u.status.hide?[]:this.living.filter(e=>e.enemy!==u.enemy&&e.react&&!e.stun)
+  const threats=this.explore||u.status.hide?[]:this.living.filter(e=>e.enemy!==u.enemy&&canReact(e))
   const same=(p,q)=>this.kind(p)===this.kind(q)&&
    (!this.explore||this.alarm(p)===this.alarm(q))&&threats.every(e=>(dist(p,e)<=2)===(dist(q,e)<=2))
   const guard=([x,z],[bx,bz],i)=>{
@@ -305,13 +302,21 @@ export class Battle{
  plan(key,p,target=null){
   const u=this.actor,s=skills[key],bad=error=>({error,key}),one=!s?.radius
   if(!s||this.result||u.hp<=0||!p||at(p)<0||this.stage&&!this.base[at(p)])return bad('超出战场')
-  if(this.stage&&u.enemy&&!['move','hit'].includes(key)&&!bossArts[u.model]?.includes(key))return bad('非本角色招式')
-  if(!u.enemy&&key!=='hit'&&key!=='move'&&!s.id)return bad('没有此招式')
-  if(s.source&&!bossArts[u.model]?.includes(key))return bad('非本角色招式')
+  if((this.stage||u.monsterId)&&u.enemy&&!['move','hit'].includes(key)&&!u.arts?.includes(key))return bad('非本角色招式')
+  if(!u.enemy&&key!=='hit'&&key!=='move'&&!s.id&&!u.arts?.includes(key))return bad('没有此招式')
+  if(s.source&&(!u.enemy||!u.monsterId||!monsters[u.monsterId].bindings[s.source]))return bad('非本角色招式')
+  if(!clock(u).allows('act'))return bad('冻结中')
+  if(key==='move'&&!clock(u).allows('move'))return bad('定身中')
   if(s.id&&!u.enemy){
    if(!s.owners.includes(u.model)||!u.known.includes(key))return bad('尚未习得此技能')
    if(!u.memory.includes(key))return bad('未记忆此技能')
   }
+  if(u.status.seal&&(s.source||s.id))return bad('封招中')
+  if(s.self&&target&&target!==u)return bad('仅限自身')
+  if(s.self){target=u;p=u}
+  if(s.source&&target&&s.ally!==(target.enemy===u.enemy))return bad('阵营不符')
+  if(s.summon&&!this.summonSites(u,s).length)return bad('无法召来援军')
+  if(s.effect==='stealGold'&&!this.gold)return bad('没有金钱')
   if(u.cooldowns[key])return bad('技能冷却中')
   if(s.effect==='sword'&&!u.status.sword)return bad('需先施放五灵归宗')
   if(s.effect==='coin'&&this.gold<1000)return bad('金钱不足')
@@ -324,8 +329,8 @@ export class Battle{
   if(key==='move'){
    const r=this.route(u,p)
    if(!r)return bad('无法通行')
-   const threats=this.explore?[]:this.living.filter(e=>!u.status.hide&&e.enemy!==u.enemy&&e.react&&!e.stun&&r.path.some((q,i)=>i&&dist(q,e)>2&&dist(r.path[i-1],e)<=2))
-   return {...r,key,p,threats,error:r.cost>u.ap?'行动点不足':null}
+   const threats=this.explore?[]:this.living.filter(e=>!u.status.hide&&e.enemy!==u.enemy&&canReact(e)&&r.path.some((q,i)=>i&&dist(q,e)>2&&dist(r.path[i-1],e)<=2))
+   return {...r,...this.previewRoute(u,r.path),key,p,threats,error:r.cost>u.ap?'行动点不足':null}
   }
   if(s.ap>u.ap)return bad('行动点不足')
   if(one&&s.type!=='self'&&(!target||(s.type==='heal')!==(u.enemy===target.enemy)))return bad(s.type==='heal'?'请选择队友':'请选择敌人')
@@ -339,20 +344,61 @@ export class Battle{
   const footprint=ground&&s.groundRadius!==s.radius?area(p,s.groundRadius??.8):region.slice()
   if(ground==='wind')for(let t=0;t<=1;t+=.025)footprint.push(cell(u.x+(p.x-u.x)*t,u.z+(p.z-u.z)*t))
   const changes=ground?this.reactions(ground,footprint):[]
+  const primary=new Set(region)
   if(ground==='bolt'){
    const all=new Set(region)
    for(const {i} of changes)all.add(i)
    region.splice(0,region.length,...all)
   }
   const targets=one&&ground!=='bolt'?[target]:this.living.filter(v=>region.includes(at(v))&&
-    (s.type==='heal'?u.enemy===v.enemy:!s.boss&&['fire','ice','bolt'].includes(ground)||u.enemy!==v.enemy))
+    (s.type==='heal'?u.enemy===v.enemy:!s.source&&['fire','ice','bolt'].includes(ground)||u.enemy!==v.enemy))
+  if(s.source&&!targets.length)return bad('没有有效目标')
   const back=(key==='hit'||key==='stab')&&Math.cos(face(target,u)-target.yaw)<-.4
   const bonus=s.type==='phy'?(u.stats[s.range>=5?1:0]-10)*3+(key==='hit'&&u.equip['武器']?6:0):
    s.type==='mag'||s.type==='heal'?(u.stats[2]-10)*3:0
   const boost=s.type==='phy'?1+(u.status.might?.25:0)+(u.status.rage?.4:0):1
   const rune=u.rune&&s.school===2?5:0
   const damage=s.power?Math.round((s.power+bonus+rune)*boost*(back?1.5:high?1.25:1)):0
-  return {key,p:{x:p.x,z:p.z},cost:s.ap,targets,region,damage,high,back,changes}
+  const plan={key,p:{x:p.x,z:p.z},cost:s.ap,targets,region,damage,high,back,changes,hits:{},contacts:[]}
+  for(const v of targets){
+   const secondary=ground==='bolt'&&!primary.has(at(v))
+   const n=secondary?Math.round(damage*.4):damage
+   if(secondary)plan.hits[v.id]=n
+   if(!ground&&s.effect!=='clean'&&!u.status.coldSword&&!['chill','poison'].includes(s.effect))continue
+   const cold=!!(u.status.coldSword&&damage&&s.type!=='heal')
+   const broken=v.ward<=(s.type==='mag'?n:0)+(cold?12:0)+(key==='hit'&&u.status.flame?14:0)
+   const kind=ground==='spark'&&changes.some(c=>c.i===at(v)&&c.to===S.fire)?'fire':ground
+   plan.contacts.push(contact(v,{kind,wet:[S.water,S.charge].includes(this.kind(v)),broken,
+    source:u.id,skill:key,round:this.round,clean:s.effect==='clean',poison:s.effect==='poison',
+    cold:cold||s.effect==='chill',secondary,root:s.id===5017}))
+  }
+  // Bystanders on a newly painted tile receive contact, never a second direct hit.
+  for(const v of this.living){
+   if(targets.includes(v))continue
+   const c=changes.find(c=>c.i===at(v))
+   if(!c)continue
+   const kind=touch[c.to]??(c.to===S.steam&&ground==='water'?'water':null)
+   if(kind)plan.contacts.push(contact(v,{kind,source:u.id,skill:key,round:this.round}))
+  }
+  return plan
+ }
+ summonSites(u,s){
+  const remaining=s.count-this.living.filter(t=>t.summoner===u.id&&t.monsterId===s.summon).length
+  if(remaining<=0||this.living.length>=24)return []
+  const sites=[]
+  for(const q of area(u,2.5).map(point).sort((a,b)=>dist(a,u)-dist(b,u))){
+   if(this.open(q,u)&&dist(u,q)>=1.2&&!hazardous(this.kind(q))&&sites.every(t=>dist(t,q)>=1.2))sites.push(q)
+   if(sites.length===remaining||this.living.length+sites.length===24)break
+  }
+  return sites
+ }
+ reinforce(u,s){
+  for(const q of this.summonSites(u,s)){
+   const v=unit(enemySlot(s.summon,q.x,q.z),this.units.length)
+   prepare(v);v.floor=this.floor;v.summoner=u.id
+   this.units.push(v);this.order.push(v)
+   this.events.push({id:v.id,type:'summon',msg:'应召参战'})
+  }
  }
  lose(u,n,type,cause){
   if(!u.hp)return
@@ -362,25 +408,64 @@ export class Battle{
   u.hp=Math.max(0,u.hp-n+blocked)
   if(!u.hp&&u.status.rebirth){delete u.status.rebirth;u.hp=Math.ceil(u.max*.4);this.say(u.name+' 苏合通窍 · 复生')}
   this.events.push({id:u.id,msg:(blocked?'破甲 '+blocked+' ':'')+(n>blocked?'−'+(n-blocked):''),type,dead:!u.hp})
-  if(!u.hp)this.say(u.name+' 倒下了')
+  if(!u.hp){u.elements=null;this.say(u.name+' 倒下了')}
   else if(cause)this.say(u.name+' · '+cause+' −'+n)
  }
- hazard(u,previous=S.dry){
-  const k=this.kind(u)
-  if(previous!==k&&hazardous(k)){
-   this.lose(u,11,'mag',land[k])
-   if(k===S.poison&&!u.ward)u.status.poison=2
+ attach(u,result){
+  if(!u.hp)return
+  u.elements=result.next
+  if(result.changes.length){
+   const msg=result.changes.join('、')
+   this.events.push({id:u.id,type:'element',msg,states:u.elements.states})
+   this.say(u.name+' · '+msg)
   }
+ }
+ previewRoute(u,path){
+  // Fork the same contact rules, including ignition of connected fuel.
+  const sim=Object.create(this)
+  sim.units=this.units.map(v=>({...v,status:{...v.status},exposed:{...v.exposed}}))
+  sim.surface=createSurface(W,H)
+  for(const i of this.surface.active)sim.surface.set(i,this.surface.kind[i],{source:this.surface.sources.get(i)})
+  sim.events=[];sim.log=[]
+  const walker=sim.units[u.id]
+  for(const q of path.slice(1)){
+   const previous=sim.kind(walker)
+   Object.assign(walker,q);sim.hazard(walker,previous)
+   if(!walker.hp)break
+  }
+  return {contactLoss:u.hp-walker.hp,contacts:sim.events.filter(e=>e.type==='element').map(e=>({id:e.id,changes:[e.msg]})),
+   changes:[...sim.surface.dirty].filter(i=>sim.surface.kind[i]!==this.surface.kind[i]).map(i=>({i,from:this.surface.kind[i],to:sim.surface.kind[i]}))}
+ }
+ hazard(u,previous=S.dry,damageOnly=false){
+  if(!u.hp)return
+  const i=at(u),k=this.kind(u)
+  if(k===previous)return
+  const flame=u.elements?.states.find(e=>e.id==='burn')
+  if(flame&&(k===S.oil||k===S.poison)){
+   const changes=this.reactions('fire',[i])
+   this.commitSurface(changes,{source:flame.source,via:u.id})
+   for(const v of this.living)if(v!==u&&changes.some(c=>c.i===at(v)))this.hazard(v)
+   return
+  }
+  if(!touch[k])return
+  const origin=this.surface.sources.get(i),source=typeof origin==='object'?origin?.source:origin
+  if((k===S.fire||k===S.charge)&&u.exposed?.[k]!==this.round){
+   ;(u.exposed??={})[k]=this.round
+   this.lose(u,loss(u,touch[k]),'true',land[k])
+   Object.assign(this.events.at(-1),{source,via:origin?.via})
+  }
+  if(u.hp&&!damageOnly)this.attach(u,contact(u,{kind:touch[k],source,via:origin?.via,round:this.round}))
  }
  push(u,v){
   const angle=face(u,v),start={x:v.x,z:v.z},before=this.floor(v.x,v.z)
   for(let j=1;j<=5;j++){
    const p=point(cell(start.x+Math.sin(angle)*j*.5,start.z+Math.cos(angle)*j*.5))
    if(!this.open(p,v)){this.lose(v,12,'phy','撞击');break}
-   Object.assign(v,p)
+   const previous=this.kind(v)
+   Object.assign(v,p);this.hazard(v,previous)
+   if(!v.hp)break
   }
   if(before-this.floor(v.x,v.z)>.85)this.lose(v,16,'true','跌落')
-  this.hazard(v)
  }
  check(){
   if(this.stage===2&&!this.units[3].hp)this.result='胜利'
@@ -401,10 +486,11 @@ export class Battle{
   if(s.cooldown)u.cooldowns[key]=s.cooldown
   if(key==='move'){
    const walked=[plan.path[0]]
+   plan.departure=u.elements?.states??[]
    for(const q of plan.path.slice(1)){
     const start=this.events.length
     if(!this.explore)for(const e of this.living){
-     if(!u.status.hide&&e.enemy!==u.enemy&&e.react&&!e.stun&&dist(e,u)<=2&&dist(e,q)>2){
+     if(!u.status.hide&&e.enemy!==u.enemy&&canReact(e)&&dist(e,u)<=2&&dist(e,q)>2){
       e.react=false;this.lose(u,19,'phy',e.name+' 借机攻击')
      }
     }
@@ -425,16 +511,27 @@ export class Battle{
    const effect=s.effect||key
    if(effect==='escape'){this.result='撤离';return plan}
    if(effect==='coin')this.gold-=1000
+   if(effect==='stealGold')this.gold=Math.max(0,this.gold-(s.source===5811?9999:30))
+   if(s.summon)this.reinforce(u,s)
+   if(s.forms){
+    const id=s.forms[(this.round-1)%s.forms.length]
+    bindEnemy(u,id)
+    for(const k of u.arts)if(skills[k].forms)u.cooldowns[k]=s.cooldown
+   }
+   const cold=u.status.coldSword&&plan.damage&&s.type!=='heal'
+   if(cold)delete u.status.coldSword
    for(const v of plan.targets){
+    const dealt=plan.hits[v.id]??plan.damage
     const armor=n=>v.armor=Math.min(v.capA,v.armor+n)
     const ward=n=>v.ward=Math.min(v.capW,v.ward+n)
     if(effect==='steal'){v.robbed=true;this.gold+=250}
     if(effect==='melt')v.armor=Math.max(0,v.armor-24)
     if(effect==='inspire'){armor(12);ward(12);v.status.haste=v.status.might=2}
+    if(effect==='coldSword'){ward(22);v.status.coldSword=3}
     if(effect==='armor')armor(28)
     if(effect==='ward')ward(32)
     if(effect==='barrier'){armor(24);ward(24)}
-    if(effect==='clean'){v.stun=0;delete v.status.poison;delete v.status.slow;if(s.id===5003)ward(20)}
+    if(effect==='clean'){v.stun=0;delete v.status.slow;if(s.id===5003)ward(20)}
     if(effect==='rage')v.armor=Math.max(0,v.armor-12)
     if(['rebirth','might','haste','hide','flame','rage','reflect'].includes(effect))v.status[effect]=2
     if(s.id===5522)v.status.sword=2
@@ -444,36 +541,48 @@ export class Battle{
      if(amount)this.events.push({id:v.id,msg:'+'+amount,type:'heal',revive:effect==='revive'})
      continue
     }
-    if(effect==='stun'&&!v.ward)v.stun=1
+    if(effect==='stun'&&!dealt&&!v.ward)v.stun=1
     if(!plan.damage)continue
-    const wet=[S.water,S.charge].includes(this.kind(v))
-    this.lose(v,plan.damage,s.type)
+    const before=v.hp
+    this.lose(v,dealt,s.type)
+    if(effect==='drain'){
+     const amount=Math.min(u.max-u.hp,Math.floor((before-v.hp)/2))
+     if(amount>0){u.hp+=amount;this.events.push({id:u.id,msg:'+'+amount,type:'heal'})}
+    }
+    if(cold)this.lose(v,12,'mag','九幽淬寒剑')
+    if(!v.ward&&effect==='seal')v.status.seal=2
     if(key==='hit'&&u.status.flame)this.lose(v,14,'mag','火暖魄')
     if(v!==u&&v.status.reflect)this.lose(u,10,'mag','反击')
-    if(!v.ward&&effect==='poison')v.status.poison=2
-    if(!v.ward&&key==='snow')v.status.slow=2
-    if(key==='wangshu'){delete v.status.reflect;delete v.status.might}
+    if(effect==='dispel'){delete v.status.reflect;delete v.status.might}
     if(!v.armor&&effect==='slow')v.status.slow=2
     if(!v.ward&&effect==='execute'&&v.hp<v.max/3)this.lose(v,v.hp,'true','魂梦魅曲')
-    if(v.hp&&!v.ward&&(effect==='stun'||wet&&['bolt','ice'].includes(s.ground))){
-     v.stun=1;this.events.push({id:v.id,msg:effect==='ice'?'冻结':'麻痹',type:'mag'})
-    }
-    if(v.hp&&['wind','shove','gust'].includes(effect))this.push(u,v)
+    if(v.hp&&!v.ward&&effect==='stun'&&s.ground!=='bolt')v.stun=1
    }
    this.commitSurface(plan.changes,u.id)
+   for(const result of plan.contacts){
+    const v=this.units[result.id]
+    this.attach(v,result)
+    if(!plan.targets.includes(v)&&[S.fire,S.charge].includes(this.kind(v)))this.hazard(v,S.dry,true)
+   }
+   for(const v of plan.targets){
+    if(v.hp&&['wind','shove','gust'].includes(effect))this.push(u,v)
+   }
   }
   this.check();return plan
  }
  reactions(key,region){
-  const f=this.surface,spread=new Set(region),changes=[]
+  const f=this.surface,base=this.base,seen=new Set(),changes=[]
   const fuel=k=>k===S.oil||k===S.poison
   const wet=k=>k===S.water||k===S.charge
-  for(const i of spread){
+  const queue=createReactions([{type:'tile',run({i,depth,lit},push){
+   if(seen.has(i)||!base[i]||f.kind[i]===S.stone)return
+   seen.add(i)
    const k=f.kind[i]
-   if(!this.base[i]||k===S.stone)continue
-   const ignite=key==='fire'||key==='spark'&&fuel(k)||['poison','sand'].includes(key)&&k===S.fire
-   if(ignite||key==='bolt'&&wet(k)){
-    f.neighbors(i,j=>{if(ignite?fuel(f.kind[j]):wet(f.kind[j]))spread.add(j)})
+   const ignite=lit||key==='fire'||key==='spark'&&fuel(k)||['poison','sand'].includes(key)&&k===S.fire
+   if(depth<6&&(ignite||key==='bolt'&&wet(k))){
+    f.neighbors(i,j=>{
+     if(!seen.has(j)&&(ignite?fuel(f.kind[j]):wet(f.kind[j])))push({type:'tile',key:j,i:j,lit:ignite})
+    })
    }
    let next
    if(ignite)next=k===S.ice?S.water:wet(k)?S.steam:S.fire
@@ -487,7 +596,9 @@ export class Battle{
    else if(key==='rubble')next=S.rubble
    else if(key==='clean'&&(k===S.poison||k===S.charge))next=k===S.charge?S.water:S.dry
    if(next!=null)changes.push({i,from:k,to:next})
-  }
+  }}],{budget:W*H,maxDepth:6})
+  for(const i of region)queue.push({type:'tile',key:i,i})
+  while(queue.pending)queue.step()
   return changes
  }
  commitSurface(changes,source){
@@ -497,9 +608,13 @@ export class Battle{
  end(){
   this.events=[]
   if(this.result)return
-  for(let k=0;k<30;k++){
+  for(let k=0;k<=this.order.length*2;k++){
+   settle(this,this.actor)
+   this.check()
+   if(this.result)return
    this.index++
    if(this.index===this.order.length){
+    if(this.roundComplete?.())return
     this.index=0;this.round++
     // Settle the old round before starting a fresh one-turn meltwater timer.
     const thaw=[]
@@ -514,43 +629,25 @@ export class Battle{
    const u=this.actor
    if(!u.hp)continue
    for(const key in u.cooldowns)if(!--u.cooldowns[key])delete u.cooldowns[key]
-   if(u.status.poison)this.lose(u,12,'true','中毒')
    for(const key in u.status)if(!--u.status[key])delete u.status[key]
    this.hazard(u);this.check()
    if(this.result)return
    if(!u.hp)continue
-   if(u.stun){u.stun--;this.say(u.name+' 受控 · 跳过行动');continue}
-   u.ap=Math.min(6,4+(u.acted?u.ap:0));u.acted=true;u.used.clear();return
+   if(u.stun||!clock(u).allows('act')){if(u.stun)u.stun--;u.ap=0;this.say(u.name+' 受控 · 跳过行动');continue}
+   u.ap=Math.min(6,4+(u.acted?u.ap:0))-(has(u,'shock')?2:0);u.acted=true;u.used.clear();return
   }
  }
  // Utility scores use the same plans as the player. Avoid friendly splash.
  decide(){
   const u=this.actor,foes=this.living.filter(v=>v.enemy!==u.enemy).sort((a,b)=>dist(a,u)-dist(b,u))
   let best=null,score=0
-  if(this.stage&&u.enemy){
-   if(u.special==='breeze'){
-    const patient=this.living.filter(t=>t.enemy&&t.max-t.hp>=12&&!this.plan('breeze',t,t).error)
-     .sort((a,b)=>a.hp/a.max-b.hp/b.max)[0]
-    if(patient)return {key:'breeze',p:patient,target:patient}
-   }
-   const moves=bossArts[u.model]
-   if(moves.includes('restore')&&this.living.some(v=>v.enemy&&v.max-v.hp>=32)&&!this.plan('restore',u,u).error)
-    return {key:'restore',p:u,target:u}
-   const offensive=moves.filter(k=>skills[k].type!=='heal')
-   // Rotate the opening pair so a third skill cannot starve behind the 4 AP budget.
-   for(let i=0;i<offensive.length;i++){
-    const key=offensive[(i+(this.round-1)*2)%offensive.length]
-    const viable=foes.map(v=>this.plan(key,v,v)).filter(p=>!p.error&&p.targets.every(t=>!t.enemy))
-    viable.sort((a,b)=>b.targets.length-a.targets.length)
-    if(viable.length){
-     const p=viable[0]
-     return {key,p:p.p,target:skills[key].radius?null:p.targets[0]}
-    }
-   }
+  if(u.monsterId){
+   const move=chooseArt(this,u,foes,skills,hazardous,at)
+   if(move||u.ap<2||u.used.size)return move
   }
   const attacks=u.enemy?['hit',u.special,'bolt','fire','wind']:['hit',...u.memory.filter(k=>skills[k].power&&['phy','mag'].includes(skills[k].type)&&skills[k].effect!=='coin')]
-  for(const v of foes)for(const key of new Set(attacks)){
-   if(u.enemy&&key!==u.special&&key!=='hit'&&!(key==='bolt'&&this.kind(v)===S.water)&&!(key==='wind'&&u.special==='shove'))continue
+  if(!u.monsterId)for(const v of foes)for(const key of new Set(attacks)){
+   if(u.enemy&&key!==u.special&&key!=='hit'&&!(key==='bolt'&&(this.kind(v)===S.water||has(v,'wet')))&&!(key==='wind'&&u.special==='shove'))continue
    const p=this.plan(key,v,v)
    if(p.error||!p.damage||skills[key].type==='heal')continue
    const value=p.targets.reduce((n,t)=>n+(t.enemy===u.enemy?-2:this.stage===2&&t.id===3?3:1)*(p.damage+(t.hp+t[skills[key].type==='phy'?'armor':'ward']<=p.damage?45:0)),0)/p.cost
@@ -560,7 +657,7 @@ export class Battle{
   const v=foes[0]
   if(!v)return null
   // Reserve AP for the cast. Prefer open high ground over a full sprint into melee.
-  const skill=skills[u.special]
+  const skill=skills[u.arts?.find(k=>skills[k].type!=='heal'&&!u.cooldowns[k])??u.special]
   if(u.enemy&&skill.type!=='heal'&&u.ap>skill.ap&&skill.range>3&&!u.used.has(u.special)){
    const reach=(u.ap-skill.ap)*2.5
    const candidates=cells.filter(q=>dist(q,u)<=reach&&dist(q,u)>.4&&this.open(q,u)&&
@@ -581,6 +678,6 @@ export class Battle{
     if(!this.plan('move',p).error)return {key:'move',p}
    }
   }
-  return this.stage||!u.enemy||u.used.has('guard')?null:{key:'guard',p:u,target:u}
+  return u.monsterId||this.stage||!u.enemy||u.used.has('guard')?null:{key:'guard',p:u,target:u}
  }
 }

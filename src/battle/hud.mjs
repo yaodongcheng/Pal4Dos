@@ -1,4 +1,5 @@
 import {skills,abilities} from './battle.mjs'
+import {states,has,describe,labels} from './affinities.mjs'
 import {traits} from './party.mjs'
 import {drawBar} from './windows.mjs'
 export const $=id=>document.getElementById(id)
@@ -123,11 +124,21 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
  const avatar=u=>'<img alt="'+u.name+'" src="'+portraits[u.model]+'">'
  const badges=u=>{
   const k=game.kind(u),list=[]
+  const details=describe(u,game.units)
+  states(u).forEach(({id,remaining},i)=>list.push([{
+   burn:'fire',poison:'poison',wet:'water',chill:'ice',frozen:'ice',shock:'bolt',root:'earth'
+  }[id],labels[id]+' '+remaining,details[i]]))
   if(u.stun)list.push(['ice','受控'])
-  for(const [k,n] of Object.entries(u.status))list.push([k==='poison'?'poison':'guard',traits[k]+' '+n])
-  if(k)list.push([['','water','fire','fire','ice','bolt','earth','wind','poison','earth'][k],land[k]])
+  for(const [k,n] of Object.entries(u.status))list.push(['guard',(traits[k]??({seal:'封招',coldSword:'淬寒'}[k]??k))+' '+n])
+  if(k){
+   const icon=['','water','fire','fire','ice','bolt','earth','wind','poison','earth'][k]
+   const badge=list.find(([key])=>key===icon)
+   const ground='地表·'+land[k]
+   if(badge)badge[2]=(badge[2]??badge[1])+' · '+ground
+   else list.push([icon,ground])
+  }
   if(u.used.has('guard'))list.push(['guard','守势'])
-  return list.map(([icon,label])=>'<span class="badge" style="--h:'+tints[icon]+'" title="'+label+'">'+symbol(icon)+'<em>'+label+'</em></span>').join('')
+  return list.map(([icon,label,detail])=>'<span class="badge" style="--h:'+tints[icon]+'" title="'+(detail??label)+'">'+symbol(icon)+'<em>'+label+'</em></span>').join('')
  }
  function target(u,detail='',after){
   const box=$('target');box.hidden=!u
@@ -156,7 +167,7 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
    $('turn').textContent=current==='move'?u.name+' · '+(game.stage===-2?'同门相争':game.detached.has(u.id)?'单独行动':'队伍同行'):skills[current].title+' · 开战'
   }
   const sorted=[...game.order.slice(game.index),...game.order.slice(0,game.index)].filter(a=>a.hp)
-  $('order').innerHTML=sorted.map(a=>'<button data-id="'+a.id+'" title="'+stats(a)+'" class="portrait '+(a.enemy?'enemy ':'')+(a===u?'active':'')+'">'+avatar(a)+bar('hp',a.hp,a.max)+(a===u?'<b>'+a.name+'</b>':'')+'</button>').join('')
+  $('order').innerHTML=sorted.map(a=>'<button data-id="'+a.id+'" title="'+[stats(a),...describe(a,game.units)].join(' · ')+'" class="portrait '+(has(a,'frozen')?'iced ':'')+(a.enemy?'enemy ':'')+(a===u?'active':'')+'">'+avatar(a)+bar('hp',a.hp,a.max)+(a===u?'<b>'+a.name+'</b>':'')+'</button>').join('')
   const party=game.storyCast?game.storyCast.filter(a=>!a.unit.enemy).map(a=>game.units.find(b=>b.model===a.unit.model)):game.units.filter(a=>!a.enemy&&(!a.absent||game.sceneActors?.has(a.model)))
   $('party').innerHTML=party.map(a=>'<button title="'+stats(a)+'" data-id="'+a.id+'" class="hero '+(a===u?'active':'')+'" '+(game.storyCast||a.hp||skills[current]?.effect==='revive'?'':'disabled')+'>'+avatar(a)+bars(a.absent?{...a,hp:a.max}:a)+'<span class="buffs">'+badges(a)+'</span></button>').join('')
   for(const node of document.querySelectorAll('[data-id]')){
@@ -182,7 +193,7 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
   for(const a of game.units){
    const tag=tags[a.id]
    tag.className='tag '+(a.enemy?'enemy ':'')+(a===u?'active':'')
-   tag.innerHTML='<b>'+(a.stun?'❄ ':'')+a.name+'</b>'+bars(a)
+   tag.innerHTML='<b>'+(has(a,'frozen')?'❄ ':a.stun?'✦ ':'')+a.name+'</b>'+bars(a)
   }
   drawBar(u,current,busy,portraits,select)
   $('end').disabled=busy||u.enemy||!!game.result

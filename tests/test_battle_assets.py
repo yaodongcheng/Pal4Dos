@@ -63,16 +63,29 @@ class AssetTests(unittest.TestCase):
     def test_battle_effect_timelines(self):
         plans=json.loads((OUT/'skill-plans.json').read_bytes())
         bank=json.loads((OUT/'skill-pack.json').read_bytes())
-        self.assertEqual(len(plans),63)
+        self.assertEqual(len(plans),72)
         bosses={int(k):p for k,p in plans.items() if p['stunt'].get('boss')}
-        self.assertEqual(set(bosses),{5742,5831,5744,5745,5833,5834,5837,5839,15100})
+        original = {5742,5831,5744,5745,5833,5834,5837,5839,15100}
+        receivers = {15086:'H_TM01_4',15087:'H_495_X01',13041:'H_XS013',13042:'H_XS015',
+                     13043:'H_XS023',13044:'H_XS001',13045:'H_XS019',5832:'H_B19_X06.1'}
+        self.assertEqual(set(bosses), original | set(receivers) | {5830})
         for num,p in bosses.items():
             model=p['stunt']['boss']
             prefix='H_'+model+'_'+p['clip']
             self.assertIn(p['clip'],self.data['events'][model])
-            self.assertTrue(all(l['e']['name'].startswith(prefix) for l in p['layers']))
-            self.assertTrue(p['cues'] and p['stunt']['release']>0)
-            self.assertTrue(any(l['target'] and l['start']==p['stunt']['release'] for l in p['layers']))
+            if num in original or num==5830:
+                self.assertTrue(all(l['e']['name'].startswith(prefix) for l in p['layers']))
+            if num!=15086:
+                self.assertTrue(p['cues'])
+            self.assertGreater(p['stunt']['release'],0)
+            if num==5830:
+                self.assertEqual(p['stunt']['mode'],'self')
+                self.assertFalse(any(l['target'] for l in p['layers']))
+            else:
+                target=next(l for l in p['layers'] if l['target'])
+                self.assertEqual(target['start'],p['stunt']['release'])
+                if num in receivers:
+                    self.assertEqual(target['e']['name'],receivers[num])
             self.assertLessEqual(p['stunt']['release'],min(p['hits']))
         self.assertEqual([round(t,2) for t in bosses[5833]['hits']],[9.8,10,10.2,10.4,11.5])
         for key,p in plans.items():

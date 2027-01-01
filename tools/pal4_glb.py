@@ -285,31 +285,56 @@ def export_actor_glb(
     actor_directory = Path(actor_directory)
     output_path = Path(output_path)
     actor = parse_actor_dff((actor_directory / f"{model}.dff").read_bytes())
-    all_animation_paths = sorted(actor_directory.glob("*.anm"), key=lambda item: item.name)
+    all_animation_paths = sorted((p for p in actor_directory.iterdir() if p.suffix.casefold()==".anm"),
+                                 key=lambda item: item.name)
+    # Windows PAL paths are case-insensitive (e.g. 327/c01.anm); the runtime
+    # looks up the exact action key from the scene manifest.
+    requested = None if animation_names is None else {name.casefold(): name for name in animation_names}
     selected_animations: dict[str, AnimationClip] = {}
     for path in all_animation_paths:
-        if animation_names is not None and path.stem not in animation_names:
+        name = path.stem if requested is None else requested.get(path.stem.casefold())
+        if name is None:
             continue
-        clip = parse_original_anm(path.read_bytes(), path.stem)
+        if name in selected_animations:
+            raise ValueError(f"{model}: ambiguous ANM {name}")
+        clip = parse_original_anm(path.read_bytes(), name)
         if len(clip.tracks) != len(actor.hierarchy):
             raise ValueError(
                 f"{path.name}: {len(clip.tracks)} tracks != {len(actor.hierarchy)} HAnim joints"
             )
-        selected_animations[path.stem] = clip
+        selected_animations[name] = clip
+    if requested is not None:
+        missing = set(requested.values()) - selected_animations.keys()
+        if missing:
+            raise ValueError(f"{model}: missing ANM {sorted(missing)}")
 
     builder = _GlbBuilder()
     doc = builder.doc
     frame_count = len(actor.frame_parents)
+    # Preserve DFF frame indices, HAnim joint order and inverse binds. For
+    # sheared rest frames, factor the basis into two legal glTF nodes U S Vt.
+    # PAL ANM keys replace the entire local frame, not a delta from the bind.
+    rest_parents = {}
     for index, name in enumerate(actor.frame_names):
         try:
             translation, rotation, scale = decompose_frame_matrix(actor.frame_locals[index])
         except ValueError:
-            if preview_notes is None or index not in actor.hierarchy or not selected_animations:
+            matrix = _column_major_to_rows(actor.frame_locals[index])
+            left, singular, right = np.linalg.svd(matrix[:3, :3])
+            if singular.min() < 1e-8:
                 raise
-            # A glTF node animated with TRS cannot store a sheared rest matrix.
-            key = next(iter(selected_animations.values())).tracks[actor.hierarchy.index(index)][0]
-            translation, rotation, scale = list(key.translation), list(key.rotation), [1,1,1]
-            preview_notes.append(f"{name} 以首帧替代带剪切的静止姿势")
+            if np.linalg.det(left) < 0:
+                left[:, -1] *= -1
+                singular[-1] *= -1
+            if np.linalg.det(right) < 0:
+                right[-1, :] *= -1
+                singular[-1] *= -1
+            rest_parents[index] = dict(name=f"PAL4Rest_{index}", children=[index],
+                translation=matrix[:3, 3].tolist(), rotation=_quaternion_from_matrix(left),
+                scale=singular.tolist(), extras={"pal4AnmRest": index in actor.hierarchy})
+            translation, rotation, scale = [0, 0, 0], _quaternion_from_matrix(right), [1, 1, 1]
+            if preview_notes is not None:
+                preview_notes.append(f"{name} 静止剪切由两个节点保留")
         node: dict = {"name": name or f"frame_{index}"}
         if max(abs(value) for value in translation) > 1e-8:
             node["translation"] = translation
@@ -318,11 +343,18 @@ def export_actor_glb(
         if max(abs(value - 1.0) for value in scale) > 1e-6:
             node["scale"] = scale
         doc["nodes"].append(node)
+    animated_helpers = []
     for index, parent in enumerate(actor.frame_parents):
+        child = index
+        if index in rest_parents:
+            child = len(doc["nodes"])
+            doc["nodes"].append(rest_parents[index])
+            if index in actor.hierarchy:
+                animated_helpers.append(child)
         if parent >= 0:
-            doc["nodes"][parent].setdefault("children", []).append(index)
+            doc["nodes"][parent].setdefault("children", []).append(child)
         else:
-            doc["scenes"][0]["nodes"].append(index)
+            doc["scenes"][0]["nodes"].append(child)
 
     visible_geometries = sorted({draw.geometry_index for draw in actor.draws})
     all_points = np.asarray(
@@ -544,6 +576,15 @@ def export_actor_glb(
                     "target": {"node": node_index, "path": "translation"},
                 }
             )
+        # A standard glTF player sees the exact rest transform until a clip
+        # is selected. Every clip neutralizes only the animated rest parents.
+        if animated_helpers:
+            at_zero = builder.add_accessor([0], _FLOAT, "SCALAR", with_bounds=True)
+            for path, value in (("translation", [0,0,0]), ("rotation", [0,0,0,1]), ("scale", [1,1,1])):
+                output = builder.add_accessor(value, _FLOAT, f"VEC{len(value)}")
+                samplers.append(dict(input=at_zero, output=output, interpolation="STEP"))
+                for helper in animated_helpers:
+                    channels.append(dict(sampler=len(samplers)-1, target=dict(node=helper, path=path)))
         doc["animations"].append(
             {
                 "name": clip_name,

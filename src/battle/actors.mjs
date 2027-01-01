@@ -1,3 +1,4 @@
+import {has} from './affinities.mjs'
 import * as T from 'three'
 import {GLTFLoader} from './three/examples/jsm/loaders/GLTFLoader.js'
 import {clone} from './three/examples/jsm/utils/SkeletonUtils.js'
@@ -6,23 +7,55 @@ import {createPoseWriter,samplePose,mixPose,createLimbIK} from '@astra/engine/an
 
 const equipment={'101':{LH:'WT05'},'103':{LH:'WL01',RH:'WL01'},'105':{RH:'WT11'},'106':{LH:'WM01'},B19:{RH:'WT11'},B20:{RH:'WT05'},B21:{RH:'WT05'}}
 const V=T.Vector3
-// The supplied preview has all visible primitives in one skin and identity mesh nodes.
+// Astra always plays absolute ANM channels. Remove their identity helper
+// parents before indexing bones, retaining the original HAnim parent chain.
+function prepareAnm(gltf){
+ const helpers=[]
+ gltf.scene.traverse(o=>{if(o.userData.pal4AnmRest===true)helpers.push(o)})
+ if(!helpers.length)return
+ for(const helper of helpers){
+  if(helper.children.length!==1||!helper.children[0].isBone)throw Error('错误的静止骨骼节点 '+helper.name)
+  for(const clip of gltf.animations){
+   const prefix=helper.name+'.'
+   const tracks=clip.tracks.filter(t=>t.name.startsWith(prefix))
+   if(tracks.length!==3)throw Error('缺少静止骨骼复位轨道 '+helper.name)
+   clip.tracks=clip.tracks.filter(t=>!t.name.startsWith(prefix))
+  }
+  helper.parent.add(helper.children[0])
+  helper.removeFromParent()
+ }
+}
+// Some PAL NPCs share HAnim joints across meshes with different inverse
+// binds. Never merge draw groups across those DFF skin tables.
 function compact(root){
  root.updateMatrixWorld(true)
  const meshes=[],groups=new Map()
  root.traverse(o=>{if(o.isSkinnedMesh)meshes.push(o)})
  const skeleton=meshes[0].skeleton
  for(const m of meshes){
-  if(!m.matrixWorld.equals(new T.Matrix4())||m.skeleton!==skeleton)throw Error('骨架或网格空间不一致')
-  if(!groups.has(m.material))groups.set(m.material,[])
-  groups.get(m.material).push(m.geometry)
+  const bones=m.skeleton.bones
+  if(!m.matrixWorld.equals(new T.Matrix4())||bones.length!==skeleton.bones.length||
+     bones.some((bone,i)=>bone!==skeleton.bones[i]))throw Error('骨架或网格空间不一致')
+  if(!groups.has(m.skeleton))groups.set(m.skeleton,new Map())
+  const materials=groups.get(m.skeleton)
+  // A DFF can mix textured and untextured primitives on the same skin
+  // and material. Keep their original vertex layouts in separate draws.
+  if(!materials.has(m.material))materials.set(m.material,new Map())
+  const layouts=materials.get(m.material),g=m.geometry
+  const layout=JSON.stringify([!!g.index,...Object.keys(g.attributes).sort().map(k=>{
+   const a=g.attributes[k]
+   return [k,a.itemSize,a.normalized,a.array.constructor.name]
+  })])
+  if(!layouts.has(layout))layouts.set(layout,[])
+  layouts.get(layout).push(g)
   m.removeFromParent()
  }
- for(const [mat,parts] of groups){
+ for(const [skin,materials] of groups)for(const [mat,layouts] of materials)for(const parts of layouts.values()){
   const geo=parts.length===1?parts[0]:mergeGeometries(parts)
   if(!geo)throw Error('角色绘制组不兼容')
   const obj=new T.SkinnedMesh(geo,mat)
-  obj.bind(skeleton,new T.Matrix4());obj.frustumCulled=false;obj.castShadow=true;obj.receiveShadow=true
+  obj.userData.pal4Skin=skin.uuid
+  obj.bind(skin,new T.Matrix4());obj.frustumCulled=false;obj.castShadow=true;obj.receiveShadow=true
   root.add(obj)
  }
  return skeleton
@@ -55,6 +88,7 @@ export async function library(progress,dataFile='battle-data.json'){
  let count=0
  await Promise.all(Object.keys(events).map(async key=>{
   const gltf=await loader.loadAsync(asset(key+'.glb'))
+  prepareAnm(gltf)
   const skeleton=compact(gltf.scene)
   gltf.scene.traverse(o=>{
    if(!o.isSkinnedMesh)return
@@ -112,8 +146,14 @@ export async function library(progress,dataFile='battle-data.json'){
  finish(true)
  function instantiate(key,kit){
   const asset=rigs[key],root=clone(asset.scene)
-  let skin
-  root.traverse(o=>{if(o.isSkinnedMesh){skin??=o.skeleton;o.skeleton=skin;o.frustumCulled=false}})
+  const skins=new Map()
+  root.traverse(o=>{
+   if(!o.isSkinnedMesh)return
+   const id=o.userData.pal4Skin
+   if(!skins.has(id))skins.set(id,o.skeleton)
+   o.skeleton=skins.get(id);o.frustumCulled=false
+  })
+  const skin=skins.values().next().value
   const bones=skin.bones,links=[],weapons=[]
   const byName=new Map(bones.map(b=>[b.name,b]))
   for(const [hand,model] of Object.entries(kit===undefined?equipment[key]||{}:kit)){
@@ -129,10 +169,14 @@ export async function library(progress,dataFile='battle-data.json'){
    [{i,solve:createLimbIK(parents,i)}]:[])
   const pose=new Float32Array(7*n),out=new Float32Array(writer.stride)
   const tmp=new T.Matrix4()
-  skin.update=()=>{
+  for(const target of skins.values())target.update=()=>{
    // Three expects world-baked matrices, Astra outputs model-space matrices.
-   for(let i=0;i<n;i++)tmp.fromArray(out,i*16).premultiply(root.matrixWorld).toArray(skin.boneMatrices,i*16)
-   if(skin.boneTexture)skin.boneTexture.needsUpdate=true
+   for(let i=0;i<n;i++){
+    if(target===skin)tmp.fromArray(out,i*16)
+    else tmp.fromArray(writer.matrices[i]).multiply(target.boneInverses[i])
+    tmp.premultiply(root.matrixWorld).toArray(target.boneMatrices,i*16)
+   }
+   if(target.boneTexture)target.boneTexture.needsUpdate=true
   }
   function write(actor){
    if(actor&&feet.length){
@@ -194,7 +238,7 @@ export class Actor{
   return this.clip.duration/speed
  }
  advance(dt){
-  if(this.freeze)return
+  if(this.freeze||dt>0&&has(this.unit,'frozen'))return
   const {rig,clip}=this
   this.elapsed+=dt*this.speed
   const time=this.loop?this.elapsed%clip.duration:Math.min(this.elapsed,clip.duration)

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>万妖演武 · 仙剑奇侠传四</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="battle.css"></head>
+<body>
+<main id="stage" aria-label="卷云台演武场"><div id="labels"></div></main>
+<header><div class="brand"><span>仙剑奇侠传四</span><h1>万妖演武</h1></div>
+<div class="scene"><i></i>卷 云 台<i></i></div>
+<nav><button id="sound" aria-pressed="true">音效　开</button><button id="camera">复位视角</button><button id="wide">净屏</button></nav></header>
+<aside id="library" class="frame">
+ <div class="title">敌方图鉴 <span id="count"></span></div>
+ <input id="query" type="search" placeholder="搜索敌人、招式或编号" aria-label="搜索敌人、招式或编号">
+ <div class="tabs" id="filters"><button data-filter="all" class="on">全部</button><button data-filter="boss">首领</button><button data-filter="gap">待补</button><button data-filter="basic">普攻</button></div>
+ <div id="roster"></div>
+</aside>
+<aside id="detail" class="frame">
+ <div class="title" id="owner"></div>
+ <div id="info"></div>
+ <h3>演武条件</h3>
+ <label>受招角色<select id="hero"><option value="101">云天河</option><option value="103">韩菱纱</option><option value="105">慕容紫英</option></select></label>
+ <label>目标地表<select id="ground"></select></label>
+ <label>初始法甲<select id="ward"><option value="0">已破甲</option><option value="20">20 点</option><option value="80">80 点</option></select></label>
+ <h3>招式记录</h3>
+ <section id="record"></section>
+ <div id="resources"></div>
+</aside>
+<section id="deck" class="frame">
+ <div id="deckTitle"><span id="artName"></span><span id="state" aria-live="polite"></span></div>
+ <div id="arts"></div>
+ <div class="timeline" id="timeline"><div id="line"></div><div id="markers"></div></div>
+ <div class="actions"><button id="back" aria-label="上一招" title="上一招">‹</button><button id="aim">蓄力</button><button id="go" class="primary">施放</button><button id="reset">重置</button><button id="next" aria-label="下一招" title="下一招">›</button><select id="speed" aria-label="演示速度"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>原速</option><option value="2">2 倍</option></select><button id="cycle" aria-pressed="false">连播</button></div>
+</section>
+<div id="notice" role="status">正在装配卷云台…</div>
+<script type="module" src="main.mjs"></script></body></html>

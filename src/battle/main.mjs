@@ -6,6 +6,8 @@ import {createAbilities} from '@astra/engine/abilities'
 import {Battle,abilities,skills,colors,cell,point,land,dist} from './battle.mjs'
 import {campaign} from './chapter.mjs'
 import {summit} from './summit.mjs'
+import {aura} from './aura.mjs'
+import {describe,has,states} from './affinities.mjs'
 import {library,Actor,wardrobe} from './actors.mjs'
 import {$,hud,skillText} from './hud.mjs'
 import {windows} from './windows.mjs'
@@ -367,20 +369,15 @@ function preview(x,y,click=false){
  if(target)hovered=target.id
  cursor.visible=!target;cursor.position.copy(spot(p,.1));cursor.material.color.set(plan.error?0xff785b:0xffefaa)
  const s=skills[key]
- const changes=plan.changes?.filter(c=>c.from!==c.to)??[]
- if((s.radius&&plan.region)||changes.length){
-  const footprint=new Set(s.radius?plan.region:[])
-  for(const c of changes)footprint.add(c.i)
-  field.show(footprint,s.type!=='heal'&&s.type!=='ground',changes)
- }
- else if(game.explore&&(target?.enemy||plan.path&&p.x>-3||showTags))field.show(field.warning,true)
+ const changes=field.preview(s,plan)
+ if(!(s.radius&&plan.region)&&!changes.length&&game.explore&&(target?.enemy||plan.path&&p.x>-3||showTags))field.show(field.warning,true)
  if(s.radius){radius.visible=true;radius.scale.setScalar(s.radius);radius.position.copy(spot(p,.15))}
  const points=plan.path?game.trace(plan.path):[game.actor,p],verts=points.map(v=>spot(v,.14))
  pathline.geometry.dispose();pathline.geometry=new T.BufferGeometry().setFromPoints(verts)
  pathline.visible=true;pathline.material.color.set(plan.error?0xf78267:0xffdf8f)
  for(const a of plan.targets??[])ahead.add(a.id)
  if(target){
-  const n=plan.targets?.includes(target)?plan.damage:0,blocked=Math.min(n,s.type==='phy'?target.armor:s.type==='mag'?target.ward:0)
+  const n=plan.targets?.includes(target)?(plan.hits[target.id]??plan.damage):0,blocked=Math.min(n,s.type==='phy'?target.armor:s.type==='mag'?target.ward:0)
   const hp=s.type==='heal'?Math.min(target.max,target.hp+n):Math.max(0,target.hp-n+blocked)
   const armor=target.armor-(s.type==='phy'?blocked:0),ward=target.ward-(s.type==='mag'?blocked:0)
   ui.target(target,dist(game.actor,p).toFixed(1)+' 米 · '+(target.enemy?'敌方':'我方')+(plan.back?' · 背刺':plan.high?' · 高地':''),{hp,armor,ward})
@@ -390,9 +387,11 @@ function preview(x,y,click=false){
  const extra=(plan.back?' · 背刺':'')+(plan.high?' · 高地':'')+(plan.threats?.length?' · 借机攻击 ×'+plan.threats.length:'')
  const names=(plan.targets||[]).filter(v=>v!==target)
  const friendly=names.filter(v=>!v.enemy&&plan.damage&&s.type!=='heal')
- const warnings=[alarm?'进入警戒区 · 将在边界交战':'',plan.danger?.length?'途经危险地表 · 法伤 '+plan.danger.length*11:'',friendly.length?'会波及 '+friendly.map(v=>v.name).join('、'):'']
+ const warnings=[alarm?'进入警戒区 · 将在边界交战':'',plan.contactLoss?'途经危险地表 · 损失 '+plan.contactLoss+' 精':'',friendly.length?'会波及 '+friendly.map(v=>v.name).join('、'):'']
  const k=game.kind(p)
- const explain=['','水面 · 遇雷传导，遇寒结冰','油脂 · 遇火连片燃烧','燃烧 · 进入时受 11 法伤，遇水生雾','冰面 · 移动减速','带电水面 · 进入时受 11 法伤','岩障 · 阻隔移动和视线','蒸汽 · 阻隔视线','毒液 · 遇火燃烧，破法甲后中毒','碎石 · 移动减速'][k]
+ for(const c of plan.contacts??[])if(c.changes.length)warnings.push(game.units[c.id].name+' · '+c.changes.join('、'))
+ if(target)warnings.push(...describe(target,game.units))
+ const explain=['','水面 · 遇雷传导，遇寒结冰','油脂 · 遇火连片燃烧','燃烧 · 每轮首次接触损失 4% 精，遇水生雾','冰面 · 移动减速','带电水面 · 每轮首次接触损失 4% 精','岩障 · 阻隔移动和视线','蒸汽 · 阻隔视线','毒液 · 遇火燃烧，接触中毒','碎石 · 移动减速'][k]
  const surfaceResult=[...new Set(changes.map(c=>land[c.to]))].join('、')
  if(surfaceResult)warnings.push('落点地表 · '+surfaceResult)
  const detail=warnings.filter(Boolean).join('<br>')||(!target&&explain)
@@ -437,7 +436,7 @@ function context(x,y){
 function examine(u){
  if(!u.enemy)return openWindow('i',u)
  paused=true
- $('book').innerHTML='<h2>'+u.name+'</h2><p>'+(u.enemy?'敌方':'我方')+'　·　'+u.title+'</p><p>生命　'+u.hp+' / '+u.max+'<br>物理护甲　'+u.armor+' / '+u.capA+'<br>法术护甲　'+u.ward+' / '+u.capW+'</p><p>'+(land[game.kind(u)]||'玉台')+'　·　'+(u.stun?'受控':u.react?'可借机攻击':'借机攻击已用')+'</p>'
+ $('book').innerHTML='<h2>'+u.name+'</h2><p>'+(u.enemy?'敌方':'我方')+'　·　'+u.title+'</p><p>生命　'+u.hp+' / '+u.max+'<br>物理护甲　'+u.armor+' / '+u.capA+'<br>法术护甲　'+u.ward+' / '+u.capW+'</p><p>'+(land[game.kind(u)]||'玉台')+'　·　'+[...describe(u,game.units),has(u,'frozen')||u.stun?'受控':u.react?'可借机攻击':'借机攻击已用'].join('<br>')+'</p>'
  $('panel').showModal()
 }
 function openCask(){
@@ -520,7 +519,7 @@ function showEvents(events=game.events){
   a.hurtUntil=clock+1.45
   floatingText(a.unit,e.msg,e.type)
   if(e.dead){a.play(a.main.asset.tracks.has('Z12')?'Z12':'Z04',false,1.65);a.death=0}
-  else if(e.type!=='heal'&&a.unit!==game.actor){a.recoil=.38;a.play('Z04',false,2.4)}
+  else if(e.type!=='heal'&&e.type!=='element'&&!has(a.unit,'frozen')&&a.unit!==game.actor){a.recoil=.38;a.play('Z04',false,2.4)}
  }
 }
 async function move(tracks){
@@ -550,6 +549,7 @@ async function move(tracks){
    }
    if(r===tracks[0])while(events.length&&events[0].step<=j){
     const event=events.shift()
+    if(event.states)actors[event.id].transit=event.states
     spark(spot(path[event.step],.25),0xff9837,.54);showEvents([event])
    }
   }
@@ -569,14 +569,14 @@ async function attack(a,key,goal,targets,hit){
   const depth=Math.sqrt(Math.max(0,range*range-width*width))
   shot={mid,distance:Math.max(12,6+width*2.18/camera.aspect,6+depth*2.15),mix:0}
  }
- if(s.boss||s.id&&!u.enemy){
-  if(s.boss){game.castingTitle=s.title;$('turn').textContent=s.title}
+ if(s.source||s.id&&!u.enemy){
+  if(s.source){game.castingTitle=s.title;$('turn').textContent=s.title}
   const run=(seconds,step)=>tween(seconds,(f,dt)=>{
    if(shot)shot.mix=T.MathUtils.smoothstep(f,0,.16)*(1-T.MathUtils.smoothstep(f,.78,1))
    step(f,dt)
   })
   try{
-   await casting.fire(a,s.boss?{...s,id:s.source}:s,goal,targets,run,pace,(places,index)=>{
+   await casting.fire(a,s,goal,targets,run,pace,(places,index)=>{
     for(const v of places){
      field.flash(spot(v,.9),c,index===1?6:3)
      if(index>1&&v.hp&&v!==u&&s.type!=='heal'){
@@ -641,7 +641,8 @@ async function perform({key,p,target},automated=false){
   const plan=game.apply(key,p,target)
   tracks[0].path=plan.path
   if(plan.path.length!==tracks[0].trace.length)tracks[0].trace=plan.path
-  await move(tracks)
+  a.transit=plan.departure
+  try{await move(tracks)}finally{for(const actor of actors)delete actor.transit}
   if(exploring&&!game.explore)engage()
  }else{
   const goal={x:p.x,z:p.z}
@@ -942,8 +943,8 @@ function update(dt){
  clock+=dt
  for(const a of actors){
   if(!a.group.visible||game.storyCast?.includes(a))continue
-  a.advance(dt)
-  if(a.recoil>0){a.recoil-=dt;if(a.recoil<=0&&a.unit.hp&&game.actor!==a.unit)a.play('Z01',true)}
+  if(!casting.drives(a))a.advance(dt)
+  if(!has(a.unit,'frozen')&&a.recoil>0){a.recoil-=dt;if(a.recoil<=0&&a.unit.hp&&game.actor!==a.unit)a.play('Z01',true)}
   if(a.death!=null){
    a.death+=dt
    if(!a.main.asset.tracks.has('Z12'))a.group.rotation.x=-Math.min(1.47,a.death*1.75)
@@ -953,6 +954,7 @@ function update(dt){
  casting.tick(dt)
  if(tickAction&&dt>0)tickAction(dt)
  const talking=!$('sceneTalk').hidden
+ for(const a of actors)aura(a,dt,clock,!talking&&!game.result&&!a.unit.absent)
  if(talking)stage.tick(dt)
  else{
   for(const a of game.sceneActors?.values()||[])if(!actors.includes(a))a.advance(dt)
@@ -989,7 +991,7 @@ function update(dt){
   const shadow=shadows[u.id]
   shadow.visible=!!u.hp&&(!talking||!game.storyCast.includes(a));shadow.position.copy(v);shadow.position.y+=.067
   shadow.rotation.set(-Math.PI/2+Math.atan(floor(v.x,v.z+.5)-floor(v.x,v.z-.5)),0,Math.atan(floor(v.x+.5,v.z)-floor(v.x-.5,v.z)),'ZXY')
-  tag.hidden=!(showTags||hovered===u.id||a.hurtUntil>clock||u.stun)||!u.hp||pt.z>=1||pt.z<=-1||pt.y<78||distance<8||pt.y>innerHeight-90
+  tag.hidden=!(showTags||hovered===u.id||a.hurtUntil>clock||u.stun||states(u).length)||!u.hp||pt.z>=1||pt.z<=-1||pt.y<78||distance<8||pt.y>innerHeight-90
   if(tag.hidden)continue
   const left=pt.y<388*scale?96*scale:36*badge
   let x=Math.max(left,Math.min(innerWidth-36*badge,pt.x)),y=pt.y

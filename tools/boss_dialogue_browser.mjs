@@ -73,10 +73,10 @@ try{
   const {skills,bossArts}=await import(window.localBattle['battle.mjs'])
   const {Scene}=await import(window.localBattle['three/build/three.module.js'])
   const {game,actors,spot}=battleView,scene=new Scene(),run=await createCasting(scene,spot)
-  const rows=[]
+  const rows=[],plans=await (await fetch(window.localBattle['skill-plans.json'])).json()
   for(const [model,keys] of Object.entries(bossArts))for(const key of keys){
    const s=skills[key]
-   if(!s.boss)continue
+   const plan=plans[s.source]
    const a=actors.find(x=>x.unit.model===model),target=s.type==='heal'?a.unit:game.units[0]
    let paid=0,hits=0,body=false,impact=false
    await run.fire(a,{...s,id:s.source},target,[target],async(d,step)=>{
@@ -85,16 +85,16 @@ try{
      if(a.clip.name!==s.clip)throw Error(key+' clip')
      const {layers,release,elapsed}=run.state
      if(elapsed<release&&layers.length)body=true
-     if(elapsed>=release&&layers.some(n=>n.startsWith('H_'+model+'_'+s.clip)&&n.length>9))impact=true
+     if(elapsed>=release&&layers.some(n=>plan.layers.some(l=>l.e.name===n&&(l.target||s.self))))impact=true
     }
    },4,()=>hits++,()=>paid++)
    run.tick(40)
-   rows.push([key,paid,hits,body,impact,scene.children.length])
+   rows.push([key,paid,hits,body||plan.layers.every(l=>l.target),impact,scene.children.length])
   }
   return rows
  })
  console.log(report)
- assert.equal(report.length,9)
+ assert.equal(report.length,18)
  assert.ok(report.every(([,pay,hits,body,impact,rest])=>pay===1&&hits&&body&&impact&&!rest))
  assert.deepEqual(errors,[])
 }catch(error){

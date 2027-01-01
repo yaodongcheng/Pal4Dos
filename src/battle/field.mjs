@@ -3,7 +3,11 @@ import {point,W,H,dist,S,colors,hazardous} from './battle.mjs'
 
 // A footprint samples exactly the cells used by encounter detection and ability plans.
 export function fieldProps(game,scene){
- const floor=game.floor
+ // The cave's height query returns NaN off the navigable section.
+ const floor=(x,z)=>{
+  const h=game.floor(x,z)
+  return Number.isFinite(h)?h:0
+ }
  const vertices=[],tri=[]
  for(let i=0;i<W*H;i++){
   const {x,z}=point(i)
@@ -106,7 +110,17 @@ export function fieldProps(game,scene){
   fireLights.forEach((l,i)=>l.intensity=4.8+.8*Math.sin(21*t+i)+.56*Math.cos(13*t))
   cast.intensity*=.86
  }
- function reset(){
+ function preview(skill,plan){
+  const changes=plan.changes?.filter(c=>c.from!==c.to)??[]
+  const footprint=new Set(skill.radius?plan.region:[])
+  for(const change of changes)footprint.add(change.i)
+  show(footprint,skill.type!=='heal'&&skill.type!=='ground',changes)
+  return changes
+ }
+ function reset(next=game){
+  game=next
+  show()
+  cast.intensity=0
   const p=geo.attributes.position
   for(let i=0;i<p.count;i++)p.setY(i,Math.max(.025,floor(p.getX(i),p.getZ(i)))+.091)
   p.needsUpdate=true
@@ -116,6 +130,6 @@ export function fieldProps(game,scene){
   if(game.cask)cask.position.set(game.cask.x,floor(game.cask.x,game.cask.z),game.cask.z)
  }
  reset()
- return {reset,show,warning,cask,heat,tick,glow:on=>wood.emissive.set(on?0x724122:0),
+ return {reset,show,preview,warning,cask,heat,tick,glow:on=>wood.emissive.set(on?0x724122:0),
   flash:(p,c,n)=>{cast.position.copy(p);cast.color.set(c);cast.intensity=n}}
 }

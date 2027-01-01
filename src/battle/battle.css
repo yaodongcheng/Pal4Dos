@@ -1,5 +1,7 @@
 :root{--gold:#e8c887;--ivory:#fff2d6;--jade:#84efd2;--ink:#102525;--edge:#c9ac6d88;--s:clamp(39px,4.55vw,67px);font:14px 'Microsoft YaHei',sans-serif;color:var(--ivory);user-select:none;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;overflow:hidden;background:var(--ink)}
+*{box-sizing:border-box}#order .portrait.iced img{filter:grayscale(.75) sepia(.38) hue-rotate(153deg)}
+#order .portrait.iced:after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 47%,#c9f6ff 49%,#5491bd 52%,transparent 54%);pointer-events:none}
+body{margin:0;overflow:hidden;background:var(--ink)}
 button{font:inherit;color:inherit;background:#10201fe8;border:1px solid var(--edge);padding:7px 13px;cursor:pointer;transition:filter .12s,background .12s}
 button:hover:not(:disabled),button:focus-visible{color:white;border-color:var(--gold);filter:brightness(1.25)}
 button:disabled{cursor:default;filter:saturate(.36) brightness(.6)}

@@ -7,10 +7,53 @@ import {SkillAudio} from './sound.mjs'
 const json=async key=>(await fetch(window.localBattle?.[key]||'./'+key)).json()
 const V=T.Vector3
 
+// A small, hand-bound light for the tactical hold. The receiver's original
+// EFT stays dormant until release. Point sizes stay in PAL world units.
+function focusLight(charge,colour,scale){
+ const count=22,geometry=new T.BufferGeometry()
+ const positions=new T.BufferAttribute(new Float32Array(3*count),3)
+ geometry.setAttribute('position',positions)
+ geometry.setAttribute('seed',new T.Float32BufferAttribute(Array.from({length:count},(_,i)=>i),1))
+ const uniforms={tint:{value:new T.Color(colour)},strength:{value:0},pixels:{value:0}}
+ const material=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms,
+  vertexShader:`attribute float seed;uniform float pixels;varying float core;
+   void main(){
+    vec4 p=modelViewMatrix*vec4(position,1.);
+    gl_Position=projectionMatrix*p;
+    core=1.-step(.5,seed);
+    gl_PointSize=max(2.,mix(2.+mod(seed,3.),51.,core)*pixels*projectionMatrix[1][1]/max(.01,-p.z));
+   }`,
+  fragmentShader:`uniform float strength;uniform vec3 tint;varying float core;
+   void main(){
+    vec2 uv=2.*gl_PointCoord-1.;
+    float d=length(uv);
+    float light=mix(exp(-4.*d*d),exp(-4.5*d)+.6*exp(-70.*d*d),core);
+    vec3 rgb=mix(tint,vec3(1.,.93,.74),.55*exp(-14.*d));
+    gl_FragColor=vec4(rgb,strength*light*(1.-smoothstep(.7,1.,d)));
+    #include <colorspace_fragment>
+   }`
+ })
+ const points=new T.Points(geometry,material)
+ points.frustumCulled=false;points.renderOrder=4;charge.add(points)
+ return (t,light)=>{
+  uniforms.strength.value=light*(.92+.08*Math.sin(t*5))
+  uniforms.pixels.value=scale*innerHeight*devicePixelRatio*.5
+  for(let i=1;i<count;i++){
+   const phase=(t*.84+i*.618)%1,angle=i*2.4+t*2.8
+   const r=(1-phase)*(13+5*Math.sin(i))+.5
+   positions.setXYZ(i,r*Math.cos(angle),r*Math.sin(i*1.9+t*2.1),r*Math.sin(angle))
+  }
+  positions.needsUpdate=true
+ }
+}
+
 // Source positions are PAL actor units. The stage faces -Z, actors face +Z.
 export async function createCasting(scene,spot){
  const [bank,plans]=await Promise.all([json('skill-pack.json'),json('skill-plans.json')])
+ const previous=window.battleAssets
  window.battleAssets=async key=>{
+  if(!(key in bank)&&previous)return previous(key)
   if(!(key in bank))throw Error('未打包技能资源 '+key)
   return bank[key]
  }
@@ -43,7 +86,7 @@ export async function createCasting(scene,spot){
    return
   }
   for(const child of root.children)child.visible=targets.some(f=>f.anchor===child)&&child.visible
-  tails.add({root,targets,id:session.id,time:session.elapsed,end:plan.duration})
+  tails.add({root,targets,caster:a.unit,id:session.id,time:session.elapsed,end:plan.duration})
  }
  function stop(){
   audio.stop()
@@ -55,8 +98,9 @@ export async function createCasting(scene,spot){
   old.actor.place(old.actor.unit)
   if(old.actor.unit.hp)old.actor.play('Z01',true)
  }
+ const lookup=(a,s)=>plans[a.unit.model+'/'+s.id]??plans[s.id]
  function make(a,s,goal,targets,aim){
-  const plan=plans[s.id],{stunt,layers,hits}=plan
+  const plan=lookup(a,s),{stunt,layers,hits}=plan
   const u=a.unit,root=new T.Group(),origin=spot(u,0)
   const yaw=a.group.rotation.y
   root.position.copy(origin);root.scale.setScalar(a.scale);root.rotation.y=yaw-Math.PI
@@ -77,16 +121,11 @@ export async function createCasting(scene,spot){
   const colour=[0x69ccff,0xff8033,0xae87ff,0x69ffc9,0xf1c279,0xf2d593][s.school]
   const glow=new T.PointLight(colour,0,3.3,1.4)
   charge.add(glow)
-  if(stunt.magic){
-   const mat=new T.MeshBasicMaterial({color:colour,transparent:true,depthWrite:false,blending:T.AdditiveBlending})
-   for(let i=0;i<16;i++){
-    const bead=new T.Mesh(new T.OctahedronGeometry(.9,1),mat)
-    charge.add(bead)
-   }
-  }
+  const focus=stunt.magic?focusLight(charge,colour,a.scale):null
   const launch=arrows[s.id]?.[0]?.[1]??stunt.release
   const release=clock(s.id,Math.min(launch,stunt.release,...hits))
   const limit=step?.18:Math.max(.12,release-.13)
+  const socket=a.clip.marks.find(m=>m.bind&&a.rig.byName.has(m.bind)&&/hand/i.test(m.bind))?.bind
   const atk=a.clip.marks.find(m=>m.tag==='ATK')?.t||stunt.release
   const session={held:0,id:s.id,root,actor:a,elapsed:0,phase:aim?'蓄力':'起手',release,limit,aim,ready:false,fx:[],hits:0}
   session.draw=time=>{
@@ -99,14 +138,10 @@ export async function createCasting(scene,spot){
    const light=T.MathUtils.smoothstep(time,0,limit)*(1-T.MathUtils.smoothstep(time,release,release+.32))
    charge.visible=light>.001
    if(charge.visible){
-    const hand=a.rig.byName.has('hook_ef_rhand')?'hook_ef_rhand':'hook_ef_lhand'
+    const hand=socket??(a.rig.byName.has('hook_ef_rhand')?'hook_ef_rhand':'hook_ef_lhand')
     charge.position.copy(root.worldToLocal(a.joint(hand)))
     glow.intensity=light*(1.45+.22*Math.sin(session.held*5))
-    for(let i=1;i<charge.children.length;i++){
-     const bead=charge.children[i],angle=i*2.4+(time+session.held)*4,r=5+8*(1-light)+Math.sin(i)*2
-     bead.position.set(Math.cos(angle)*r,Math.sin(i*1.7+time*3)*7,Math.sin(angle)*r)
-     bead.material.opacity=light*.8
-    }
+    focus?.(time+session.held,light)
    }
    for(const fx of session.fx)fx.tick(t)
   }
@@ -121,12 +156,15 @@ export async function createCasting(scene,spot){
  }
  function aim(a,s,rate=1){
   stop()
-  if(!s?.id||!plans[s.id]||a.unit.enemy)return
-  a.play(s.clip,false,0)
+  if(s?.source&&a.unit.enemy)s={...s,id:s.source}
+  if(!s?.id||a.unit.enemy&&!s.source)return
+  const plan=lookup(a,s)
+  if(!plan||plan.stunt.boss&&plan.stunt.boss!==a.unit.model)return
+  a.play(plan.clip,false,0)
   const session=make(a,s,a.unit,[],true)
   session.loading.then(()=>{
    if(active!==session||audio.ctx?.state!=='running')return
-   const cues=plans[s.id].cues.filter(c=>c.at<session.limit)
+   const cues=plan.cues.filter(c=>c.at<session.limit)
     .map(c=>({...c,end:Math.min(c.end,session.limit)}))
    audio.start(cues,session.elapsed,rate).catch(err=>console.warn('蓄力音效',err))
   }).catch(err=>{if(active===session)stop();console.error(err)})
@@ -139,19 +177,22 @@ export async function createCasting(scene,spot){
   root.rotation.y=a.group.rotation.y-Math.PI
   root.updateMatrixWorld(true)
  }
- function tick(dt){
+ function tick(seconds,speed){
   if(active?.aim&&active.ready){
+   const dt=seconds*(speed?.(active.actor.unit)??1)
    active.held+=Math.max(0,active.elapsed+dt-active.limit)
    active.draw(Math.min(active.limit,active.elapsed+dt))
   }
   for(const tail of tails){
-   tail.time+=dt
+   tail.time+=seconds*(speed?.(tail.caster)??1)
    if(tail.time>=tail.end){retire(tail);continue}
    for(const fx of tail.targets)fx.tick(clock(tail.id,tail.time,true))
   }
  }
  async function fire(a,s,goal,targets,tween,rate,feedback,apply){
-  const plan=plans[s.id]
+  if(s.source)s={...s,id:s.source}
+  const plan=lookup(a,s)
+  if(!plan)throw Error('缺少技能演出 '+a.unit.model+'/'+s.id)
   if(plan.stunt.boss&&plan.stunt.boss!==a.unit.model)throw Error('错误的首领技能 '+s.id)
   const pending=active?.aim&&active.actor===a&&active.id===s.id?active:null
   const start=pending?.elapsed??0
@@ -165,11 +206,13 @@ export async function createCasting(scene,spot){
   session.draw(start)
   try{
    await session.loading
+   if(active!==session)return
    const cues=plan.cues
    session.draw(start)
    if(audio.ctx?.state==='running'){
     try{await audio.start(cues,start,rate)}catch(err){console.warn('技能音效',err)}
    }
+   if(active!==session)return
    const times=plan.hits.map(h=>clock(s.id,h)).sort((a,b)=>a-b)
    const {stunt}=plan
    const last=times.at(-1)
@@ -192,9 +235,9 @@ export async function createCasting(scene,spot){
    if(!session.hits)throw Error('未触发命中 '+s.id)
   }finally{if(active===session)recover(session,plan)}
  }
- return {aim,point,tick,fire,stop,clear,get state(){
+ return {aim,point,tick,fire,stop,clear,setSound(on){audio.enabled=on;if(!on)audio.stop();else unlock()},drives:a=>active?.actor===a,get state(){
   if(!active)return null
   const {id,elapsed,phase,hits,ready,fx,release}=active
-  return {id,elapsed,phase,hits,ready,release,layers:fx.filter(f=>f.anchor.visible).map(f=>f.e.name),voices:audio.voices.size}
+  return {id,elapsed,phase,hits,ready,release,aiming:active.aim,actor:active.actor.unit.id,layers:fx.filter(f=>f.anchor.visible).map(f=>f.e.name),voices:audio.voices.size}
  }}
 }
