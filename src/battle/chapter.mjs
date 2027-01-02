@@ -223,7 +223,7 @@ export async function campaign(game,faces,stageReady,stage,prepare){
  }
  function start(stage){
   root.hidden=true
-  game.start(stage,stage!==2&&stage!==-2)
+  game.start(stage,!!game.system||stage!==2&&stage!==-2)
   present()
  }
  function titleMenu(){

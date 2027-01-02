@@ -118,6 +118,7 @@ export function study(game,u,key,owner,copy){
  if(!--stack.n)from.bag.splice(from.bag.indexOf(stack),1)
  u.known.push(key)
  const equipped=remember(u,key)
+ game.system?.refresh(u)
  game.say(u.name+' 习得「'+byKey.get(key).name+'」')
  return {equipped}
 }
@@ -138,6 +139,7 @@ export function register(skills){
   }
   const s=skills[key]
   if(source.mp)s.mp=source.mp
+  if(source.rage)s.qi=source.rage
   if(beats[id])s.beats=beats[id]
   if(source.items?.length)s.incense=source.items
   if(id===5506)Object.assign(s,{shape:'pierce',width:2})
@@ -196,7 +198,7 @@ export function incense(u,s,pay=false){
 export const folders=['装备','药剂','食物','材料','任务','仙术书','其他']
 export const recipes={tonic:{herb:2,fruit:1},dew:{herb:1,page:1}}
 export const statNames=['力量','敏捷','智力','体质','记忆','智慧']
-export const traits={bind:'定',forbid:'禁',mad:'狂',confuse:'乱',weaken:'武降',fortune:'运增',jinx:'运降',focus:'灵增',dull:'灵降',absorb:'宁',spellGuard:'界',wall:'壁',inspire:'天玄五音',sleep:'眠',expose:'仙抗降低',sunder:'降防',rage:'狂煞',might:'强攻',reflect:'反击',haste:'加速',flame:'火暖魄',slow:'减速',poison:'中毒',hide:'隐匿',rebirth:'苏合通窍',sword:'五灵归宗',block:'四方肃敛',coldSword:'九幽淬寒剑',seal:'封',fortify:'真元护体'}
+export const traits={quiet:'静梦',bind:'定',forbid:'禁',mad:'狂',confuse:'乱',weaken:'武降',fortune:'运增',jinx:'运降',focus:'灵增',dull:'灵降',absorb:'宁',spellGuard:'界',wall:'壁',inspire:'天玄五音',sleep:'眠',expose:'仙抗降低',sunder:'降防',rage:'狂煞',might:'强攻',reflect:'反击',haste:'加速',flame:'火暖魄',slow:'减速',poison:'中毒',hide:'隐匿',rebirth:'苏合通窍',sword:'五灵归宗',block:'四方肃敛',coldSword:'九幽淬寒剑',seal:'封',fortify:'真元护体'}
 export const boonIcons={bind:5017,seal:5015,forbid:5521,mad:5505,confuse:5518,weaken:5503,fortune:5514,jinx:5518,focus:5513,dull:5015,absorb:5003,spellGuard:5016,wall:5028,inspire:5514,sleep:5517,expose:5015,sunder:5009,block:5520,sword:5522,rage:5505,might:5013,reflect:5020,haste:5019,flame:5007,hide:5023,rebirth:5516,coldSword:'coldSword',fortify:5025}
 export function prepare(u){
  u.cooldowns={};u.status={};u.bag=[];u.equip={};u.points=0;u.stats=[10,10,10,10,10,10]
@@ -212,7 +214,7 @@ export function prepare(u){
 export function remember(u,k,on=true){
  if(!u.known.includes(k))return false
  if(on){
-  if(u.memory.includes(k)||u.memory.length>=u.capacity)return false
+  if(u.memory.includes(k)||!u.formal&&u.memory.length>=u.capacity)return false
   u.memory.push(k)
   const slot=Array.from(u.bar).findIndex(x=>!x)
   if(slot<0)u.bar.push(k);else u.bar[slot]=k
@@ -228,7 +230,7 @@ export function give(u,key,n){
  else u.bag.push({key,n})
 }
 export function transfer(from,to,stack,n){
- if(from===to||!from.bag.includes(stack)||!Number.isInteger(n)||n<=0||n>stack.n)return false
+ if(stack?.key?.startsWith('gear:')||from===to||!from.bag.includes(stack)||!Number.isInteger(n)||n<=0||n>stack.n)return false
  give(to,stack.key,n)
  stack.n-=n
  if(!stack.n)from.bag.splice(from.bag.indexOf(stack),1)

@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青鸾峰至卷云台 · 战术长线对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#dfebe8;background:radial-gradient(ellipse at 80% -10%,#234740,transparent 55%),#0b191c;font:14px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1150px,94%);margin:38px auto 80px}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}h1,h2,strong{font-family:STSong,SimSun,serif;color:#f4dbac;margin:0}h1{font-size:clamp(24px,3vw,36px)}h2{font-size:23px}small{color:#acc9c2;letter-spacing:.15em}p{color:#a7bdbb;margin:10px 0 18px}section{margin:24px 0;border-top:1px solid #967953;padding-top:17px}
+.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}th,td{padding:8px 13px;border-bottom:1px solid #293c3d}th{font-size:13px;font-weight:400;color:#b4cbc9;background:#1a3233}th:first-child,td:first-child{text-align:left}tr.active{background:#244440}tr:hover{background:#27403d}button,select{cursor:pointer;color:#f1d8a7;font:inherit}select{padding:6px 14px;background:#162c2c;border:1px solid #938264;border-radius:3px}button{background:transparent;border:none;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9a855b}
+.win{color:#7be0be}.loss{color:#ffab8c}.phase{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.phase div{background:#162c2c;border-left:2px solid #af9261;padding:11px 15px}.phase b{float:right}.phase strong{font-size:17px}.phase span{display:block;font-size:13px;color:#afc2c0;margin-top:6px}#history td{padding:6px 12px}.meter{display:inline-block;width:52px;margin-right:6px;background:#304948;text-align:left}.meter i{display:block;height:3px;background:#d2b380}@media(max-width:770px){.phase{grid-template-columns:repeat(2,1fr)}main{margin-top:18px}th,td{padding:7px}}
+</style>
+<main><header><div><small>仙剑四　/　战术模拟　·　P5</small><h1>青鸾峰至卷云台</h1></div><small>成长对照　·　五条路线</small></header>
+<p>从 1 级起步，按原表队员入队与物品事件推进，到 55 级挑战琼华四战。以下是自动战斗样本，未逐段运行剧情。</p>
+<div class="scroll"><table><thead><tr><th>选择路线</th><th>普通战胜场</th><th>尝试</th><th>未胜</th><th>平均轮数</th><th>读书</th><th>购装</th><th>强化</th><th>终战</th></tr></thead><tbody id="compare"></tbody></table></div>
+<section><div class="row"><h2 id="title"></h2><div><select aria-label="路线" id="route"></select> <select aria-label="队员" id="actor"></select></div></div>
+<div class="phase" id="phase"></div>
+<p id="explain"></p>
+<div class="scroll"><table id="history"><thead><tr><th>进度</th><th>等级</th><th>精上限</th><th>神</th><th>武</th><th>防</th><th>速</th><th>运</th><th>灵</th><th>装备</th><th>仙术</th><th>感悟三路</th><th>全队余钱</th></tr></thead><tbody id="levels"></tbody></table></div></section>
+<h2>读表说明</h2>
+<p>均衡单修按天河、菱纱、梦璃、紫英依次主修雷、风、水、土。专精单修优先点满一条感悟分支，依次主修火、水、风、雷。兼修会在第三本后穿插均衡路线对应流派的前两本。无强化沿用均衡配点与购物，原表奖励保留原始经验与钱。各路线按实际预算和学习前置执行。</p>
+<p>普通战从原表按等级选敌，失利后恢复并减少一名敌人重试，未胜计入尝试。琼华每战前回满精、神，战败终止。战后阶段按结算快照展示，败北阶段没有新增成长快照。每条路线只跑一个确定性样本，结果不能推断玩家胜率。</p></main>
+<script>
+const runs=/*DATA*/, $=id=>document.getElementById(id)
+const stages=['紫英对虚凉','前山阻击','玄霄','玄霄与夙瑶']
+const names=runs[0].checks.at(-1).party.map(u=>u.name)
+const labels=Object.fromEntries(['-2','-1','1','2'].map((k,i)=>['琼华 '+k,stages[i]]))
+const fmt=n=>n.toLocaleString('zh-CN')
+const cells=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+const outcome=b=>!b?'未到达':'<b class="'+(['前山告捷','冰封已破','胜利'].includes(b.result)?'win':'loss')+'">'+b.rounds+' 轮 · '+b.result+'</b>'
+runs.forEach((r,i)=>{
+ $('route').add(new Option(r.title,i))
+ $('compare').insertAdjacentHTML('beforeend',cells(['<button data-i="'+i+'">'+r.title+'</button>',r.count,r.attempts,r.attempts-r.count,(r.rounds/r.attempts).toFixed(1),r.study,r.shopping,r.forged,outcome(r.bosses[3])]))
+})
+names.forEach(name=>$('actor').add(new Option(name,name)))
+function update(){
+ const n=+$('route').value,r=runs[n],name=$('actor').value
+ Array.from($('compare').rows).forEach((row,i)=>row.classList.toggle('active',i===n))
+ $('title').textContent=r.title+'　·　'+name
+ $('phase').innerHTML=stages.map((s,i)=>{
+  const b=r.bosses[i],j=r.checks.at(-1).party.findIndex(u=>u.name===name)
+  return '<div>'+outcome(b)+'<strong>'+s+'</strong><span>'+(!b?'未到达':i===0&&name!=='慕容紫英'?'未参战':'剩余精　'+fmt(b.hp[j]))+'</span></div>'
+ }).join('')
+ const rows=r.checks.flatMap(c=>c.party.filter(u=>u.name===name).map(u=>({u,c})))
+ const peak=Math.max(...rows.map(({u})=>u.stats.hp))
+ $('explain').textContent='沿途开放 '+r.visits.length+' 处商店。下表从该角色入队开始记录，感悟按三条分支分别计点。'
+ $('levels').innerHTML=rows.map(({u,c})=>{
+ const s=u.stats
+ return cells([labels[c.label]||c.label.replace('road · ','行旅 · '),u.level,'<span class="meter"><i style="width:'+s.hp*100/peak+'%"></i></span>'+fmt(s.hp),s.mp,s.wu,s.defense,s.speed,s.luck,s.ling,u.gear,u.spells,u.paths.join(' / '),fmt(c.gold)])
+ }).join('')
+}
+$('compare').onclick=e=>{if(e.target.matches('button')){$('route').value=e.target.dataset.i;update()}}
+$('actor').onchange=$('route').onchange=update;update()
+</script></html>

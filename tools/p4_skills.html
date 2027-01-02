@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仙剑四 · 技能试算</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1560px;padding:24px 3.5vw 52px;background:#101d21;color:#eae8de;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;font-family:"STZhongsong","SimSun",serif;letter-spacing:.05em}h1{font-size:26px}h2{font-size:23px}h3{font-size:17px;color:#efd6a7;margin:23px 0 10px}
+header,nav,section,.between{display:flex;align-items:center;gap:15px;flex-wrap:wrap}header,.between{justify-content:space-between}
+nav{margin-top:15px;border-bottom:1px solid #385055;gap:22px}button,input,select{font:inherit;color:inherit;background:#192e32;border:1px solid #436164;padding:5px 9px;border-radius:3px}
+button,select,input[type=range],summary{cursor:pointer}button:hover,.chosen{background:#2b4145;color:#f9d28a}
+nav button{padding:10px 0;background:none;border:0;border-bottom:3px solid transparent;border-radius:0}nav button.chosen{border-color:#edc783;background:none}
+p,label,summary,small{color:#adc2c3}p{margin:8px 0}small{font-size:13px}strong{color:#f1c985}a{color:#88d8cc;text-underline-offset:4px}
+section{margin:18px 0 12px}input[type=range]{flex:1;min-width:100px;accent-color:#efc07a}input[type=number]{width:74px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:2.5vw;margin-top:20px}
+article{background:#15282c;border-top:2px solid #75d5c3;padding:16px 19px;min-width:0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:9px 7px;border-bottom:1px solid #2a4346;white-space:nowrap}
+th{background:#1e363a;color:#bad2ce;font-weight:400}td:first-child,th:first-child{text-align:left}td button{padding:0;background:none;border:0;text-align:left;color:#94d7ce}
+tbody tr:hover,.active{background:#233d40}.active td:first-child{box-shadow:inset 3px 0 #d8ad68}.active button{color:#f9d28a}
+tr[data-id],tr[data-scene],tr[data-route]{cursor:pointer}
+#notes{margin-top:18px}.status{color:#f2cb91}.info{color:#90daca}article p{font-size:14px}
+#stats{padding-bottom:12px;border-bottom:1px solid #345254}details{margin:16px 0}td:has(.status){white-space:normal;text-align:left;min-width:92px}
+@media(max-width:1100px){main{grid-template-columns:1fr}article{padding:14px 8px}section{gap:10px}nav{gap:14px}td,th{padding:8px 6px}}
+</style>
+<header><h1>仙剑四 · 技能试算</h1><small>P4.3　<a href="P4-ROUTES.html">培养路线</a>　 /　<a href="P4-REFERENCE.html">原版考据</a></small></header>
+<nav id="roles"></nav>
+<section><select id="profile" aria-label="培养路线"></select><label>等级 <input id="level" type="number" min="1" max="99" value="55"></label>
+<input id="range" aria-label="等级滑块" type="range" min="1" max="99" value="55">
+<select id="scene" aria-label="战场"></select><select id="sort" aria-label="排序"><option value="damage">即时伤害 / AP</option><option value="heal">有效治疗 / AP</option><option value="cut">削定 / AP</option><option value="tick">后续失精 / AP</option></select></section>
+<div id="stats"></div>
+<main><div><div class="scroll" id="list"></div><div id="notes"></div></div><article id="detail"></article></main>
+<details><summary>对照条件与限制</summary>
+<p>读取三条培养路线，另用相同预算试算天河先学火系。只列所选角色已学会的技能，战斗中能否施放另验气、神、金钱、材料与前置。烟雨夺魂按普通可撤离战和玄霄战分别判断。</p>
+<p>普通目标按最接近角色等级的非首领选取，以该组防的中位数选样。60 级后沿用最接近的样本。平地正面 1.5 米，另测横排 6 米，单体、三人横排或三人纵列，间隔 1.5 米。连水和油地沿横排布置 7 格。玄霄使用 2598 号原表。瞬时试算从 6 AP、100 气、满神开始，固定不暴击，单次独立结算。香料按当级商店价购买。</p>
+<p>友伤包含施法者自身。即时失精包括此次命中引发的地面伤害，受剩余精限制。后续仅测幸存敌人原地接触地表一次和异常结算一次。状态仅显示成功附着，非概率期望。辅助类固定半血我方，复活指定一名倒地队友，净化预置武降。增益按下一次双方近击的预览差额展示，不折算为本次直伤。</p>
+<p>续航单独使用玄霄。初始 4 AP、20 气、满神，每次先尝试选中技能，余力允许再近击一次，其余单位等待。使用战斗回合结算。三次行动不包含敌方主动攻击、走位、队友配合或药物。锻冶附伤、注灵收益尚未进入项目战斗面板。</p></details>
+<script>
+const d=__DATA__
+const $=id=>document.getElementById(id)
+const opts=a=>a.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')
+$('profile').innerHTML=opts(d.routes);$('profile').value=1
+$('scene').innerHTML=opts(d.scenes)
+let model='101',selected='5504'
+const metric=(x,k)=>x&&!x.error?(x[k]||0)/x.ap:-1
+const num=v=>v?Math.round(v*10)/10:'—'
+const sign=x=>x>0?'+'+x:String(x)
+const table=(head,rows,attr='')=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([tag,...xs])=>'<tr '+tag+'>'+xs.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const tag=(key,id,sel)=>'data-'+key+'="'+id+'" class="'+(sel==id?'active':'')+'"'
+const button=(id,title)=>'<button data-skill="'+id+'">'+title+'</button>'
+const value=(a,i)=>a&&d.dict[a.tests[i]]
+function draw(){
+ const level=+$('range').value,profile=+$('profile').value,index=+$('scene').value,sort=$('sort').value
+ const row=d.results[level],u=row.profiles[profile][model],foe=d.foes[index===6?2598:row.foe]
+ $('roles').innerHTML=Object.entries(d.models).map(([m,n])=>'<button data-role="'+m+'" class="'+(m===model?'chosen':'')+'">'+n+'</button>').join('')
+ $('stats').innerHTML='<strong>'+d.models[model]+'</strong>　'+(u?'武 '+u.stats.wu+'　灵 '+u.stats.ling+'　神 '+u.stats.mp+'　余钱 '+u.cash:'尚未入队')+'　　<small>对照目标　'+foe.name+' · '+foe.level+' 级　精 '+foe.hp+'　防 '+foe.def+'　定力 '+(index===6?100:index===4?10:40)+'</small>'
+ if(!u){
+  $('list').textContent='此等级尚未入队，调高等级可查看。'
+  $('notes').innerHTML=$('detail').innerHTML=''
+  return
+ }
+ const sorted=Object.entries(u.actions).sort((a,b)=>metric(value(b[1],index),sort)-metric(value(a[1],index),sort))
+ if(!u.actions[selected])selected=sorted[0][0]
+ $('list').innerHTML=table(['技能','AP','即时伤害','有效治疗','削定','后续','每 AP ¹'],sorted.map(([k,a])=>{
+  const v=value(a,index)
+  return [tag('id',k,selected),button(k,d.meta[k].name),v.ap||'—',...['damage','heal','cut','tick'].map(m=>num(v[m])),v.error?'受限':'<strong>'+num(metric(v,sort))+'</strong>']
+ }))
+ const a=u.actions[selected],v=value(a,index),s=d.meta[selected]
+ $('notes').innerHTML='<p><small>¹ 末列按「'+$('sort').selectedOptions[0].text+'」排序。仅列本路线已学招式。每次独立试放，点击技能看细节。</small></p><p>已投入感悟　'+(u.talents.join('、')||'无')+'</p><h3>同一招 · 培养路线对比</h3>'+table(['路线','即时伤害','治疗','削定','后续'],row.profiles.map((p,i)=>{
+  const t=value(p[model].actions[selected],index)
+  return [tag('route',i,profile),d.routes[i],...(!t||t.error?[t?'受限':'未学','—','—','—']:['damage','heal','cut','tick'].map(k=>num(t[k])))]
+ }))
+ const effects=v=>v.error||[...(v.tags||[]),...Object.entries(v.ground||{}).map(([k,n])=>k+' '+n+' 格')].join('、')||'—'
+ const values=[['atk','下次近击'],['taken','下次受击'],['counter','反击或反伤']].filter(([k])=>v[k]).map(([k,l])=>l+' '+sign(v[k]))
+ $('detail').innerHTML='<div class="between"><h2>'+s.name+'</h2><small>'+s.beats+' 段　'+s.ap+' AP　'+(s.qi?s.qi+' 气':s.mp?s.mp+' 神':'无气神消耗')+'</small></div><p>'+a.desc+'</p>'+
+ (v.error?'<p class="status">'+v.error+'</p>':'<p class="info">整招 '+v.ap+' AP　净耗气 '+v.qi+'　净耗神 '+v.mp+(v.gold?'　钱 '+sign(-v.gold):'')+'　'+values.join('　')+'</p>')+
+ (s.effect==='sword'?'<p class="status">整招含先施放五灵归宗的 1 AP、10 气。</p>':'')+
+ '<h3>阵形与地表</h3><div class="scroll">'+table(['场景','命中','伤害','削定','后续','友伤','状态与地表'],d.scenes.map((name,i)=>{
+  const x=value(a,i)
+  return [tag('scene',i,index),name,num(x.hit),num(x.damage),num(x.cut),num(x.tick),num(x.collateral),'<span class="status">'+effects(x)+'</span>']
+ }))+'</div><h3>三次行动 · 对玄霄</h3><div class="scroll">'+table(['次序','施放结果','追加近击','AP','气','神'],d.dict[a.turns].map(([error,hit,...n],i)=>['',i+1,error||'成功',hit?'是':'否',...[0,1,2].map(k=>n[k]+' → '+n[k+3])]))+'</div><p><small>每行记录行动开始与结束的资源。下次开始前按规则回补，敌方等待。后续失精单列，未计入即时伤害。</small></p>'
+}
+document.onclick=e=>{
+ const b=e.target.closest('button,tr')?.dataset
+ if(!b)return
+ if(b.role){model=b.role;selected=null}
+ else if(b.skill||b.id)selected=b.skill||b.id
+ else if(b.scene)$('scene').value=b.scene
+ else if(b.route)$('profile').value=b.route
+ else return
+ draw()
+}
+$('level').onchange=()=>{$('range').value=$('level').value;$('level').value=$('range').value;draw()}
+$('range').oninput=()=>{$('level').value=$('range').value;draw()}
+$('profile').onchange=$('scene').onchange=$('sort').onchange=draw
+draw()
+</script></html>

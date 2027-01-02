@@ -78,13 +78,31 @@ test('Xihe picks the bisector, misses rear and off-angle targets, leaves the cas
  assert.ok(p.changes.some(c=>c.i===cell(4,0)&&c.to===S.fire))
  assert.ok(!p.changes.some(c=>c.i===cell(0,0)))
 })
-test('Three sword drops rotate with aim; overlap never doubles damage or elemental contact',()=>{
+test('Sword rain covers the disk in depth, with one charge, one hit and one contact per target',()=>{
  for(const [id,key,kind] of [[2598,'skySword',S.ice],[2599,'solarFlame',S.fire]]){
   const g=boss(id,[[0,5],[1.1,5],[-2.25,5],[0,7.2]])
   const t=g.units[1],before=g.units[2].hp
   const p=g.plan(key,t,t)
-  assert.equal(p.impacts.length,3)
-  assert.deepEqual(ids(p),[1,2,3])
+  const expected=key==='skySword'?33:9
+  assert.ok(skills[key].desc.includes(' '+expected+' 柄剑'))
+  assert.equal(p.impacts.length,expected)
+  assert.equal(new Set(p.impacts.map(q=>[q.x,q.z].join())).size,expected)
+  const core=p.impacts.slice(0,9)
+  const [c,a,b]=core.filter(q=>q.delay<=.2)
+  assert.ok(Math.abs((a.x-c.x)*(b.z-c.z)-(a.z-c.z)*(b.x-c.x))>2)
+  assert.equal(new Set(core.map(q=>q.delay)).size,5)
+  if(key==='skySword'){
+   const radii=p.impacts.map(q=>Math.hypot(q.x-t.x,q.z-t.z))
+   assert.equal(radii.filter(d=>d>0&&d<1.2).length,6)
+   assert.equal(radii.filter(d=>d>=1.2&&d<2.1).length,10)
+   assert.equal(radii.filter(d=>d>=2.1).length,16)
+   for(let i=0;i<4;i++)assert.equal(p.impacts.slice(9).filter(q=>q.delay>i*.2&&q.delay<(i+1)*.2).length,6)
+  }
+  for(const q of p.impacts)assert.ok(Math.hypot(q.x-t.x,q.z-t.z)<=3)
+  assert.ok(p.impacts.some(q=>q.z>t.z+1.5)&&p.impacts.some(q=>q.z<t.z-1.5))
+  assert.ok(p.impacts.some(q=>q.x>t.x+1.5)&&p.impacts.some(q=>q.x<t.x-1.5))
+  assert.deepEqual(ids(p),[1,2,3,4])
+  assert.ok(!p.region.includes(cell(3.5,5)))
   assert.equal(p.contacts.filter(c=>c.id===2).length,1)
   assert.equal(p.region.length,new Set(p.region).size)
   assert.ok(p.changes.every(c=>c.to===kind))

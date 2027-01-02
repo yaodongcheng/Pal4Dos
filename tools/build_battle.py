@@ -145,8 +145,12 @@ def build_frontend():
     package=json.loads((engine/'package.json').read_text())
     if package['version']!='0.33.0': raise ValueError('Astra lock mismatch')
     shutil.copyfile(engine/package['exports']['./fx'],OUT/'fx.js')
-    for name in ('index.html','main.mjs','battle.mjs','aura.mjs','impact.mjs','affinities.mjs','enemy-arts.mjs','enemy-data.mjs','art.mjs','casting.mjs','field.mjs','valley.mjs','chapter.mjs','battle-save.mjs','frontend.mjs','actors.mjs','windows.mjs','hud.mjs','party.mjs','growth.mjs','progression.mjs'):
+    for name in ('index.html','main.mjs','targeting.mjs','battle.mjs','aura.mjs','impact.mjs','affinities.mjs','enemy-arts.mjs','enemy-data.mjs','art.mjs','casting.mjs','field.mjs','valley.mjs','chapter.mjs','battle-save.mjs','frontend.mjs','actors.mjs','windows.mjs','hud.mjs','party.mjs','growth.mjs','expedition.mjs','imbue.mjs','progression.mjs'):
         shutil.copyfile(ROOT/'src/battle'/name,OUT/name)
+    from p5_catalog import rules as generate_stats
+    (OUT/'rules.json').write_text(json.dumps(generate_stats(),ensure_ascii=False,separators=(',',':')),encoding='utf8')
+    shutil.copyfile(ROOT/'src/battle/tactics.mjs',OUT/'tactics.mjs')
+    shutil.copyfile(ROOT/'src/battle/enemy-balance.mjs',OUT/'enemy-balance.mjs')
     party=OUT/'party.mjs'
     party.write_text(party.read_text(encoding='utf8').replace('../../docs/HERO-SKILLS.json','./HERO-SKILLS.json'),encoding='utf8')
     if not all((OUT/name).is_file() for name in ('codex.png','journal.png')): interface_frames()

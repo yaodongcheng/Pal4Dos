@@ -1,5 +1,6 @@
 // PAL4 campaign progression. Combat and script services own encounter results,
 // prop qualification, and timed effects. This module never infers a victory.
+import {gearStats} from './imbue.mjs'
 import {grant,setupGrowth} from './growth.mjs'
 import {texts,study,studyDetails,bookId,remember} from './party.mjs'
 
@@ -18,7 +19,7 @@ function unique(values){
  requireValue(Array.isArray(values)&&new Set(values).size===values.length,'记录重复')
  return values
 }
-function levelAt(rows,xp){
+export function levelAt(rows,xp){
  // UpgradeData stores cumulative upper bounds. The last two rows share a cap.
  let level=1
  while(level<99&&xp>=rows[level].xp)level++
@@ -76,7 +77,7 @@ export class Progression {
  // equivalence between a sword's stats and a story bow.
  panel(model,{effects=[],activeProps=[],statuses=[]}={}){
   const u=this.hero(model),rows=this.data.heroes[model].levels,level=levelAt(rows,u.xp)
-  const gear=u.equipped.map(uid=>this.data.gear[u.gear.find(g=>g.uid===uid).id])
+  const gear=u.equipped.map(uid=>gearStats(this.data,u.gear.find(g=>g.uid===uid)))
   const {spent,allocated}=studyDetails(u,texts[0].key)
   const stats=projectStats(rows[level].base,gear,allocated,effects)
   const next=level<99?projectStats(rows[level+1].base,gear,allocated,effects):null

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仙剑四 · 遭遇校准</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091519;color:#e3e8e3;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1370px,95%);margin:30px auto}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
+h1,h2,b{font-family:"STSong","SimSun",serif;color:#f5da9d}h1{font-size:33px;letter-spacing:3px;margin:0}h2{font-size:23px;margin:0 0 9px}p{margin:7px 0 14px;color:#abc3c1}a{color:#b5d4cf;text-decoration:none}nav{margin:20px 0;border-bottom:1px solid #506460}button,select,input{background:#13272a;border:1px solid #415856;color:inherit;font:inherit;padding:6px 14px;border-radius:3px;cursor:pointer;max-width:100%}nav button{background:none;border:none;border-radius:0;font-size:17px;padding:10px 16px;border-bottom:3px solid transparent}button:hover,button.on{color:#ffe1a4;border-color:#edbe77;background:#243635}section{padding:20px;background:#102125;border:1px solid #304543;margin:15px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}th,td{padding:8px 12px;border-bottom:1px solid #304643}th{color:#a8c0bf;font-weight:400;background:#0c1d21}strong{color:#87e1c9}small{font-size:13px;color:#9ebbb7}em{font-style:normal;color:#f3ab84}.grid{display:grid;grid-template-columns:255px minmax(0,1fr);gap:18px}aside{max-height:73vh;overflow:auto;margin:16px 0}aside button{display:flex;justify-content:space-between;width:100%;border-radius:0;text-align:left;gap:8px}summary{cursor:pointer;color:#ebce95}details{margin-top:10px}td button{padding:1px 8px}input{width:220px}.bars{display:flex;align-items:center;gap:8px}.track{width:92px;height:6px;background:#354445}.track i{display:block;height:100%;background:#d7b375}.active i{background:#70d3bc}.active{background:#152e30}.tag{color:#e1b675;font-size:13px;letter-spacing:2px}#content{min-width:0}
+@media(max-width:780px){main{margin:14px auto}.grid{display:block}aside{max-height:150px}section{padding:12px}nav button,select,input{padding:6px 9px;font-size:14px}th,td{padding:7px}h1{font-size:24px}nav,.row{gap:6px}}
+</style>
+<main>
+<header><div><div class="tag">仙剑四　 /　战术数值研究　 P4.4 – 6</div><h1>遭遇节奏与行动机会</h1></div>
+<div class="row"><a href="P4-REFERENCE.html">原始数值</a> · <a href="P4-ROUTES.html">培养路线</a> · <a href="P4-SKILLS.html">技能收益 ↗</a></div></header>
+<nav><button>全局对照</button><button>逐敌复查</button><button>琼华试战</button></nav>
+<div id="content"></div>
+</main>
+<script>
+const d=__DATA__
+const $=s=>document.querySelector(s),root=$('#content')
+const names={normal:'普通',elite:'精英',boss:'首领',script:'剧情专用'},stageNames={'-2':'紫英独战虚凉','-1':'前山阻击',1:'破冰 · 玄霄',2:'夙瑶与玄霄'}
+const foes=Object.fromEntries(d.roster.map(r=>[r.id,r])),cases=new Map(d.roster.map(r=>[r.id,[]]))
+for(const j of d.jobs)cases.get(j.id).push(j)
+const table=(titles,rows)=>'<div class="scroll"><table><thead><tr>'+titles.split('|').map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'
+const tr=(a,t='')=>'<tr class="'+t+'">'+a.map(s=>'<td>'+s+'</td>').join('')+'</tr>'
+const mode=j=>j.mode==='p3'?'旧数值':'现行'
+const band=j=>d.bands[foes[j.id].tier]
+const good=j=>j.result==='胜利'&&j.rounds>=band(j)[0]&&j.rounds<=band(j)[1]
+const median=a=>{const r=a.map(j=>j.rounds).sort((a,b)=>a-b);return (r[(r.length-1)>>1]+r[r.length>>1])/2}
+const count=(a,f)=>a.filter(f).length
+const prep=(a,k)=>'<div class="bars"><div class="track"><i style="width:'+100*k/a.length+'%"></i></div>'+k+' / '+a.length+'</div>'
+const pick=(id,list)=>'<select id="'+id+'">'+list.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select>'
+const timeline=j=>'<details><summary>逐行动记录 · '+j.log.length+' 次</summary>'+table('轮次|角色|行动|消耗 AP|我方余精|敌方余精',j.log.map(r=>tr(r)))+'</details>'
+function reserveRows(r){
+ if(!r?.length)return ''
+ return '<details><summary>云天河留气对照 · '+r.length+' 场中有 '+count(r,x=>x.turn)+' 场用出恸天贯日式</summary><p>正常培养，天河保留气，优先尝试 80 气招式。峰值只在天河存活且有行动点时记录。其他队员沿用默认决策。</p>'+
+ table('首领|阵形|默认峰值|留气峰值|首放或未放原因|默认结果|留气结果',r.map(j=>{
+  const orig=cases.get(j.id).find(a=>a.route===1&&a.layout===j.layout&&a.mode==='tactical')
+  return tr([foes[j.id].name,d.layouts[j.layout],orig.peak,j.peak,j.turn?j.turn+' 轮':j.peak<80?'未攒够气':j.reasons.join('、')||'未出手',orig.result+' · '+orig.rounds+' 轮',j.result+' · '+j.rounds+' 轮'])
+ }))+'</details>'
+}
+function overview(){
+ const rows=[]
+ for(const [key,b] of Object.entries(d.bands)){
+  const a=d.jobs.filter(j=>j.route===1&&foes[j.id].tier===key)
+  for(const v of ['p3','tactical']){
+   const r=a.filter(j=>j.mode===v)
+   rows.push(tr(['<button data-tier="'+key+'">'+names[key]+'　›</button>',b.join('–')+' 轮',mode(r[0]),'<strong>'+median(r)+' 轮</strong>',prep(r,count(r,good)),count(r,j=>j.result==='胜利'),count(r,j=>j.result==='败北'),count(r,j=>j.result==='超时'),count(r,j=>!j.first)],v==='tactical'?'active':''))
+  }
+ }
+ const byRoute=[]
+ for(const [i,name] of d.profiles.entries()){
+  const a=d.jobs.filter(j=>j.mode==='tactical'&&j.route===i)
+  byRoute.push(tr([name,a.length,prep(a,count(a,good)),count(a,j=>j.result==='胜利'),count(a,j=>j.ready.length),count(a,j=>j.used.length),count(a,j=>j.longest>=2),Math.max(...a.map(j=>j.longest))]))
+ }
+ root.innerHTML='<p>'+d.roster.length+' 条敌人记录　·　'+d.jobs.length+' 场合成对局　·　'+d.stages.length+' 场琼华试战　｜　双方自动决策，结果仅用于比较规则。</p>'+
+ '<section><h2>同一培养路线，替换敌方数值</h2><p>正常培养，四组布阵。轮数中位数包含败局。达标要求在目标轮数内取胜。点击敌人类别可复查未达标场次。</p>'+
+ table('类别|目标|数值|中位轮数|达标 / 场次|胜|负|超时|敌方未出招',rows)+'</section>'+
+ '<section><h2>培养差异与控制风险</h2>'+table('现行数值|场次|达标 / 场次|胜|高气可用|实际用过|连续受控场次|最长连控轮数',byRoute)+
+ '<p>高气指消耗至少 40 气的攻击。可用统计 AI 找到合法攻击目标的场次。连续受控统计同一单位连续两轮及以上失去行动。</p>'+reserveRows(d.reserves)+'</section>'+
+ '<section><h2>阵形与地表</h2><p>每组使用相同的正常培养队伍。纵列两组仅改变浅水，横排两组仅改变石障。</p>'+
+ table('布阵|胜 / 场次|移动次数|受控跳过|无指令回合|最长连控',d.layouts.map((name,i)=>{
+  const a=d.jobs.filter(j=>j.route===1&&j.mode==='tactical'&&j.layout===i)
+  const sum=k=>a.reduce((n,j)=>n+j[k],0)
+  return tr([name,prep(a,count(a,j=>j.result==='胜利')),sum('moves'),sum('skips'),sum('passes'),Math.max(...a.map(j=>j.longest))])
+ }))+'</section>'+
+ '<small>旧数值与现行共用当前行动规则。教学、护阵与独战共五条另列。敌人按资料等级出战，未外推 61–99 级敌人。</small>'
+ root.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>tab(1,b.dataset.tier))
+}
+function inspect(tier){
+ root.innerHTML='<div class="row"><input type="search" placeholder="敌人名称或编号" id="find">'+pick('tier',['全部类别',...Object.values(names)])+pick('scope',['全部对局','正常培养未达标','连续受控','敌方未出招','战斗超时'])+'<small id="total"></small></div><div class="grid"><aside></aside><div id="detail"></div></div>'
+ if(tier){$('#tier').value=Object.keys(names).indexOf(tier)+1;$('#scope').value=1}
+ function filter(){
+  const key=Object.keys(names)[+$('#tier').value-1],q=$('#find').value.trim(),idx=+$('#scope').value
+  const test=[null,j=>j.route===1&&!good(j),j=>j.longest>=2,j=>!j.first,j=>j.result==='超时'][idx]
+  const list=d.roster.filter(e=>(!key||e.tier===key)&&(e.name+e.id).includes(q)&&(!test||cases.get(e.id).some(j=>j.mode==='tactical'&&test(j))))
+  $('#total').textContent=list.length+' 条记录'
+  $('aside').innerHTML=list.map(e=>'<button data-id="'+e.id+'">'+e.name+'<small>'+e.id+'</small></button>').join('')
+  $('aside').scrollTop=0
+  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>detail(foes[b.dataset.id]))
+  if(list.length)detail(list[0])
+  else $('#detail').textContent='没有符合条件的敌人'
+ }
+ root.querySelectorAll('input,select').forEach(a=>a.oninput=filter)
+ filter()
+}
+function detail(e){
+ document.querySelectorAll('[data-id]').forEach(b=>b.classList.toggle('on',+b.dataset.id===e.id))
+ const a=cases.get(e.id),b=d.bands[e.tier],trace=a.find(j=>j.log)
+ const stats=['hp','wu','ling','defense','speed','mp']
+ const r=a.map(j=>tr([mode(j),d.profiles[j.route],d.layouts[j.layout],good(j)?'<strong>胜利</strong>':'<em>'+j.result+'</em>',j.rounds,j.left+'%',j.first||'—',j.casts,j.longest,j.used.join('、')||'—'],j.log?'active':''))
+ $('#detail').innerHTML='<section><h2>'+e.name+'　<small>'+e.id+'　'+names[e.tier]+'　Lv.'+e.level+'　定力 '+e.resolve+'</small></h2>'+
+ table('属性|精|武|灵|防|速|神',[tr(['提取值',...stats.map(k=>e.original[k])]),tr(['现行',...stats.map(k=>e.base[k])],'active')])+
+ '<p>招式　'+(e.arts.join('、')||'基础攻击')+'</p>'+
+ (b?'<small>目标 '+b.join('–')+' 轮　·　橙色为未达标场次　·　首动记录敌方首次非移动行动</small>'+table('版本|培养|阵形|结果|轮数|我方余精|首动|敌施技|连控|高气施放',r)+
+ '<p>横排平地 · 正常培养 · 现行　｜　'+trace.opponents.map(id=>foes[id].name).join('、')+'<br>敌方实际施技　'+(trace.arts.join('、')||'无')+'<br>我方可用高气攻击　'+(trace.ready.join('、')||'无')+'</p>'+timeline(trace)+reserveRows(d.reserves?.filter(j=>j.id===e.id)):
+ '<p>'+e.note+'。保留独立目标，未纳入常规对局统计。</p>')+'</section>'
+}
+function stages(){
+ root.innerHTML='<p>固定 55 级试玩队。沿用关卡参战名单与胜负目标，比较是否投入感悟点。战斗记录按原目标结算，护阵者存活不影响击败夙瑶。</p><section>'+
+ table('关卡|感悟|版本|结果|轮数|我方存活|我方余精|敌施技|最长连控|详情',d.stages.map((j,i)=>tr([stageNames[j.stage],j.invest?'已加点':'未加点',mode(j),j.result,j.rounds,j.alive+' / '+j.party,j.left+'%',j.casts,j.longest,'<button data-stage="'+i+'">查看</button>'],j.mode==='tactical'?'active':'')))+'</section><section id="line"></section>'
+ function show(i){
+  const j=d.stages[i]
+  $('#line').innerHTML='<h2>'+stageNames[j.stage]+'　<small>'+mode(j)+' · '+(j.invest?'已加点':'未加点')+'</small></h2><p>敌方施技　'+(j.arts.join('、')||'无')+'</p>'+timeline(j)
+  $('#line details').open=true
+ }
+ root.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{show(+b.dataset.stage);$('#line').scrollIntoView()})
+ show(d.stages.length-1)
+}
+function tab(n,tier){
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n))
+ ;[overview,inspect,stages][n](tier)
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(i))
+tab(0)
+</script></html>

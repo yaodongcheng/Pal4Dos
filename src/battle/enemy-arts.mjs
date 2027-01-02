@@ -50,8 +50,8 @@ const tuned={
  5742:{power:16,radius:2.1,ground:'water',effect:'poison'},
  5744:{power:23,radius:2.6},5745:{power:22,radius:2.6,effect:'chill'},
  5830:{effect:'coldSword',cooldown:3},5831:{power:21,radius:2.7,effect:'dispel'},
- 5832:{power:23,ground:'water',effect:'drain'},5833:{power:25,shape:'swords',radius:1.4,spacing:2.25},
- 5834:{power:26,shape:'swords',radius:1.4,spacing:2.25},5837:{power:34},5839:{power:32,radius:12,cooldown:3},
+ 5832:{power:23,ground:'water',effect:'drain'},5833:{power:25,shape:'rain',radius:3,blades:33},
+ 5834:{power:26,shape:'rain',radius:3,blades:9},5837:{power:34},5839:{power:32,radius:12,cooldown:3},
  13041:{power:17,radius:1.1},13042:{ap:3,power:20},13043:{power:18,radius:2.5,ground:'wind'},
  13044:{power:15},13045:{ap:3,power:16},15086:{power:25,range:4},
  15087:{ap:3,power:21,range:8},15100:{power:33,range:9,shape:'sweep',angle:46}
@@ -97,7 +97,7 @@ function adapt(source,r){
   cooldown:group||support||effect==='linked'?2:0,...tuned[source]}
  s.desc=[self?'自身':ally?group?'范围友方':'单体友方':group?'范围敌方':'单体敌方',details[s.effect]].filter(Boolean).join(' · ')
  if(s.shape==='sweep')s.desc='正面 '+s.angle+'° 横斩，焚烧扇形内的地面'
- if(s.shape==='swords')s.desc='横向三处落剑，重叠处只受一次伤害'
+ if(s.shape==='rain')s.desc='半径 '+s.radius+' 米内降下 '+s.blades+' 柄剑，每个目标只结算一次'
  if(r.linked)s.desc+=' · '+r.linked.map(([id,p])=>palNames[id]+(p<1?' '+Math.round(p*100)+'%':'')).join('、')
  return s
 }
@@ -106,9 +106,18 @@ export const enemySkills=Object.fromEntries(Object.entries(arts).filter(([,r])=>
 
 // Score legal Battle.plan results, including conductive spread beyond the radius.
 // Rotate equivalent options so the strongest spell doesn't starve other actions.
+// The field policy scores only legal PAL4 plans. The benchmark retains P4's
+// original policy, so earlier comparisons can still be regenerated.
+export function priority(game,u,v){
+ const healer=v.memory?.some(k=>game.system.skills[k]?.type==='heal')
+ const focus=v.hitRound===game.round&&game.units[v.hitter]?.enemy===u.enemy
+ const hunt=[2598,2599].includes(u.monsterId)
+ return 1+(1-v.hp/v.max)*.55+(healer?(hunt ? .52 : .24):0)+(focus ? .32 : 0)+(v.resolve===0 ? .2 : 0)
+}
 export function chooseArt(game,u,foes,skills,hazard,at){
  const friends=game.living.filter(t=>t.enemy)
  const keys=u.arts
+ const field=game.system?.strategy==='field'
  let best=null,score=0
  const order=(game.round-1)*(keys.length===2?1:2)
  for(const [i,key] of [...keys,'hit'].entries()){
@@ -142,14 +151,26 @@ export function chooseArt(game,u,foes,skills,hazard,at){
      else if(s.effect==='summon'||s.effect==='shift')value+=42
      else if(s.effect==='coldSword'&&!t.status.coldSword)value+=30
      else if(['armor','barrier','ward'].includes(s.effect)){
+      if(field&&!t.status.fortify)value+=Math.min(24,t.resolveMax-t.resolve)+Math.max(15,t.values.defense*.25)
       if(s.effect!=='ward')value+=Math.min(28,t.capA-t.armor)
       if(s.effect!=='armor')value+=Math.min(32,t.capW-t.ward)
      }else if(['might','haste','reflect'].includes(s.effect)&&!t.status[s.effect])value+=30
+     if(field&&missing>t.max*.38){
+      if(s.effect==='heal')value+=Math.min(missing,plan.hits[t.id]||plan.damage)*(u.monsterId===2597?4:2)
+      else if(!s.power&&!t.status[s.effect])value+=u.max*.015
+     }
      continue
     }
     const shield=s.type==='phy'?t.armor:t.ward
     const damage=plan.hits[t.id]??plan.damage
-    value+=Math.min(damage,t.hp+shield)
+    if(field){
+     if(t.enemy===u.enemy){value-=damage*2;continue}
+     value+=Math.min(damage,t.hp+shield)*priority(game,u,t)
+     if(damage>=t.hp+shield)value+=u.values.wu*.62
+     if(plan.cuts[t.id]>=t.resolve&&t.resolve)value+=damage*.22
+     if(plan.contacts.some(c=>c.id===t.id&&c.changes?.length))value+=damage*.28
+     if(u.monsterId===2598&&s.ground==='ice'||u.monsterId===2599&&s.ground==='fire')value+=damage*.15
+    }else value+=Math.min(damage,t.hp+shield)
     if(shield+t.hp<=damage)value+=55
     else{
      if(shield>0&&shield<=damage)value+=7
@@ -161,11 +182,13 @@ export function chooseArt(game,u,foes,skills,hazard,at){
     if(s.effect==='drain')value+=Math.min(u.max-u.hp,Math.max(0,plan.damage-shield)/2)
     if(s.effect==='stealGold'&&game.gold)value+=28
    }
+   if(field&&s.ally&&s.effect==='summon')value+=u.values.wu*.55
+   if(field&&s.ally&&s.effect==='coldSword'&&!u.status.coldSword)value+=u.values.wu*.8
    if(!value)continue
    if(u.status.coldSword&&s.effect==='drain')value+=40
    for(const t of friends)if(plan.changes.some(c=>c.i===at(t)&&hazard(c.to)))value-=t===u?50:35
    if(value<=0)continue
-   const rank=((i-order)%keys.length+keys.length)%keys.length
+   const rank=keys.length?((i-order)%keys.length+keys.length)%keys.length:-1
    value=value/plan.cost+(key==='hit'?-5:rank===0?22:rank===1?8:0)
    if(value>score){score=value;best={key,p,target}}
   }

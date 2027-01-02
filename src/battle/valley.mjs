@@ -257,16 +257,21 @@ export function surfaceLayers(scene,detail,time,floor,ford,rnd,reflection={}){
   return tex
  }
  const coat=surfaceMap(),heat=surfaceMap(),hot={value:false},impact=new T.Vector4(0,0,-10,0)
+ // Local M19 look development. Keep the rules grid authoritative. The
+ // previous material only survives visually during an actual tile change.
+ const previous=new Uint8Array(W*H),front=new Float32Array(W*H*4)
+ const changeMap=new T.DataTexture(front,W,H,T.RGBAFormat,T.FloatType)
+ changeMap.minFilter=changeMap.magFilter=T.NearestFilter
  const turbulence=new T.Data3DTexture(Uint8Array.from({length:48**3},()=>rnd()*255),48,48,48)
  turbulence.format=T.RedFormat;turbulence.minFilter=turbulence.magFilter=T.LinearFilter
  turbulence.wrapR=turbulence.wrapS=turbulence.wrapT=T.RepeatWrapping;turbulence.needsUpdate=true
  const surface=new T.ShaderMaterial({transparent:true,depthWrite:false,
-  uniforms:{time,hot,coatMap:{value:coat},heatMap:{value:heat},flow:{value:turbulence},noiseTex:{value:detail},
+  uniforms:{time,hot,changeMap:{value:changeMap},coatMap:{value:coat},heatMap:{value:heat},flow:{value:turbulence},noiseTex:{value:detail},
    mirrorMap:{value:reflection.map||detail},cloudMap:{value:reflection.clouds||detail},
    mirrorVP:{value:reflection.vp||new T.Matrix4()},impact:{value:impact}},
   vertexShader:`varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
   fragmentShader:`varying vec3 v;
-   uniform sampler2D coatMap,heatMap,noiseTex,mirrorMap,cloudMap;
+   uniform sampler2D changeMap,coatMap,heatMap,noiseTex,mirrorMap,cloudMap;
    uniform mat4 mirrorVP;
    uniform vec4 impact;
    uniform bool hot;
@@ -298,6 +303,19 @@ export function surfaceLayers(scene,detail,time,floor,ford,rnd,reflection={}){
      vec2 edge=uv+jag/bounds.zw;
      vec4 q=texture2D(coatMap,edge);
      vec4 h=texture2D(heatMap,edge);
+     vec4 shift=texture2D(changeMap,edge);
+     float forming=0.,melting=0.;
+     if(time-shift.x<1.1){
+       float travel=min(.48,length(p-shift.yz)*.17);
+       float t=time-shift.x-travel+.105*(grain.b-.5)+.06*bend.x;
+       float phase=smoothstep(-.06,.23,t);
+       float glow=smoothstep(-.07,.08,t)*(1.-smoothstep(.08,.44,t));
+       float priorIce=step(.5,shift.w)*(1.-step(1.5,shift.w));
+       float priorWater=step(1.5,shift.w);
+       forming=glow*q.b;
+       melting=glow*priorIce*q.g;
+       q.gb=mix(vec2(priorWater,priorIce)*(q.g+q.b+h.g),q.gb,phase);
+     }
      float cover=dot(q,vec4(1.))+h.a;
      float noise=grain.r;
      vec4 clip=mirrorVP*vec4(v,1.);
@@ -312,7 +330,8 @@ export function surfaceLayers(scene,detail,time,floor,ford,rnd,reflection={}){
      vec2 impulse=delta/max(d,.001)*amp*cos(18.*wave)*.15;
      vec2 current=texture2D(noiseTex,p*vec2(.16,.29)+time*vec2(.016,-.028)).gb-.5;
      vec3 base=vec3(.006,.098,.147)*(.72+.61*noise)+cloud*.038;
-     vec3 shade=astraFilm(noiseTex,mirrorMap,screen,p+jag*.67,eye,base,q,impulse,time);
+     vec2 plates=p+jag*.67+q.b*(.24*bend+.09*(grain.rg-.5));
+     vec3 shade=astraFilm(noiseTex,mirrorMap,screen,plates,eye,base,q,impulse,time);
      float rim=1.-smoothstep(.0,.30,abs(cover-.54));
      float mask=smoothstep(.27,.65,cover+.20*(grain.g-.5));
      float alpha=mask*(.70+.19*q.b+.16*q.r+.11*q.a);
@@ -328,7 +347,14 @@ export function surfaceLayers(scene,detail,time,floor,ford,rnd,reflection={}){
        if(q.b>.02){
         float rime=.15+.66*smoothstep(.46,.93,grain.g+.24*current.x);
         vec3 deep=shade*vec3(.46,.70,.80)+cloud*.046+vec3(.015,.057,.09);
-        shade=mix(shade,deep+vec3(.095,.18,.21)*rime,q.b*.88);
+        float vein=smoothstep(.26,.81,texture2D(noiseTex,p*.089).g+.19*bend.x);
+        vec3 glass=mix(deep,vec3(.022,.116,.17)+.19*refl,vein*.64);
+        shade=mix(shade,glass+vec3(.065,.135,.175)*rime,q.b*.91);
+        alpha*=1.-q.b*(.12+.2*vein);
+       }
+       if(forming+melting>.0){
+        shade+=vec3(.37,.72,.91)*(forming+.44*melting)*(.35+.72*grain.g);
+        alpha=max(alpha,.67*forming+.38*melting);
        }
        if(h.b>.02){
          vec2 wire=astraIcePlates(p*1.84+jag*3.1+current*.47+floor(time*7.)*.29);
@@ -370,8 +396,10 @@ export function surfaceLayers(scene,detail,time,floor,ford,rnd,reflection={}){
  const vertices=layer.attributes.position
  let previousSurface
  const film=new T.Mesh(layer,surface);film.renderOrder=1;scene.add(film)
- function updateSurface(s){
+ function updateSurface(s,impacts){
   if(previousSurface!==s){
+   previous.set(s.kind)
+   front.fill(-20)
    previousSurface=s
    for(let i=0;i<vertices.count;i++){
     const x=vertices.getX(i),z=vertices.getZ(i)
@@ -379,6 +407,19 @@ export function surfaceLayers(scene,detail,time,floor,ford,rnd,reflection={}){
    }
    vertices.needsUpdate=true
   }
+  for(const i of s.dirty){
+   const from=previous[i],to=s.kind[i]
+   if(from===to)continue
+   previous[i]=to
+   const wet=k=>k===S.water||k===S.charge
+   if((to===S.ice||to===S.water&&from===S.ice||to===S.steam&&wet(from))){
+    const p=point(i)
+    const dist=q=>(q.x-p.x)**2+(q.z-p.z)**2
+    const hit=impacts?.length?impacts.reduce((a,b)=>dist(a)<=dist(b)?a:b):p
+    front.set([time.value+(hit.delay??0),hit.x,hit.z,from===S.ice?1:wet(from)?2:0],4*i)
+   }else front[4*i]=-20
+  }
+  changeMap.needsUpdate=true
   let level=0,count=0
   const pulse=new T.Vector2()
   let changed=0

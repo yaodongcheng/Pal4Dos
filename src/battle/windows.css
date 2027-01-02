@@ -339,3 +339,63 @@ body:has(#veil:not([hidden])) #tools{pointer-events:auto}
  #tools{width:242px}
  #tools .leader{height:29px}#tools .dockIcon{max-width:15px}
 }
+
+/* Insight leaf uses the skill book's portrait surround, wood and paper. */
+#desk .insightSheet:has(.insightMap){
+ padding:0;overflow:hidden;clip-path:none;background-size:100% 100%,246% 110%;background-position:center,12% center;
+ box-shadow:var(--rail-edge),inset 0 0 35px 4px #271a12a6
+}
+.insightMap{position:relative;width:652px;height:770px;text-align:center}
+.insightMap:before{content:'';position:absolute;inset:127px 26px 23px;border:1.5px solid #55413760;box-shadow:inset 0 0 0 1px #f3ead452;pointer-events:none}
+.insightMap header{height:101px;position:relative;display:grid;grid-template-columns:1fr 108px 1fr;align-items:center;
+ background:var(--plank);box-shadow:var(--ridge),0 4px #37141b,0 6px #130a0b,0 9px 7px #27170e59}
+.insightMap header:after{content:'';position:absolute;inset:0;pointer-events:none;border-image:var(--clasp) 108 / 25px}
+.insightMap header>span:not(.pathRoot){display:flex;justify-content:center;gap:7px}
+.insightMap header>span:last-child{grid-column:3}
+#desk .insightMap .pathRoot{position:absolute;left:283px;top:-5px;width:86px;height:111px;transform:scale(.59);z-index:1}
+.insightMap .branchSpines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px #feeac4)}
+.branchLine{color:#96816b}
+.branchLine.preview{color:#d69f42}
+.branchLine.lit{color:#238a82}
+.branchLine>path{stroke:#4d392b;stroke-width:4;fill:none}
+.branchLine>path.inlay{stroke:currentColor;stroke-width:2}
+#desk .insightMap button{padding:0;margin:0;color:var(--paper-ink);box-shadow:none;background:none;cursor:pointer;font:22px/1.15 var(--brush)}
+#desk .insightMap button:hover{color:#72350f;filter:none}
+#desk .insightMap .sourceArt{width:54px;height:54px;box-shadow:var(--ridge);background:#190f0a;padding:5px}
+#desk .insightMap .sigil,#desk .insightMap .sigil .art{display:block;width:100%;height:100%;margin:0;padding:0;--tint:#c8a866}
+.insightMap .pathTitle,#desk .insightMap .insightNode{position:absolute;transform:translate(-50%,-50%)}
+.insightMap .pathTitle{width:154px;height:38px;background:var(--plank);box-shadow:var(--rail-edge),0 2px 3px #2b160c85;
+ color:#f4ead8;font:600 23px/38px var(--ui-face);text-shadow:1px 2px 2px #000;letter-spacing:.08em}
+.insightMap .pathTitle:before,.insightMap .pathTitle:after{content:'';position:absolute;inset:0 auto 0 0;width:23px;background:var(--fitting) center/100% 100% no-repeat}
+.insightMap .pathTitle:after{left:auto;right:0;transform:scaleX(-1)}
+#desk .insightMap .insightNode{width:72px;height:72px;filter:drop-shadow(0 2px 1px #25150780)}
+#desk .insightMap .insightNode .sigil{padding:5px;background:linear-gradient(135deg,#352518,#ffe3a5 29%,#987650 46%,#574331 75%,#e0c198);box-shadow:inset 0 0 0 2px #564432}
+#desk .insightMap .insightNode .art{border-radius:0;box-shadow:0 0 0 2px #261f1b,inset 0 1px 5px 1px #150b066b;clip-path:polygon(6% 0,94% 0,100% 6%,100% 94%,94% 100%,6% 100%,0 94%,0 6%)}
+#desk .insightMap .sealed .sigil{filter:grayscale(.95) sepia(.18) brightness(.69)}
+#desk .insightMap .learned .sigil{background:linear-gradient(135deg,#274c49,#adf6df 28%,#2c8d80 52%,#13403b 78%,#b5d7c8)}
+#desk .insightMap :is(.sourceArt,.insightNode):is(:hover,.picked) .sigil{filter:brightness(1.18)}
+#desk .insightMap .sealed:is(:hover,.picked) .sigil{filter:grayscale(.9) brightness(.92)}
+#desk .insightMap :is(.sourceArt,.insightNode):is(:hover,.picked):after{content:'';position:absolute;inset:-4px;border-image:var(--clasp) 106 / 17px;pointer-events:none;filter:sepia(.62) brightness(2.1)}
+#desk .insightMap .sourceArt{position:relative}
+.insightNode .pathName{position:absolute;top:75px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 22px/26px var(--brush);text-shadow:0 1px #f6eada}
+.insightNode.learned .pathName{color:#0a5553}
+.insightNode em{position:absolute;right:-9px;bottom:-5px;width:27px;height:28px;font:600 21px/28px var(--figures);color:#fff1ca;
+ background:linear-gradient(135deg,#251d18,#0b0806 68%,#42362a);box-shadow:inset 0 0 0 1px #190d07,inset 0 0 0 2px #90785b;
+ clip-path:polygon(0 20%,20% 0,100% 0,100% 80%,80% 100%,0 100%);text-shadow:1px 1px 2px black;pointer-events:none;z-index:1}
+.insightNode.learned em svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:#a9f9dc;stroke-width:3.5}
+.insightMap article{position:absolute;left:27px;right:27px;top:587px;border-top:2px solid #79695690;box-shadow:inset 0 1px #f4e7d0;text-align:left;padding:12px 20px 0}
+.insightMap article strong{font:600 24px/40px var(--brush)}
+.insightMap article p{margin:8px 0;font:21px/1.36 var(--brush)}
+.insightMap .pathLock{color:var(--paper-lost)}
+#desk .insightMap .insightConfirm{float:right;background:var(--plank);box-shadow:var(--ridge);color:#f4d7a0;font:21px/40px var(--brush);height:40px;width:172px}
+#desk .insightMap .insightConfirm:hover{color:white;filter:brightness(1.35)}
+
+/* Reuse the inventory cabinet, seals and parchment typography. */
+#desk .p5Stock{overflow-y:auto;background:#0e0a08bf;scrollbar-color:#775540 #19120f}
+#desk .p5Stock button{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr) 105px;align-items:center;text-align:left;width:100%;height:52px;padding:0 12px;border-bottom:1px solid #60503b80;color:#e6d8bf;font:21px SimSun,serif}
+#desk .p5Stock button:hover,#desk .p5Stock button.lit{background:linear-gradient(90deg,#7a5736a6,#38211766);color:#ffdf9e}
+#desk .p5Stock b{text-align:right;color:#ecc883;font:20px Georgia,serif}
+#desk .p5Stock small{color:#b99878}
+#desk .p5Stock span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#desk .p5Hint{color:#eadcc1;white-space:normal;text-align:left;font:20px/1.55 SimSun,serif}
+#desk .p5Hint b{color:#f5cb87}

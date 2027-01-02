@@ -6,8 +6,17 @@ test('M19 bosses select every assigned X action, including group recovery',()=>{
  for(const [stage,id] of [[1,1],[2,3],[2,5]]){
   const b=new Battle({chapter:true}),u=b.units[id],keys=bossArts[u.model]
   const seen=new Set()
-  for(let round=1;round<=3;round++){
+  for(let round=1;round<=(id===5?4:3);round++){
    b.start(stage);b.index=b.order.indexOf(u);b.round=round
+   // On the default clustered formation an area spell now beats the slash.
+   // A deep file rewards a cone that can reach farther than a single disk.
+   if(id===5&&round===4){
+    const depth=[1.2,3.5,5.9,8.5]
+    b.living.filter(t=>!t.enemy).forEach((t,i)=>Object.assign(t,{x:u.x-depth[i],z:u.z}))
+    const sweep=b.decide()
+    assert.equal(sweep.key,'xihe')
+    assert.equal(b.plan(sweep.key,sweep.p,sweep.target).targets.length,4)
+   }
    if(id===5&&round===3){u.hp-=50;b.units[3].hp-=50}
    for(let action=0;action<2;action++){
     const m=b.decide()

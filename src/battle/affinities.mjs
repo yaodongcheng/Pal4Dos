@@ -8,7 +8,7 @@ export const palIds=[null,'bind','seal','forbid','sleep','confuse','mad',
  'might','fortify','haste','fortune','focus','weaken','sunder','slow','jinx','dull']
 export const palNames=[null,'定','封','禁','眠','乱','狂','水毒','火毒','雷毒','风毒','土毒',
  '镜','壁','界','隐','宁',null,'生','武增','防增','速增','运增','灵增','武降','防降','速降','运降','灵降']
-export const ailments=['bind','seal','forbid','sleep','confuse','mad','slow','sunder','expose','weaken','jinx','dull']
+export const ailments=['quiet','bind','seal','forbid','sleep','confuse','mad','slow','sunder','expose','weaken','jinx','dull']
 export const controlled=u=>!!(u.status?.mad||u.status?.confuse)
 export const venom=u=>states(u).find(s=>s.id==='poison')?.chain?.venom
 export function restriction(u,s){
@@ -16,6 +16,8 @@ export function restriction(u,s){
  const spell=s.source?s.spell:s.id&&s.school<5
  if(u.status.seal&&spell)return '封 · 不能使用仙术'
  if(u.status.forbid&&(s.source||s.id)&&!spell)return '禁 · 不能使用特技'
+ if(u.formal&&!u.enemy&&s.qi>u.qi)return '气不足 · 需 '+s.qi
+ if(u.formal&&u.locks?.[s.id])return u.locks[s.id]
  if(s.mp&&u.mp<s.mp)return '神不足'
  return ''
 }
@@ -26,7 +28,7 @@ export function roll(game,u,v,salt){
  x=Math.imul(x^(x>>>16),0x45d9f3b)
  return ((x^(x>>>16))>>>0)/4294967296
 }
-export function linkedPlan(game,u,v,s,damage){
+export function linkedPlan(game,u,v,s,damage,remaining){
  const rows=[]
  const m=monsters[v.monsterId]
  const links=s.id===5511?[[7+Math.floor(roll(game,u,v,s.id)*5),1]]:s.linked
@@ -34,10 +36,10 @@ export function linkedPlan(game,u,v,s,damage){
   const key=palIds[id],name=palNames[id]
   if(!key)throw Error('未知状态 '+id)
   const hard=[1,4,5,6].includes(id)
-  const reason=m?.immune?.includes(id)?'免疫':
-   id<=6&&v.ward>(s.type==='mag'?damage:0)?'法甲抵抗':
+  const reason=m?.immune?.includes(id)||id<=6&&v.runes?.includes(8081+id)?'免疫':
+   (v.formal?hard&&(remaining>0||v.protected):id<=6&&v.ward>(s.type==='mag'?damage:0))?(v.formal?'定力抵抗':'法甲抵抗'):
    hard&&(v.awake||has(v,'frozen'))?'清醒':''
-  const ok=!reason&&roll(game,u,v,(s.source??s.id)*31+id)<chance
+  const ok=!reason&&roll(game,u,v,(s.source??s.id??0)*31+id)<chance
   rows.push({id,key,name,chance,reason,ok})
  }
  return rows
@@ -95,10 +97,13 @@ export function contact(u,{kind,wet,broken,source,via,skill,round,clean,poison,c
  const c=clock(u),origin={source,chain:{via,skill,round}}
  const add=id=>c.apply(id,origin)
  const changes=[]
+ let control=''
+ const blocked=()=>u.awake?'清醒':u.protected?'已受控':!broken?'定力尚存':''
  if(clean){
   for(const {id} of c.values())if(id!=='wet')c.remove(id)
  }else{
   const soaked=wet||c.get('wet')
+  if(kind==='douse')c.remove('burn')
   if(kind==='water'||kind==='charge')add('wet')
   if(kind==='fire'||kind==='spark'&&c.get('poison')){
    const quench=soaked||c.get('chill')||c.get('frozen')
@@ -117,15 +122,23 @@ export function contact(u,{kind,wet,broken,source,via,skill,round,clean,poison,c
   if(kind==='frost'&&!c.get('frozen'))add('chill')
   if(kind==='ice'||cold){
    if(c.get('burn')){c.remove('burn');add('wet')}
-   else if(soaked&&broken&&!u.awake&&!c.get('frozen'))add('frozen')
-   else if(!c.get('frozen'))add('chill')
-  }
-  if(kind==='bolt'&&!secondary&&broken&&!c.get('frozen')){
-   if(root){
-    if(monsters[u.monsterId]?.immune?.includes(1))changes.push('免疫定身')
-    else add('root')
+   else if(!c.get('frozen')){
+    if(soaked&&broken&&!u.awake){
+     add('frozen')
+     if(u.formal)control=u.boss?'首领抵抗冻结 · 失衡，行动点 −2':'冻结 · 跳过下次行动'
+    }else{
+     add('chill')
+     if(u.formal)control=(!soaked?'未湿身':blocked())+' · 仅寒冷，行速 −15%'
+    }
    }
-   else if(soaked)add('shock')
+  }
+  if(kind==='bolt'&&!secondary&&!c.get('frozen')){
+   if(!broken||u.awake){
+    if(u.formal&&(root||soaked))control=blocked()+' · 抵抗'+(root?'定身':'麻痹')
+   }else if(root){
+    if(monsters[u.monsterId]?.immune?.includes(1))changes.push('免疫定身')
+    else {add('root');if(u.formal)control='定身 · 无法主动移动'}
+   }else if(soaked){add('shock');if(u.formal)control='麻痹 · 行动点 −2'}
   }
  }
  for(const {id} of states(u))if(!c.get(id))changes.push('解除'+labels[id])
@@ -135,7 +148,7 @@ export function contact(u,{kind,wet,broken,source,via,skill,round,clean,poison,c
   const s=c.get(id)
   if(!old||old.remaining<remaining||s.chain?.venom!==old.chain?.venom)changes.push((old?'续':'')+stateName(s))
  }
- return {id:u.id,next,changes}
+ return {id:u.id,next,changes,...(control?{control}:{})}
 }
 export function settle(game,u){
  if(!u?.hp||game.explore)return

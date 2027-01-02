@@ -50,8 +50,9 @@ function focusLight(charge,colour,scale){
 }
 
 // Source positions are PAL actor units. The stage faces -Z, actors face +Z.
-export async function createCasting(scene,spot){
+export async function createCasting(scene,spot,extra){
  const [bank,plans]=await Promise.all([json('skill-pack.json'),json('skill-plans.json')])
+ if(extra){Object.assign(bank,extra[0]);Object.assign(plans,extra[1])}
  const previous=window.battleAssets
  window.battleAssets=async key=>{
   if(!(key in bank)&&previous)return previous(key)
@@ -160,6 +161,11 @@ export async function createCasting(scene,spot){
   // The atlas has one fixed receiver. In combat a passing arrow has a
   // separate contact clock at each depth, but only one launch and AP cost.
   const impacts=tactical?.impacts
+  // A single X02 target layer already holds the nine authored sword branches.
+  // Supply locations in both spaces before any actor moves or camera follows.
+  if(s.blades&&impacts?.length===s.blades){
+   stage.rain=impacts.map(p=>({local:relative(p),world:spot(p,0),delay:p.delay}))
+  }
   const crossing=impacts&&s.shape==='pierce'?impacts.map(p=>{
    const progress=T.MathUtils.clamp(relative(p)[2]/center[2],0,1)
    return launch+(arrows[s.id][0][2]-launch)*progress
@@ -189,7 +195,7 @@ export async function createCasting(scene,spot){
   active=session
   // Do not expose uninitialised particle buffers for even one frame.
   const jobs=layers.filter(l=>!aim||!l.target&&l.start<stunt.release).flatMap(l=>{
-   const points=l.target&&impacts?impacts:[null]
+   const points=l.target&&impacts&&!stage.rain?impacts:[null]
    return points.map(async (p,i)=>{
     const local=p?relative(p):center
     const placement=p?{...stage,center:local,receivers:[local]}:stage
@@ -297,6 +303,10 @@ export async function createCasting(scene,spot){
  return {aim,point,tick,fire,stop,clear,setSound(on){audio.enabled=on;if(!on)audio.stop();else unlock()},drives:a=>active?.actor===a,get state(){
   if(!active)return null
   const {id,elapsed,phase,hits,ready,fx,release}=active
-  return {id,elapsed,phase,hits,ready,release,aiming:active.aim,actor:active.actor.unit.id,impacts:active.impacts,layers:fx.filter(f=>f.anchor.visible).map(f=>f.e.name),voices:audio.voices.size}
+  return {id,elapsed,phase,hits,ready,release,aiming:active.aim,actor:active.actor.unit.id,impacts:active.impacts,
+   blades:fx.flatMap(f=>(f.blades??[]).filter(o=>o.visible&&f.anchor.visible).map(o=>{
+    const {x,y,z}=o.getWorldPosition(new V())
+    return {name:o.name,x,y,z}
+   }).concat(f.anchor.visible&&f.shower?f.shower.positions():[])),layers:fx.filter(f=>f.anchor.visible).map(f=>f.e.name),voices:audio.voices.size}
  }}
 }

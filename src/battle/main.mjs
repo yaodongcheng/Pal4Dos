@@ -12,10 +12,13 @@ import {describe,has,states,linkedSummary,restriction,venom} from './affinities.
 import {library,Actor,wardrobe} from './actors.mjs'
 import {$,hud,skillText} from './hud.mjs'
 import {windows} from './windows.mjs'
+import {routeInk,targetInk} from './targeting.mjs'
 import {fieldProps} from './field.mjs'
 
 const V=T.Vector3
-const game=new Battle({chapter:true,growth:'qionghua',explore:!new URLSearchParams(location.search).has('battle')}),scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.08,96)
+import numbers from './rules.json' with {type:'json'}
+import {Campaign} from './tactics.mjs'
+const game=new Battle({system:new Campaign(numbers,{level:55,trial:true}),chapter:true,growth:'qionghua',explore:!new URLSearchParams(location.search).has('battle')}),scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.08,96)
 const fieldGroup=new T.Group()
 const floor=game.floor
 let story,stage,casting,field,openWindow,movingCask=false
@@ -27,6 +30,8 @@ const TAU=Math.PI*2
 const rings=[],effects=[],floating=[],ahead=new Set(),shadows=[]
 const project=v=>{const s=v.clone().project(camera);return {x:(s.x+1)*innerWidth*.5,y:(1-s.y)*innerHeight*.5,z:s.z}}
 const spot=(p,h=0)=>new V(p.x,floor(p.x,p.z)+h,p.z)
+const routeGuide=routeInk(project,spot)
+let ink,atRisk=false,incoming=null,surfaceHits=null
 const color=u=>u.enemy?0xff7453:0x76ffd3
 const mesh=(geo,c,opacity=1)=>new T.Mesh(geo,new T.MeshBasicMaterial({color:c,transparent:true,opacity,side:T.DoubleSide,depthWrite:false}))
 function ring(r,c,w=.038){
@@ -85,7 +90,7 @@ function home(){
  if(game.site&&!portrait){
   elevation=.88;azimuth=game.site.id===1?(game.stage===-2&&!story?.overhead?-2.98:.68):.29
   distance=Math.max(game.stage===-2?14:game.stage===-1?20:17,19/aspect)
-  aim.set(game.stage===-1?2.2:0,.85,game.stage===-1?1.55:game.stage===-2?-.65:0)
+  aim.set(game.stage===-1?1.8:0,.85,game.stage===-1?.53:game.stage===-2?-.65:0)
  }
  view()
 }
@@ -282,9 +287,10 @@ function view(){
  }
 }
 function resetAim(){
- field?.show(null);field?.glow(false);$('fieldNote').hidden=true
+ if(!incoming)field?.show(null)
+ field?.glow(false);$('fieldNote').hidden=true
  cursor.visible=radius.visible=pathline.visible=false;hovered=-1
- ahead.clear()
+ ahead.clear();atRisk=false;routeGuide.hide()
  if(!holdTip)$('tip').innerHTML=''
  ui?.target(null);ui?.cost(0)
 }
@@ -295,6 +301,8 @@ function renderUI(){
 function select(k){
  if(!k||busy||game.forced||game.actor.enemy||game.result||auto)return
  movingCask=false;$('sceneMenu').hidden=true
+ const selectedSkill=game.system.skill(game.actor,skills[k])
+ if(selectedSkill.blocked)return flash('本场不可撤离')
  if(game.actor.cooldowns[k])return flash('技能冷却中')
  if(game.actor.used.has(k))return flash('本回合已使用')
  const denied=restriction(game.actor,skills[k])
@@ -302,10 +310,10 @@ function select(k){
  const missing=incense(game.actor,skills[k])?.missing
  if(missing)return flash('缺少香料 · '+missing)
  if(skills[k].effect==='sword'&&!game.actor.status.sword)return flash('需先施放五灵归宗')
- if(skills[k].ap>game.actor.ap)return flash('行动点不足')
+ if(selectedSkill.ap>game.actor.ap)return flash('行动点不足')
  if(skills[k].type==='self'&&!skills[k].id)return perform({key:k,p:game.actor,target:game.actor})
  selected=k;holdTip=false;casting.aim(actors[game.actor.id],skills[k],pace);renderUI()
- $('tip').innerHTML=k==='move'?'':skillText(k)
+ $('tip').innerHTML=k==='move'?'':skillText(k,selectedSkill)
 }
 function inspect(u){
  if(skills[selected].type==='heal'&&!busy&&!auto&&!game.actor.enemy&&!u.enemy)return perform({key:selected,p:u,target:u})
@@ -347,7 +355,7 @@ function preview(x,y,click=false){
  holdTip=false;resetAim()
  const item=pick(x,y,movingCask);if(!item)return
  let {target,p}=item
- if(skills[selected].type==='self'){target=game.actor;p=target}
+ if(skills[selected].type==='self'||game.system.skill(game.actor,skills[selected]).centered){target=game.actor;p=target}
  if(movingCask){
   const plan=game.caskPlan(p)
   if(click)return plan.error?flash(plan.error):lift(p)
@@ -366,7 +374,7 @@ function preview(x,y,click=false){
  const key=selected==='move'&&target?.enemy?'hit':selected
  if(click&&selected==='move'&&target&&!target.enemy){inspect(target);return}
  casting.point(p)
- const plan=game.plan(key,p,target)
+ const plan=game.plan(key,p,target,true)
  ui.cost(plan.error?0:plan.cost??skills[key].ap)
  if(click){
   if(plan.error)return flash(plan.error)
@@ -374,19 +382,23 @@ function preview(x,y,click=false){
  }
  if(target)hovered=target.id
  cursor.visible=!target;cursor.position.copy(spot(p,.1));cursor.material.color.set(plan.error?0xff785b:0xffefaa)
- const s=skills[key]
+ const s=game.system.skill(game.actor,skills[key])
  const changes=field.preview(s,plan)
  if(!((s.radius||s.shape)&&plan.region)&&!changes.length&&game.explore&&(target?.enemy||plan.path&&p.x>-3||showTags))field.show(field.warning,true)
- if(s.radius&&s.shape!=='swords'){radius.visible=true;radius.scale.setScalar(s.radius);radius.position.copy(spot(p,.15))}
- const points=plan.path?game.trace(plan.path):[game.actor,plan.aim??p],verts=points.map(v=>spot(v,.14))
- pathline.geometry.dispose();pathline.geometry=new T.BufferGeometry().setFromPoints(verts)
- pathline.visible=true;pathline.material.color.set(plan.error?0xf78267:0xffdf8f)
+ if(s.radius){radius.visible=true;radius.scale.setScalar(s.radius);radius.position.copy(spot(p,.15))}
+ if(plan.path)routeGuide.draw(game.trace(plan.path),plan,game.actor.ap,plan.aim??p)
+ else if(key!=='move'&&target!==game.actor){
+  const verts=[spot(game.actor,.14),spot(plan.aim??p,.14)]
+  pathline.geometry.dispose();pathline.geometry=new T.BufferGeometry().setFromPoints(verts)
+  pathline.visible=true;pathline.material.color.set(plan.error?0xf78267:0xffdf8f)
+ }
+ atRisk=!!plan.damage&&s.type!=='heal'
  for(const a of plan.targets??[])ahead.add(a.id)
  if(target){
   const n=plan.targets?.includes(target)?(plan.hits[target.id]??plan.damage):0,blocked=Math.min(n,s.type==='phy'?target.armor:s.type==='mag'?target.ward:0)
   const hp=s.type==='heal'?Math.min(target.max,target.hp+n):Math.max(0,target.hp-n+blocked+(plan.defenses?.[target.id]?.absorb??0))
   const armor=target.armor-(s.type==='phy'?blocked:0),ward=target.ward-(s.type==='mag'?blocked:0)
-  ui.target(target,dist(game.actor,p).toFixed(1)+' 米 · '+(target.enemy?'敌方':'我方')+(plan.back?' · 背刺':plan.high?' · 高地':''),{hp,armor,ward})
+  ui.target(target,dist(game.actor,p).toFixed(1)+' 米 · '+(target.enemy?'敌方':'我方')+(plan.back?' · 背刺':plan.high?' · 高地':''),{hp,armor,ward,resolve:target.resolve-(plan.cuts?.[target.id]??0)})
  }
  const alarm=game.explore&&plan.path&&game.alarm(plan.path.at(-1))
  if(alarm)cursor.position.copy(spot(plan.path.at(-1),.11))
@@ -394,13 +406,21 @@ function preview(x,y,click=false){
  const names=(plan.targets||[]).filter(v=>v!==target)
  const friendly=names.filter(v=>!v.enemy&&plan.damage&&s.type!=='heal')
  const warnings=[alarm?'进入警戒区 · 将在边界交战':'',plan.contactLoss?'移动途中 · 损失 '+plan.contactLoss+' 精':'',friendly.length?'会波及 '+friendly.map(v=>v.name).join('、'):'']
+ if(plan.approach)warnings.push('移动 '+plan.moveCost+' AP　＋　'+(key==='hit'?'普攻':s.title)+' '+(plan.cost-plan.moveCost)+' AP')
+ if(key==='move'&&plan.cost>game.actor.ap)warnings.push('需要 '+plan.cost+' AP　·　还差 '+(plan.cost-game.actor.ap)+' AP')
+ if(plan.qi)warnings.push('气 '+game.actor.qi+' → '+(game.actor.qi-plan.qi))
+ for(const v of plan.targets??[]){
+  const amount=plan.hits[v.id],cut=plan.cuts[v.id]
+  if(amount||cut)warnings.push(v.name+'　'+(amount?(s.type==='heal'?'恢复 ':'伤害 ')+amount:'')+(cut?'　定力 '+v.resolve+' → '+(v.resolve-cut)+(cut===v.resolve?' · 破定':''):''))
+ }
+ if(game.system.narrow(game.actor,s.id))warnings.push('Shift · 切换范围')
  if(plan.mp)warnings.push('神 '+game.actor.mp+' → '+(game.actor.mp-plan.mp))
  if(key==='hit'&&venom(game.actor)===9)warnings.push('雷毒 · 普攻反噬')
  for(const [id,rows] of Object.entries(plan.linked??{})){
   const note=linkedSummary(rows)
   if(note)warnings.push(game.units[id].name+' · '+note)
  }
- for(const v of plan.targets??[])if(s.type==='heal'&&s.power&&plan.hits[v.id]===0)warnings.push(v.name+' · 水毒禁疗')
+ for(const v of plan.targets??[])if(s.type==='heal'&&s.power&&venom(v)===7&&plan.hits[v.id]===0)warnings.push(v.name+' · 水毒禁疗')
  if(plan.execute!=null)warnings.push('魂梦魅曲 · 处决')
  if(plan.block)warnings.push('四方肃敛 · 格挡 '+plan.block)
  if(plan.counter)warnings.push('五灵归宗 · 御剑反制 '+plan.counter)
@@ -413,9 +433,12 @@ function preview(x,y,click=false){
   if(d.counter)warnings.push(game.units[id].name+' · 御剑反制 '+d.counter+' 物理伤害')
  }
  for(const [id,bonus] of Object.entries(plan.hunting??{}))warnings.push('猎兽 · 对'+game.units[id].name+' +'+bonus)
- for(const [id,reason] of Object.entries(plan.sleep??{}))warnings.push(game.units[id].name+' · '+(reason||'入眠'))
+ for(const [id,reason] of Object.entries(plan.sleep??{}))warnings.push(game.units[id].name+' · '+(reason||(game.units[id].boss?'首领抵抗睡眠 · 失衡，行动点 −2':'入眠')))
  const k=game.kind(p)
- for(const c of plan.contacts??[])if(c.changes.length)warnings.push(game.units[c.id].name+' · '+c.changes.join('、'))
+ for(const c of plan.contacts??[]){
+  const notes=c.control?c.changes.filter(k=>!/^续?(冻结|寒冷|定身|麻痹)$/.test(k)).concat(c.control):c.changes
+  if(notes.length)warnings.push(game.units[c.id].name+' · '+notes.join('、'))
+ }
  if(target)warnings.push(...describe(target,game.units))
  const explain=['','水面 · 遇雷传导，遇寒结冰','油脂 · 遇火连片燃烧','燃烧 · 每轮首次接触损失 4% 精，遇水生雾','冰面 · 移动减速','带电水面 · 每轮首次接触损失 4% 精','岩障 · 阻隔移动和视线','蒸汽 · 阻隔视线','毒液 · 遇火燃烧，接触中毒','碎石 · 移动减速'][k]
  const surfaceResult=[...new Set(changes.map(c=>land[c.to]))].join('、')
@@ -432,7 +455,25 @@ function positionBox(el,x,y){
 }
 function note(x,y,html){
  const el=$('fieldNote');el.innerHTML=html
- positionBox(el,x+17,y+23)
+ // Prefer the free side of the cursor. The two rows of disciples often sit directly below it.
+ el.hidden=false
+ const w=el.offsetWidth,h=el.offsetHeight
+ let best=Infinity,place
+ const gap=Math.min(100,Math.max(66,innerWidth*.068))
+ const people=game.living.map(u=>{
+  const a=actors[u.id],feet=project(a.group.position),head=project(a.group.position.clone().add(new V(0,a.height+.48,0)))
+  return {x:feet.x,y:feet.y,top:head.y-36,r:Math.max(55,(feet.y-head.y)*.55)}
+ })
+ for(const [left,top] of [[x+gap,y-h-12],[x+gap,y+16],[x-w-gap,y-h-12],[x-w-gap,y+16],[x-w/2,y+98],[x-w/2,y-h-138]]){
+  const l=T.MathUtils.clamp(left,4,innerWidth-w-6),t=T.MathUtils.clamp(top,6,innerHeight-h-10)
+  let score=Math.abs(l-left)+Math.abs(t-top)+(t+h>innerHeight-130?130:0)
+  if(l<x+18&&l+w>x-18&&t<y+18&&t+h>y-18)score+=600
+  if(l+w>innerWidth-212&&t<190)score+=100
+  if(l<innerWidth/2+156&&l+w>innerWidth/2-156&&t<innerHeight*.11+120)score+=150
+  for(const q of people)if(q.x>=l-q.r&&q.x<=l+w+q.r&&q.y>=t&&q.top<=t+h)score+=200
+  if(score<best){place=[l,t];best=score}
+ }
+ positionBox(el,...place)
 }
 function menu(x,y,actions){
  resetAim();lastMove=null
@@ -462,7 +503,7 @@ function context(x,y){
 function examine(u){
  if(!u.enemy)return openWindow('i',u)
  paused=true
- $('book').innerHTML='<h2>'+u.name+'</h2><p>'+(u.enemy?'敌方':'我方')+'　·　'+u.title+'</p><p>生命　'+u.hp+' / '+u.max+'<br>物理护甲　'+u.armor+' / '+u.capA+'<br>法术护甲　'+u.ward+' / '+u.capW+'</p><p>'+(land[game.kind(u)]||'玉台')+'　·　'+[...describe(u,game.units),has(u,'frozen')||u.stun||u.status.sleep?'受控':u.react?'可借机攻击':'借机攻击已用'].join('<br>')+'</p>'
+ $('book').innerHTML='<h2>'+u.name+'</h2><p>'+(u.enemy?'敌方':'我方')+'　·　'+u.title+'</p><p>生命　'+u.hp+' / '+u.max+'<br>定力　'+u.resolve+' / '+u.resolveMax+'<br>削定至零后，符合条件的招式可施加强控。'+(u.boss?'首领将定、眠和冻结转为失衡，少 2 AP。':'')+'<br>整轮未被削定回 10。破定未受控，行动结束恢复一半。<br>武 '+u.values.wu+'　防 '+u.values.defense+'　速 '+u.values.speed+'　运 '+u.values.luck+'　灵 '+u.values.ling+'<br>水火雷风土　'+['water','fire','thunder','wind','earth'].map(k=>u.values[k]).join('　')+(u.revealed?'<br>剩余消耗品 '+u.stock:'')+'</p><p>'+(land[game.kind(u)]||'玉台')+'　·　'+[...describe(u,game.units),has(u,'frozen')||u.stun||u.status.sleep?'受控':u.react?'可借机攻击':'借机攻击已用'].join('<br>')+'</p>'
  $('panel').showModal()
 }
 function openCask(){
@@ -485,8 +526,8 @@ async function lift(p){
  busy=false;renderUI()
  if(!game.actor.ap)endTurn()
 }
-function engage(){
- game.engage()
+function engage(opener=null){
+ game.engage(opener)
  const el=$('encounter');el.textContent=game.chapter.name+'　·　'+game.objective;el.hidden=false
  setTimeout(()=>el.hidden=true,1400)
  renderUI()
@@ -583,7 +624,7 @@ async function move(tracks){
  })
 }
 async function attack(a,key,goal,targets,hit,check){
- const u=a.unit,s=skills[key],ranged=s.range>=5
+ const u=a.unit,s=game.system.skill(u,skills[key]),ranged=s.range>=5
  const clip=s.clip||(key==='guard'?'Z05':ranged?(a.main.asset.tracks.has('Z07')?'Z07':'X01'):'Z03')
  const c=s.fx?colors[s.fx]:0xffd17e
  if(dist(u,goal)>.01)a.group.rotation.y=Math.atan2(goal.x-u.x,goal.z-u.z)
@@ -599,7 +640,7 @@ async function attack(a,key,goal,targets,hit,check){
  if(s.source||s.id&&!u.enemy){
   if(s.source){
    game.castingTitle=s.title;$('turn').textContent=s.title
-   if(s.boss&&!s.ally)field.preview(s,check)
+   if(!incoming&&s.boss&&!s.ally)field.preview(s,check)
   }
   const run=(seconds,step)=>tween(seconds,(f,dt)=>{
    if(shot)shot.mix=T.MathUtils.smoothstep(f,0,.16)*(1-T.MathUtils.smoothstep(f,.78,1))
@@ -660,12 +701,41 @@ async function attack(a,key,goal,targets,hit,check){
  if(!done)throw Error('技能未结算 '+key)
  projectile.removeFromParent();projectile.geometry.dispose();projectile.material.dispose()
 }
+// The enemy has committed to this order. Keep the warning through camera
+// movement, but remove it before the first impact, even on a multi-hit art.
+function warnParty(u,key,plan){
+ if(!u.enemy)return
+ const skill=game.system.skill(u,skills[key])
+ if(skill.type==='heal'||skill.ally)return
+ const victims=new Set((plan.targets??[]).filter(v=>!v.enemy).map(v=>v.id))
+ if(!victims.size)return
+ incoming=victims
+ field.preview(skill,plan,true)
+ $('turn').textContent=key==='hit'?'普攻':skill.title
+ for(const node of document.querySelectorAll('#party .hero,#order .portrait')){
+  if(victims.has(+node.dataset.id))node.classList.add('threatened')
+ }
+}
+function clearWarning(){
+ if(!incoming)return
+ incoming=null;field.show()
+ for(const node of document.querySelectorAll('.threatened'))node.classList.remove('threatened')
+}
 async function perform({key,p,target},automated=false){
  if(busy||game.result||(!automated&&(game.actor.enemy||game.forced||auto)))return
- const u=game.actor,a=actors[u.id],check=game.plan(key,p,target)
+ const u=game.actor,a=actors[u.id],check=game.plan(key,p,target,!automated)
+ if(check.approach){
+  casting.stop()
+  await perform({key:'move',p:check.approach},automated)
+  if(game.actor!==u||!u.hp||game.result||dist(u,check.approach)>.05)return
+  return perform({key,p,target},automated)
+ }
  if(check.error){flash(check.error);return}
  const exploring=game.explore
- if(exploring&&key!=='move')engage()
+ if(exploring&&key!=='move'){
+  engage(u)
+  if(game.actor!==u){casting.stop();selected='move';renderUI();schedule();return}
+ }
  busy=true;holdTip=false;renderUI()
  const homePos=actors.map(a=>a.group.position.clone())
  if(key==='move'){
@@ -678,14 +748,19 @@ async function perform({key,p,target},automated=false){
   try{await move(tracks)}finally{for(const actor of actors)delete actor.transit}
   if(exploring&&!game.explore)engage()
  }else{
-  const goal=check.aim??{x:p.x,z:p.z}
-  await attack(a,key,goal,check.targets||[],()=>{
+  const goal=check.aim??check.p
+  warnParty(u,key,check)
+  const impact=()=>{
+   clearWarning()
    const plan=game.apply(key,p,target,{stagger:true})
    if(plan.error)throw Error(plan.error)
+   if(plan.changes?.length)surfaceHits=plan.impacts?.length?plan.impacts:[plan.aim??plan.p]
    ui.render(selected,true);showEvents()
    if(plan.back||plan.high)flash(plan.back?'背刺 · 会心':'高地 · 增伤')
    if(plan.nextHit)return ()=>{if(plan.nextHit()){ui.render(selected,true);showEvents()}}
-  },check)
+  }
+  try{await attack(a,key,goal,check.targets||[],impact,check)}
+  finally{clearWarning()}
   const moved=actors.filter(b=>!b.unit.absent&&dist(b.group.position,b.unit)>.02)
   if(moved.length)await tween(.21,t=>moved.forEach(b=>b.group.position.lerpVectors(homePos[b.unit.id],spot(b.unit),t)))
  }
@@ -698,7 +773,7 @@ async function perform({key,p,target},automated=false){
 function endTurn(){
  if(busy||game.result)return
  casting.stop()
- if(game.explore){selected='move';movingCask=false;$('sceneMenu').hidden=true;return engage()}
+ if(game.explore){selected='move';movingCask=false;$('sceneMenu').hidden=true;engage();return schedule()}
  game.end();showEvents();selected='move';renderUI()
  if(game.result)return finish()
  const u=game.actor
@@ -801,7 +876,7 @@ function advanceEntry(dt){
  }
  if(entry.time>=entry.duration){
   entry=null;busy=false;document.body.classList.remove('deploying')
-  renderUI()
+  renderUI();if(!game.explore)schedule()
  }
 }
 function stageReady(opening,observers=[]){
@@ -831,7 +906,7 @@ function stageReady(opening,observers=[]){
  floating.length=0
  $('encounter').hidden=true
  renderUI()
- if(!opening)update(0)
+ if(!opening){update(0);if(!game.explore)schedule()}
 }
 function finish(){
  casting.clear()
@@ -841,7 +916,7 @@ function finish(){
  function report(){
   $('close').hidden=true
   $('book').innerHTML='<h1>'+game.result+'</h1><p>'+game.chapter.area+'　·　'+game.chapter.name+'　·　第 '+game.round+' 回合</p>'+
-   (next?'<p>全队回复生命和双甲，保留学会的招式、装备与剩余物品。</p><button id="second">'+({[-2]:'前往前山',[-1]:'登上卷云台',1:'迎战双剑'})[game.stage]+'</button>':'')+
+   (next?'<p>全队恢复精、神和定力，保留学会的招式、装备与剩余物品。</p><button id="second">'+({[-2]:'前往前山',[-1]:'登上卷云台',1:'迎战双剑'})[game.stage]+'</button>':'')+
    '<button id="again">'+(story.direct?'再战一次':'返回标题')+'</button>'
   $('again').onclick=()=>location.reload()
   if(next)$('second').onclick=()=>{
@@ -951,16 +1026,26 @@ function inputs(){
  window.addEventListener('keydown',e=>{
   if(e.key==='Alt'){showTags=true;e.preventDefault();return}
   if(entry||e.defaultPrevented||!$('veil').hidden||$('panel').open||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.code==='KeyR'&&!busy&&!auto&&!story.blocked&&!game.explore){
+   if(game.withdraw()){casting.stop();selected='move';renderUI();flash('脱离战斗')}
+   else flash('前山阻击 · 全队退出警戒与危险地面后消耗 2 AP 脱战')
+   return
+  }
   const i='1234567890-'.indexOf(e.key)
   if(i>=0){
-   if(game.actor.page)$('skills').querySelectorAll('[data-do^="quick/"]')[i]?.click()
-   else select(abilities(game.actor)[i])
+   if(game.actor.page===1)$('skills').querySelectorAll('[data-do^="quick/"]')[i]?.click()
+   else select(abilities(game.actor)[i+(game.actor.page===2?29:0)])
   }
   if(e.key==='Escape'){
    e.preventDefault()
    if(!$('sceneMenu').hidden)$('sceneMenu').hidden=true
    else if(selected!=='move'||auto)select('move')
    else pauseMenu()
+  }
+  if(e.key==='Shift'&&!busy&&game.system.narrow(game.actor,skills[selected].id)){
+   game.actor.shortRange=!game.actor.shortRange
+   flash(game.actor.shortRange?'收窄半径 0.5 米':'恢复正常范围')
+   resetAim()
   }
   if(e.code==='KeyR')home()
   if(e.code==='KeyF')focus(game.actor,true)
@@ -996,7 +1081,8 @@ function update(dt){
   if(entry)advanceEntry(dt)
  }
  fieldGroup.visible=!!game.site||!talking
- if(game.surface.dirty.size){world.updateSurface(game.surface);field.heat()}
+ if(game.surface.dirty.size){world.updateSurface(game.surface,surfaceHits);field.heat()}
+ surfaceHits=null
  field.tick(clock)
  view();if(talking)stage.marks();world.tick(clock,radiusNow)
  ui.map(center,Math.atan2(camera.position.x-center.x,camera.position.z-center.z),radiusNow,Math.floor(clock*15))
@@ -1008,12 +1094,12 @@ function update(dt){
   const a=actors[u.id],tag=ui.tags[u.id],v=a.group.position,pt=project(v.clone().add(new V(0,a.height+.23,0)))
   const r=rings[u.id]
   const active=u===game.actor
-  r.visible=!!u.hp&&!talking&&!entry&&(active||hovered===u.id||showTags||ahead.has(u.id))
+  r.visible=!!u.hp&&!talking&&!entry&&(active||hovered===u.id||showTags||ahead.has(u.id)||incoming?.has(u.id))
   if(r.visible){
    const size=a.footprint(r.position)
    r.position.y=floor(r.position.x,r.position.z)+.065
    r.scale.setScalar(size)
-   r.material.uniforms.tint.value.set(active?0xffdf97:color(u))
+   r.material.uniforms.tint.value.set(incoming?.has(u.id)?0xff782b:active?0xffdf97:color(u))
    r.material.uniforms.strength.value=active?.91+.07*Math.sin(clock*2):.76
    if(active&&pathline.visible&&!movingCask&&selected!=='move'){
     const positions=pathline.geometry.attributes.position
@@ -1064,6 +1150,7 @@ function update(dt){
  }
  world.reflect(renderer,camera,actors)
  renderer.render(scene,camera)
+ if(ink&&!talking&&!entry&&!paused&&!game.result&&!story?.blocked)ink(game,incoming?game.actor.id:hovered,incoming??ahead,showTags,!!incoming||atRisk)
 }
 function fatal(error){
  console.error(error);$('loading').hidden=false;$('status').textContent='战场加载或运行失败 · '+error.message
@@ -1085,6 +1172,7 @@ async function boot(){
  const campaignMode=!new URLSearchParams(location.search).has('battle')
  actors=game.units.map(u=>new Actor(lib,u,scene,campaignMode&&u.model==='B20'?'B21':u.model))
  for(const a of actors)a.group.visible=!!a.unit.hp
+ ink=targetInk(renderer,scene,camera,actors)
  const portraits=lib.heads
  const mountModel=wardrobe(lib)
  renderer.setSize(440,440,false)
@@ -1099,7 +1187,7 @@ async function boot(){
   shadows.push(contact())
  }
  await paper.decode()
- ui=hud(game,actors,portraits,select,inspect,html=>{holdTip=!!html;$('tip').innerHTML=html},locate,paper)
+ ui=hud(game,actors,portraits,select,inspect,html=>{holdTip=!!html;$('tip').innerHTML=html},locate,paper,u=>{lastMove=null;resetAim();hovered=u?.id??-1})
  openWindow=windows({game,aimItem:select,portraits,illustrations:lib.illustrations,mountModel,locate,atlas:ui.atlas,panel:pauseMenu,redraw:renderUI,lock:()=>busy||auto||game.forced,replay:()=>story.replay(),
   pause:v=>{if(v)casting.stop();paused=v;holdTip=false;lastMove=null;movingCask=false;$('sceneMenu').hidden=true;resetAim()},
   resume:()=>{selected='move';renderUI();if(!story?.speaker&&!game.actor.ap&&!game.actor.enemy)endTurn()}})
@@ -1117,7 +1205,7 @@ async function boot(){
  }
  update(0)
  $('loading').hidden=true
- window.battleView={game,actors,project,spot,get casting(){return casting.state},get dialogue(){return {positions:stage.positions,motions:stage.motions,camera:camera.matrixWorld.toArray(),overhead:story.overhead,map:game.storyMap,elapsed:stage.elapsed,shot:story.camera?.id}},get state(){return {entering:!!entry,entryProgress:entry?entry.time/entry.duration:1,busy,selected,auto,enhanced,pace,center:center.toArray(),radiusNow,followAttacks,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles}}}
+ window.battleView={game,actors,project,spot,get casting(){return casting.state},get dialogue(){return {positions:stage.positions,motions:stage.motions,camera:camera.matrixWorld.toArray(),overhead:story.overhead,map:game.storyMap,elapsed:stage.elapsed,shot:story.camera?.id}},get state(){return {threatened:incoming?[...incoming]:[],entering:!!entry,entryProgress:entry?entry.time/entry.duration:1,busy,selected,auto,enhanced,pace,center:center.toArray(),radiusNow,followAttacks,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles}}}
  requestAnimationFrame(animate)
 }
 window.addEventListener('unhandledrejection',e=>fatal(e.reason))

@@ -22,22 +22,44 @@ export function fieldProps(game,scene){
  const pixels=new Uint8Array(W*H*4),mask=new T.DataTexture(pixels,W,H)
  mask.minFilter=mask.magFilter=T.LinearFilter
  const layer=new T.Mesh(geo,new T.ShaderMaterial({
-  transparent:true,depthWrite:false,uniforms:{mask:{value:mask},size:{value:new T.Vector2(W,H)}},
+  transparent:true,depthWrite:false,uniforms:{rain:{value:new T.Vector3()},incoming:{value:false},mask:{value:mask},size:{value:new T.Vector2(W,H)}},
   vertexShader:`uniform vec2 size;varying vec2 coord;
    void main(){coord=position.xz*2./size+.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform sampler2D mask;varying vec2 coord;
+  fragmentShader:`uniform sampler2D mask;uniform vec2 size;uniform bool incoming;uniform vec3 rain;varying vec2 coord;
    void main(){
     vec4 c=texture2D(mask,coord);
-    if(c.a<.28)discard;
-    float line=1.-smoothstep(.025,.07+fwidth(c.a)*1.25,abs(c.a-.5));
-    gl_FragColor=vec4(c.rgb/c.a,.075*smoothstep(.4,.64,c.a)+line*.68);
+    if(incoming){
+     // Keep elemental colour inside. An icy footprint still has a hostile rim.
+     vec2 d=.36/size;
+     vec4 avg=(texture2D(mask,coord+d)+texture2D(mask,coord-d)
+               +texture2D(mask,coord+vec2(d.x,-d.y))+texture2D(mask,coord+vec2(-d.x,d.y)))*.25;
+     float dist=abs(avg.a-.5)/max(.001,fwidth(avg.a));
+     if(rain.z>0.){
+      vec2 pos=(coord-.5)*size*.5;
+      float edgeDist=length(pos-rain.xy)-rain.z;
+      // The footprint clips a single disk where terrain blocks the spell.
+      edgeDist=max(edgeDist,(.16-avg.a)*.5);
+      dist=abs(edgeDist)/max(.001,fwidth(edgeDist));
+     }
+     float line=1.-smoothstep(.36,1.35,dist);
+     float rim=1.-smoothstep(1.,2.45,dist);
+     float fill=.105*smoothstep(.4,.7,avg.a);
+     vec3 edge=mix(vec3(.09,.009,.005),vec3(1.,.27,.045),line);
+     gl_FragColor=vec4(mix(avg.rgb/max(.001,avg.a),edge,rim),max(fill,.64*rim+.31*line));
+    }else{
+     if(c.a<.28)discard;
+     float line=1.-smoothstep(.025,.07+fwidth(c.a)*1.25,abs(c.a-.5));
+     gl_FragColor=vec4(c.rgb/c.a,.075*smoothstep(.4,.64,c.a)+line*.68);
+    }
     #include <colorspace_fragment>
    }`
  }))
  layer.renderOrder=2;scene.add(layer)
  const warning=[]
  const palette=colors.map(hex=>new T.Color(hex)),danger=new T.Color('#ff6346'),safe=new T.Color('#68ffe1')
- function show(region,hostile=false,changes=[]){
+ function show(region,hostile=false,changes=[],incoming=false,centre=null,radius=0){
+  layer.material.uniforms.rain.value.set(centre?.x??0,centre?.z??0,centre?radius:0)
+  layer.material.uniforms.incoming.value=incoming
   layer.visible=!!(region?.size||region?.length)
   if(!layer.visible)return
   pixels.fill(0)
@@ -125,11 +147,11 @@ export function fieldProps(game,scene){
   fireLights.forEach((l,i)=>l.intensity=2.6+.55*Math.sin(21*t+i)+.31*Math.cos(13*t))
   cast.intensity*=.86
  }
- function preview(skill,plan){
+ function preview(skill,plan,incoming=false){
   const changes=plan.changes?.filter(c=>c.from!==c.to)??[]
   const footprint=new Set(skill.radius||skill.shape?plan.region:[])
   for(const change of changes)footprint.add(change.i)
-  show(footprint,skill.type!=='heal'&&skill.type!=='ground',changes)
+  show(footprint,skill.type!=='heal'&&skill.type!=='ground',changes,incoming,skill.shape==='rain'?plan.p:null,skill.radius)
   return changes
  }
  function reset(next=game){

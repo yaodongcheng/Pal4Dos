@@ -16,7 +16,8 @@ register(heroRules)
 const cave=process.argv.includes('--cave')
 const audit=process.argv.includes('--all-enemies')
 const requested=audit?Object.keys(monsters).map(Number):process.argv.find(a=>a.startsWith('--enemies='))?.split('=')[1].split(',').map(Number)
-const ids=requested??(cave?caveIds:m19Ids)
+const storyIds=process.argv.find(a=>a.startsWith('--story-enemies='))?.split('=')[1].split(',').map(Number)
+const ids=storyIds??requested??(cave?process.argv.includes('--q02')?[...caveIds,2581]:caveIds:m19Ids)
 // Include the actual reinforcements and alternate forms in a chapter's pack.
 const owners=new Map(),roster=new Set(ids),missing=[],partial=[]
 for(const monster of roster)for(const key of artsFor(monster)){
@@ -33,7 +34,7 @@ function gap(id,model,bindings,reason){
 }
 // Pack the shared Z07 magic set once. Inventory, study and memory still
 // decide what the active hero is allowed to cast.
-const players=requested?[]:cave?entries.filter(e=>e.kind==='Magic'):entries
+const players=requested?[]:cave?entries.filter(e=>e.kind==='Magic'||e.eligibleHeroes.some(m=>['101','103'].includes(m))):entries
 for(const {id,model,skill,bindings} of [...players,...owners.values()]){
  const row={...all.get('skills/'+id)},notes=[]
  if(skill){

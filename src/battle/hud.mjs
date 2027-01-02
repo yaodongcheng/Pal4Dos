@@ -25,13 +25,16 @@ const tints={poison:'#667e18',move:'#426454',hit:'#9a6f43',arrow:'#995a26',stab:
 export const symbol=k=>'<svg viewBox="0 0 32 32"><path d="'+icons[k]+'"/></svg>'
 import {land,S,point} from './battle.mjs'
 const bar=(cls,v,max,text='',next=v)=>'<i class="'+cls+'" style="--w:'+100*v/(max||1)+'%;--next:'+100*next/(max||1)+'%">'+text+'</i>'
-const bars=(u,large=false,after={})=>'<span class="bars">'+
- bar('armor',u.armor,u.capA,large?u.armor+'/'+u.capA:'',after.armor)+bar('ward',u.ward,u.capW,large?u.ward+'/'+u.capW:'',after.ward)+
- bar('hp',u.hp,u.max,large?u.hp+'/'+u.max:'',after.hp)+'</span>'
-const stats=u=>u.name+' · 生命 '+u.hp+'/'+u.max+'　物甲 '+u.armor+'　法甲 '+u.ward+(u.stun?'　受控':'')
-export const skillText=k=>{
- const s=skills[k]
- return '<b>'+s.title+'　'+(s.ap?s.ap+' AP':'')+(s.mp?'　'+s.mp+' 神':'')+'</b>'+(s.power?s.power+({phy:' 物伤',mag:' 法伤',heal:' 治疗'})[s.type]:'')+(s.range?'　距离 '+s.range+' 米':'')+'<br>'+s.desc+(s.terrainText?'　'+s.terrainText:'')
+const resolveLabel=u=>u.awake?'清醒':u.stagger?'失衡':u.protected?'受控':!u.resolve?'破定':'定力'
+const resolveHint=u=>u.awake?'免疫削定和强控，持续至本次完整行动结束':u.stagger?'首领失衡，行动点 −2':
+ u.protected?'本次强控不能叠加':!u.resolve?'符合招式条件即可控制，未受控则行动结束恢复一半定力':'只抵御强控，不吸收伤害'
+export const bars=(u,large=false,after={})=>'<span class="bars">'+
+ (u.formal?bar('resolve'+(u.awake?' awake':!u.resolve?' broken':''),u.resolve,u.resolveMax,large?'<span>'+resolveLabel(u)+'</span><span>'+u.resolve+'/'+u.resolveMax+'</span>':'',after.resolve):
+ bar('armor',u.armor,u.capA,large?u.armor+'/'+u.capA:'',after.armor)+bar('ward',u.ward,u.capW,large?u.ward+'/'+u.capW:'',after.ward))+
+ bar('hp',u.hp,u.max,large?(u.formal?'精 ':'')+u.hp+'/'+u.max:'',after.hp)+'</span>'
+const stats=u=>u.name+' · 生命 '+u.hp+'/'+u.max+(u.formal?'　定力 '+u.resolve+'/'+u.resolveMax+'　速 '+u.values.speed:'　物甲 '+u.armor+'　法甲 '+u.ward)+(u.stun?'　受控':'')
+export const skillText=(k,s=skills[k])=>{
+ return '<b>'+s.title+'　'+(s.ap?s.ap+' AP':'')+(s.qi?'　'+s.qi+' 气':s.mp?'　'+s.mp+' 神':'')+'</b>'+(s.formula??(s.power?s.power+({phy:' 物伤',mag:' 法伤',heal:' 治疗'})[s.type]:''))+(s.range?'　距离 '+s.range+' 米':'')+'<br>'+s.desc+(s.terrainText?'　'+s.terrainText:'')
 }
 // The chart is north-up. Its paper and relief are static, all pins use live world coordinates.
 function chart(game,actors,pan,paper){
@@ -113,7 +116,7 @@ function chart(game,actors,pan,paper){
  }
  return {update,atlas}
 }
-export function hud(game,actors,portraits,select,focus,hover,pan,paper){
+export function hud(game,actors,portraits,select,focus,hover,pan,paper,pointUnit=()=>{}){
  const tags=game.units.map(()=>{
   const el=document.createElement('div');el.className='tag';$('marks').append(el);return el
  })
@@ -129,6 +132,7 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
   states(u).forEach(({id,remaining},i)=>list.push([{
    burn:'fire',poison:'poison',wet:'water',chill:'ice',frozen:'ice',shock:'bolt',root:'earth'
   }[id],stateName(states(u)[i])+' '+remaining,details[i]]))
+  if(u.formal&&(u.awake||!u.resolve))list.push(['guard',resolveLabel(u),resolveHint(u)])
   if(u.stun)list.push(['ice','受控'])
   for(const [k,n] of Object.entries(u.status)){
    const note=stateHints[k]?' · '+stateHints[k]:k==='reflect'?(u.mirrorRound===game.round?' · 本轮已反弹':' · 首次物攻反弹 25%'):
@@ -165,7 +169,11 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
   const bag=$('veil')
   const inspected=bag.hidden?u:game.units[bag.dataset.inspect]??u
   $('meter').innerHTML=bars(inspected,bag.hidden)
-  $('meter').title=stats(inspected)+' · 神 '+inspected.mp+'/'+inspected.maxMp
+  const resources=inspected.formal&&!inspected.enemy
+  $('ap').dataset.qi=resources?'气 '+inspected.qi:''
+  $('ap').dataset.spirit=resources?'神 '+inspected.mp:''
+  if(resources)$('ap').title+='　气 '+inspected.qi+'/100 · 特技　神 '+inspected.mp+'/'+inspected.maxMp+' · 仙术'
+  $('meter').title=stats(inspected)+(inspected.formal?' · '+resolveHint(inspected):'')+' · 神 '+inspected.mp+'/'+inspected.maxMp
   $('last').textContent=game.log[0]
   document.body.classList.toggle('explore',game.explore)
   $('end').querySelector('span').textContent=game.explore?'发起战斗':'结束回合'
@@ -195,15 +203,16 @@ export function hud(game,actors,portraits,select,focus,hover,pan,paper){
     node.append(mark)
    }
    node.onclick=()=>focus(unit)
-   node.onmouseenter=()=>{hover('');target(unit)}
-   node.onmouseleave=()=>{hover('');target(null)}
+   node.onmouseenter=()=>{hover('');pointUnit(unit);target(unit)}
+   node.onmouseleave=()=>{hover('');pointUnit(null);target(null)}
   }
   for(const a of game.units){
    const tag=tags[a.id]
    tag.className='tag '+(a.enemy?'enemy ':'')+(a===u?'active':'')
    tag.innerHTML='<b>'+(has(a,'frozen')?'❄ ':a.stun?'✦ ':'')+a.name+'</b>'+bars(a)
   }
-  drawBar(u,current,busy||game.forced,portraits,select)
+  drawBar(u,current,busy||game.forced,portraits,select,game.system)
+  if(game.system)$('end').title='留力 · 本回合未耗气，保留至少 2 AP 可回 10 气'+(game.stage===-1?'　R 脱战':'')
   $('end').disabled=busy||game.forced||u.enemy||!!game.result
  }
  return {render,tags,target,map:map.update,atlas:map.atlas,cost}

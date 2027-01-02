@@ -42,7 +42,7 @@ def project(tables, skills):
         limits = {model: r[f"ePT_{key}_LV_LMT"] for model, _, key in ROLES.values()}
         if r["ID"] in gear or not 0 <= r["TYPE"] < len(SLOTS):
             raise ValueError(f"异常装备 {r['ID']}")
-        gear[r["ID"]] = dict(name=r["EA_NAME"], slot=SLOTS[r["TYPE"]], limits=limits, stats=stats(r))
+        gear[r["ID"]] = dict(name=r["EA_NAME"], slot=SLOTS[r["TYPE"]], limits=limits, stats=stats(r), crit=r.get("CA_ADDITIONAL_CRITICAL", 0))
     arts = {s["id"]: dict(name=s["name"], owner=s["eligibleHeroes"][0], passive=s["passive"],
                           level=s["source"]["level"], prop=s["source"]["requiredProp"],
                           status=s["source"]["dependsOn"]) for s in skills if s["kind"] == "Stunt"}
@@ -50,7 +50,10 @@ def project(tables, skills):
     props = {r["ID"]: r["PA_NAME"] for r in rows("Property") if r["ID"] in required}
     if props.keys() != required or len(arts) != 25:
         raise ValueError("特技或物品目录不完整")
-    return dict(heroes=heroes, gear=gear, arts=arts, props=props)
+    foes = {m["MONSTER_ID"]: dict(base=stats(m), level=m["CA_LEVEL"], xp=m["CA_EXPERIENCE"],
+                  item=m["CA_LOSABLE_PROPERTY"], count=m["CA_THE_LOSABLE_NUMBER"])
+            for m in rows("Monster")} if "Monster" in tables else {}
+    return dict(heroes=heroes, gear=gear, arts=arts, props=props, foes=foes)
 
 
 def build():

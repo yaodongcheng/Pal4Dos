@@ -9,6 +9,8 @@ import {windows} from '../battle/windows.mjs'
 import {fieldProps} from '../battle/field.mjs'
 import {skills,point,cell,land,colors,dist} from '../battle/battle.mjs'
 import {surfaceLayers} from '../battle/valley.mjs'
+import {fieldParty,commitParty} from './journey.mjs'
+import {WildBattle} from './wild.mjs'
 import {CaveBattle,teach,mastered} from './cave.mjs'
 
 const $=id=>document.getElementById(id)
@@ -16,11 +18,11 @@ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const vec=(x,y,z)=>new T.Vector3(x,y,z)
 const button=(cmd,label,disabled=false)=>'<button data-action="'+cmd+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 
-export function encounters({lib,renderer,load}){
+export function encounters({lib,renderer,load,rules}){
  const hud=$('encounterHud'),mountModel=wardrobe(lib)
  // During AI turns the tactical camera stays wide and the player cannot act.
  const speed=u=>u.enemy?3:1.6
- let board=null,active=null
+ let board=null,active=null,wildBoard=null,fieldRequest
  for(const name of ['commands','techniques','spells']){
   document.documentElement.style.setProperty('--'+name,'url("'+(window.localBattle?.[name+'.png']||'./'+name+'.png')+'")')
  }
@@ -51,18 +53,18 @@ export function encounters({lib,renderer,load}){
   controller.abort()
   hud.hidden=true;hud.replaceChildren();hud.dataset.phase=''
  }
- async function makeBoard(){
-  const map=await load(),scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.05,120)
+ async function makeBoard(arena,wild=false){
+  const map=wild?{root:new T.Group()}:await load(arena),scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.05,120)
   map.root.visible=true
   // Leave the ceiling outside the tactical view, including on narrow screens.
   const ceiling=new T.Plane(vec(0,-1,0),5)
   for(const mesh of map.root.children)mesh.material.clippingPlanes=[ceiling]
-  scene.add(map.root,new T.HemisphereLight(0xe5f4ff,0xa2a8bd,1.65))
+  if(!wild)scene.add(map.root,new T.HemisphereLight(0xe5f4ff,0xa2a8bd,1.65))
   const light=new T.DirectionalLight(0xffe8bf,2.3)
-  light.position.set(-6,10,5);scene.add(light)
+  light.position.set(-6,10,5);if(!wild)scene.add(light)
   scene.background=new T.Color(0x141721)
   scene.fog=new T.Fog(0x161927,16,36)
-  const floor=(x,z)=>map.floor(x,z,.18)
+  const floor=(x,z)=>wild?fieldRequest.floor(x,z):map.floor(x,z,.18)
   const noise=new T.DataTexture(Uint8Array.from({length:128*128*4},()=>Math.random()*256),128,128)
   noise.wrapS=noise.wrapT=T.RepeatWrapping;noise.needsUpdate=true
   const time={value:0}
@@ -72,11 +74,22 @@ export function encounters({lib,renderer,load}){
    m.rotation.x=-Math.PI/2;m.renderOrder=3;scene.add(m);return m
   }
   const aim=ring(1,0xffdb85),markers=[],cast=[]
-  const casting=await createCasting(scene,(p,h)=>vec(p.x,floor(p.x,p.z)+h,p.z))
-  return {map,camera,scene,floor,time,casting,surfaces,cast,ring,markers,aim}
+  const casting=await createCasting(scene,(p,h)=>vec(p.x,(floor(p.x,p.z)||0)+h,p.z),wild?await fieldRequest.effects():null)
+  return {arena,map,camera,scene,floor,time,casting,surfaces,cast,ring,markers,aim}
  }
  async function fight(request,journey){
-  board??=await makeBoard()
+  const arena=request.arena??'M01'
+  const wild=arena==='field',previous=board,homes=[]
+  if(wild){
+   fieldRequest=request
+   board=wildBoard??=await makeBoard(arena,true)
+   if(request.ceiling)request.ceiling.constant=3.6
+   board.scene.background=request.scene3d.background
+   board.scene.fog=request.scene3d.fog
+   request.scene3d.position.copy(request.origin).negate()
+   board.scene.add(request.scene3d)
+   board.start=performance.now()
+  }else if(board?.arena!==arena)board=await makeBoard(arena)
   const {scene,camera,cast,markers,aim,ring,floor,casting}=board
   const controller=new AbortController(),{signal}=controller
   let game,field,selected,acting=false,notice='',resolveBattle,preview='',open,bag
@@ -103,14 +116,21 @@ export function encounters({lib,renderer,load}){
   function reset(){
    casting.clear()
    bag?.abort();bag=new AbortController()
-   game=new CaveBattle(request,journey,floor)
+   game=wild?new WildBattle(request,journey,rules):new CaveBattle(request,journey,floor,rules)
+   for(const summoned of cast.splice(game.units.length))summoned.group.removeFromParent()
+   markers.forEach(m=>m.visible=false)
    if(board.field)board.field.reset(game)
    field=board.field??=fieldProps(game,scene)
    field.heat()
    for(const u of game.units){
     if(!cast[u.id]){
-     cast.push(new Actor(lib,u,scene))
-     markers.push(ring(.54,u.enemy?0xef9276:0x72ded3))
+     const actual=wild&&request.actors[u.id]
+     if(actual){
+      homes.push({a:actual,parent:actual.group.parent,unit:actual.unit})
+      scene.add(actual.group)
+     }
+     cast[u.id]=actual||new Actor(lib,u,scene)
+     markers[u.id]??=ring(.54,u.enemy?0xef9276:0x72ded3)
     }
     const a=cast[u.id]
     aura(a,0,0,false);a.unit=u;a.group.visible=true;a.place(u);idle(a)
@@ -118,31 +138,34 @@ export function encounters({lib,renderer,load}){
    selected='move';notice=game.log[0];acting=false;aim.visible=false
    open=inventory(game,bag.signal,draw,draw,()=>acting||!!game.result,false,paused=>{if(paused)cancel()})
    active={game,draw,get selected(){return selected}};draw()
+   if(wild&&(game.actor.enemy||game.forced))act('auto')
   }
   function draw(){
    const u=game.actor
-   hud.dataset.phase=game.result?'result':'combat'
+   hud.dataset.phase=game.result&&!acting?'result':'combat'
    hud.dataset.enemy=game.mode;hud.dataset.round=game.round
    hud.dataset.turn=acting?'busy':String(u?.id)
    const order=game.order.map(v=>'<span class="'+(v===u?'current ':'')+(v.enemy?'enemy':'ally')+(v.hp?'':' down')+'">'+v.name+'</span>').join('')
    let bar=''
-   if(game.result){
+   if(game.result&&!acting){
     const failed=game.result==='败北'
-    bar='<strong>'+(failed?'队伍倒下了':'坚持至第 '+game.round+' 回合 · 战斗结束')+'</strong>'+button(failed?'retry':'return',failed?'重试本场':'继续剧情')
+    bar='<strong>'+(failed?'队伍倒下了':game.result==='撤离'?'脱离战斗':!game.limit?'战斗胜利':'坚持至第 '+game.round+' 回合 · 战斗结束')+'</strong>'+button(failed?'retry':'return',failed?'重试本场':wild?'返回探索':'继续剧情')
    }else if(acting||u.enemy||game.forced)bar='<strong>'+notice+'</strong>'
    else{
     const actions=[...u.bar.filter(Boolean),'guard'].map(k=>{
-     const s=skills[k],cost=s.ap?s.ap+' AP':'按距离'
+     const s=game.system?.skill(u,skills[k])??skills[k],cost=s.ap?s.ap+' AP':'按距离'
      const denial=restriction(u,s),missing=incense(u,s)?.missing,locked=denial||missing||s.effect==='sword'&&!u.status.sword
      return button(k,skillIcon(s.id??k)+'<span>'+s.title+'<small>'+(denial||missing?'不可用':locked?'需五灵归宗':cost)+'</small></span>',locked||s.ap>u.ap||u.used.has(k)||u.cooldowns[k])
     }).join('')
     bar='<img class="readerPic" src="'+lib.heads[u.model]+'"><strong>'+u.name+'<small>'+u.ap+' / 6 AP</small></strong>'+actions+
-        button('book','招式 K')+button('end','结束回合')
+        button('book','招式 K')+(wild?button('retreat','撤离',!game.canWithdraw()):'')+button('end','结束回合')
    }
-   hud.innerHTML='<header><strong>石沉溪洞　·　'+(game.mode===2579?'初遇魁召':'再战魁召')+'</strong><span>坚守　'+game.round+' / '+game.limit+' 回合</span></header>'+
+   const title=game.limit?'石沉溪洞　·　'+(game.mode===2579?'初遇魁召':'再战魁召'):game.chapter.area+'　·　'+game.chapter.name
+   const progress=game.limit?'坚守　'+game.round+' / '+game.limit+' 回合':'第 '+game.round+' 回合'
+   hud.innerHTML='<header><strong>'+title+'</strong><span>'+progress+'</span></header>'+
     '<div class="caveOrder">'+order+'</div><div class="caveLabels">'+living().map(v=>
      '<button class="unitTag '+(v.enemy?'hostile':'friendly')+'" title="'+describe(v,game.units).join(' · ')+'" data-unit="'+v.id+'">'+v.name+'　'+v.hp+'<i style="--health:'+100*v.hp/v.max+'%"></i>'+
-     (v.enemy&&!states(v).length&&!Object.keys(v.status).length?'':'<small>'+(v.enemy?'':'法甲 '+v.ward+' ')+states(v).map(s=>stateName(s)+s.remaining).concat(Object.entries(v.status).map(([k,n])=>(traits[k]??k)+n)).join(' ')+'</small>')+'</button>').join('')+'</div>'+
+     (v.enemy&&!states(v).length&&!Object.keys(v.status).length?'':'<small>'+(v.formal?'定 '+v.resolve+' '+(v.enemy?'':'气 '+v.qi+' 神 '+v.mp+' '):v.enemy?'':'法甲 '+v.ward+' ')+states(v).map(s=>stateName(s)+s.remaining).concat(Object.entries(v.status).map(([k,n])=>(traits[k]??k)+n)).join(' ')+'</small>')+'</button>').join('')+'</div>'+
     '<div class="caveBar"><p id="caveHint">'+(acting?'':notice)+'</p><nav>'+bar+'</nav></div>'
    hud.querySelector('[data-action="'+selected+'"]')?.classList.add('chosen')
    for(const v of game.units){
@@ -156,10 +179,11 @@ export function encounters({lib,renderer,load}){
    if(text!==preview){$('caveHint').textContent=text;preview=text}
   }
   async function perform(key,p,target){
-   const u=game.actor,a=cast[u.id],s=skills[key]
+   const u=game.actor,a=cast[u.id],s=game.system?.skill(u,skills[key])??skills[key]
    const plan=game.plan(key,p,target)
    if(plan.error){showHint(plan.error);return false}
    acting=true;clearPreview()
+   if(wild&&s.summon)await request.prepareSummons(s.summon)
    notice=u.name+'　·　'+s.title
    draw()
    if(key==='move'){
@@ -193,6 +217,10 @@ export function encounters({lib,renderer,load}){
     const apply=()=>{
      const result=game.apply(key,p,target,{stagger:true})
      if(result.error)throw Error(result.error)
+     for(const v of game.units.slice(cast.length)){
+      cast[v.id]=new Actor(request.summons.get(v.model),v,scene,v.model,{})
+      markers[v.id]??=ring(.54,0xef9276)
+     }
      swordResponse(cast,game.events)
      draw()
      if(result.nextHit)return ()=>{if(result.nextHit()){swordResponse(cast,game.events);draw()}}
@@ -213,11 +241,11 @@ export function encounters({lib,renderer,load}){
      if(!guard&&key!=='hit')throw Error('没有演出绑定 '+key)
      a.play(guard?'Z05':'Z03',false,rate)
      const at=guard?0:a.clip.marks.find(m=>m.tag==='ATK')?.t
-     if(at==null)throw Error('缺少普攻命中点 '+u.model)
+     if(at==null&&!wild)throw Error('缺少普攻命中点 '+u.model)
      let hit=false
-     const duration=Math.max(at+.18,Math.min(a.clip.duration,at+.52))
+     const duration=Math.max((at??a.clip.duration*.5)+.18,Math.min(a.clip.duration,(at??a.clip.duration*.5)+.52))
      await run(duration,f=>{
-      if(!hit&&f*duration>=at){
+      if(!hit&&f*duration>=(at??a.clip.duration*.5)){
        hit=true;apply()
        if(!guard)feedback(plan.targets,1)
       }
@@ -229,6 +257,18 @@ export function encounters({lib,renderer,load}){
     other.place(v)
     if(key==='move'&&game.events.some(e=>e.type!=='element'&&e.id===v.id))other.play(v.hp?'Z02':'Z04')
    }
+   const byUnit=new Map()
+   for(const e of game.events)if(e.msg)byUnit.set(e.id,[...byUnit.get(e.id)??[],e.msg])
+   for(const [id,msg] of byUnit){
+    const a=cast[id],v=a.unit
+    const q=a.group.position.clone().add(vec(0,1.45,0)).project(camera)
+    const pop=document.createElement('div')
+    pop.className='impactText'
+    pop.textContent=msg.slice(-3).join('  ')+(v.hp?'':'　倒下')
+    pop.style.cssText='left:'+((q.x+1)*50)+'%;top:'+((1-q.y)*50)+'%;color:'+(v.hp?'#fff1c1':'#ffb6a3')
+    document.body.append(pop)
+    setTimeout(()=>pop.remove(),1120)
+   }
    const messages=game.events.map(e=>game.units[e.id].name+' '+e.msg).join('　')
    notice=messages||game.log[0]
    draw()
@@ -239,7 +279,7 @@ export function encounters({lib,renderer,load}){
   async function act(key,p,target){
    if(acting||game.result||!$('veil').hidden)return
    if(!skills[key]?.id)cancel()
-   if(key!=='end'&&!await perform(key,p,target))return
+   if(!['auto','end'].includes(key)&&!await perform(key,p,target))return
    acting=true
    if(key==='end'||!game.actor.hp||!game.actor.ap)game.end()
    while(!game.result&&(game.actor.enemy||game.forced)){
@@ -258,9 +298,15 @@ export function encounters({lib,renderer,load}){
    ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},camera)
    const hit=ray.ray.intersectPlane(new T.Plane(vec(0,1,0),0),new T.Vector3())
    if(!hit)return null
+   if(wild)for(let pass=0;pass<4;pass++){
+    const h=floor(hit.x,hit.z)
+    if(!Number.isFinite(h))return null
+    if(Math.abs(hit.y-h)<.025)break
+    if(!ray.ray.intersectPlane(new T.Plane(vec(0,1,0),-h),hit))return null
+   }
    const i=cell(hit.x,hit.z)
    if(i<0||!game.base[i])return null
-   return living().find(u=>Math.hypot(hit.x-u.x,hit.z-u.z)<.7)||point(i)
+   return (selected!=='move'&&living().find(u=>Math.hypot(hit.x-u.x,hit.z-u.z)<.7))||point(i)
   }
   function focus(e,commit){
    if(acting||game.result||!$('veil').hidden)return
@@ -276,7 +322,7 @@ export function encounters({lib,renderer,load}){
    if(!plan.error&&(s.radius||s.shape)&&plan.region?.length)aim.visible=false
    aim.scale.setScalar(s.radius||.5)
    aim.material.color.set(plan.error?0xe0644c:0xf6d185)
-   const immune=target?.enemy&&selected==='hit'
+   const immune=game.limit&&target?.enemy&&selected==='hit'
    const info=[s.title,plan.cost+' AP']
    if(!plan.error){
     for(const v of plan.targets??[]){
@@ -312,6 +358,7 @@ export function encounters({lib,renderer,load}){
    if(acting)return
    const cmd=e.target.closest('[data-action]')?.dataset.action
    if(cmd==='retry'){reset();return}
+   if(wild&&cmd==='retreat'){game.withdraw();draw();return}
    if(cmd==='return'&&game.settle(journey)){resolveBattle();return}
    if(game.result)return
    if(!cmd){if(!e.target.closest('nav'))focus(e,true);return}
@@ -328,15 +375,34 @@ export function encounters({lib,renderer,load}){
   await done
   casting.clear()
   for(const a of cast)aura(a,0,0,false)
+  if(wild){
+   request.scene3d.removeFromParent();request.scene3d.position.set(0,0,0)
+   for(const {a,parent,unit} of homes){
+    parent.add(a.group);a.group.position.add(request.origin)
+    a.unit=unit
+    a.play(a.main.asset.tracks.has('C01')?'C01':'Z01',true)
+   }
+   for(const a of cast.slice(homes.length))a.group.removeFromParent()
+   cast.length=0
+   markers.forEach(m=>m.visible=false);aim.visible=false
+   board=previous
+   fieldRequest=null
+  }
   active=null;controller.abort();bag.abort()
   hud.hidden=true;hud.replaceChildren();hud.dataset.phase=''
+  return game
  }
  function render(dt){
   if(!active)return false
   const {game}=active,{scene,camera,markers,cast,surfaces,time}=board
   camera.aspect=innerWidth/innerHeight
   camera.position.set(0,10,12.6).multiplyScalar(Math.max(1,1.35/camera.aspect))
-  camera.lookAt(0,.4,0);camera.updateProjectionMatrix();camera.updateMatrixWorld()
+  if(game.mode==='wild'){
+   const f=Math.min(1,(performance.now()-board.start)/480)
+   camera.position.multiplyScalar(1.18).lerp(fieldRequest.eye,1-f)
+   camera.lookAt(vec(0,.35,0).lerp(fieldRequest.focus,1-f))
+  }else camera.lookAt(0,.4,0)
+  camera.updateProjectionMatrix();camera.updateMatrixWorld()
   if($('veil').hidden){
    time.value+=dt
    board.casting.tick(dt,speed)
@@ -376,10 +442,27 @@ export function encounters({lib,renderer,load}){
   }
   return true
  }
- return {fight,lesson,render,get battle(){
+ function party(journey,k,done,area){
+  const g=fieldParty(rules,journey),c=new AbortController()
+  g.locationName=area
+  const save=()=>commitParty(g,journey)
+  const open=windows({game:g,signal:c.signal,portraits:lib.heads,illustrations:lib.illustrations,mountModel,
+   pause:()=>{},panel:()=>{},redraw:save,lock:()=>false,allow:key=>['Escape','i','k','g'].includes(key),
+   resume:()=>{save();c.abort();done()}})
+  open(k)
+ }
+ function suggestion(){
+  const g=active?.game
+  if(!g||g.result||g.actor.enemy)return
+  const action=g.actor.ap&&g.decide()
+  if(!action)return {key:'end'}
+  const p=vec(action.p.x,g.mode==='wild'?g.floor(action.p.x,action.p.z):0,action.p.z).project(board.camera)
+  return {key:action.key,target:action.target?.id,x:(p.x+1)*innerWidth/2,y:(1-p.y)*innerHeight/2}
+ }
+ return {fight,lesson,party,render,suggestion,get battle(){
   if(!active?.game.actor||active.game.result)return null
   const {game,selected}=active,u=game.actor
   return {selected,actor:u.id,ap:u.ap,clip:board.cast[u.id].clip.name,yaw:board.cast[u.id].group.rotation.y,
-   casting:board.casting.state,units:game.units.map(v=>({hp:v.hp,ward:v.ward,ground:game.kind(v)}))}
+   casting:board.casting.state,units:game.units.map(v=>({x:v.x,z:v.z,hp:v.hp,ward:v.ward,ground:game.kind(v)}))}
  }}
 }

@@ -56,7 +56,15 @@ try{
       caster.tick(.15)
       if(caster.state.hits||commits)throw Error('early hit')
       await caster.fire(a,s,plan.p,plan.targets,async(seconds,step)=>{
-       for(let j=0;j<=12;j++)step(j/12,seconds/12)
+       const points=new Set(),steps=s.blades?180:12
+       for(let j=0;j<=steps;j++){
+        step(j/steps,seconds/steps)
+        if(s.blades)for(const {x,z} of caster.state.blades){
+         if(!plan.impacts.some(q=>Math.hypot(x-q.x,z-q.z)<.01))throw Error('sword outside planned impact')
+         points.add([x.toFixed(2),z.toFixed(2)].join())
+        }
+       }
+       if(s.blades&&points.size!==s.blades)throw Error('incomplete rain '+points.size)
       },1,()=>hits++,()=>{
        const applied=game.apply(key,v,v)
        if(applied.error)throw Error(applied.error)

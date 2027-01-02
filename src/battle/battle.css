@@ -141,6 +141,7 @@ dialog button{margin:4px 6px 0 0}#close{position:absolute;right:8px;top:6px;font
 .hero:before,.portrait:before{position:absolute;content:'';inset:-1em;background:var(--clasp) center/100% 100% no-repeat;pointer-events:none;filter:brightness(.95)}
 .portrait.enemy:before{filter:sepia(.8) saturate(2) hue-rotate(-28deg)}
 .hero.active:before,.portrait.active:before{filter:brightness(1.75) sepia(.36);box-shadow:inset 0 0 0 1px #ffd17f,0 0 6em #f4b2428f}
+.hero.threatened:before,.portrait.threatened:before{filter:sepia(1) saturate(5) hue-rotate(-27deg) brightness(1.6) drop-shadow(0 0 3em #fd6324)}
 .hero.active:after,.portrait.active:after{content:'';position:absolute;left:0;top:-6em;width:100%;height:13em;background:var(--crest) center/100% 100% no-repeat;filter:drop-shadow(0 2em 2em black)}
 .portrait.active:after{top:auto;bottom:-7em}
 .portrait b{position:absolute;top:calc(100% + .48em);white-space:nowrap;font:normal max(14px,14em) var(--brush);padding:.12em 1.1em;color:#fff5e2;text-shadow:0 2px 2px black,1px 0 3px black,-1px 0 3px black}
@@ -257,3 +258,32 @@ footer{inset:auto 0 0;height:126em;pointer-events:none}
  #tip{font-size:11px}
 }
 @media(max-height:480px){#party,#info{display:none}#target{top:42px}#target small{display:none}}
+
+#intentRoute{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9}
+#intentRoute .under{stroke:#281606ad;stroke-width:3.6}
+#intentRoute .walk{stroke:#fff1b6}
+#intentRoute .short{stroke:#db795c;stroke-dasharray:3 4}
+#intentRoute .risk{stroke:#ff9141}
+#intentRoute .strike{stroke:#ffb071;stroke-dasharray:6 4}
+#intentRoute .step{stroke:#ffedae;stroke-width:1.6;fill:#49361b}
+#intentRoute .head{stroke:#561e10;stroke-width:1;fill:#ffcb93}
+#target{top:max(67px,10.6%)}
+
+/* A single resolve track over vitality. The metal clasp remains in the centre. */
+.bars .resolve{grid-column:1/-1;--fill:linear-gradient(95deg,#75552e,#d4ad65 20%,#f1d6a2 50%,#ad8546 89%,#73502f)}
+.bars .resolve.awake{--fill:linear-gradient(90deg,#327a80,#9be8cd,#397a82)}
+.bars .resolve.broken{color:#ffaf82;background:#3a1715}
+.bars .resolve span{position:absolute;white-space:nowrap}
+.bars .resolve span:first-child{left:25%;transform:translateX(-50%)}
+.bars .resolve span+span{left:75%;transform:translateX(-50%)}
+#meter .resolve{left:10.075%;width:79.85%}
+#meter .resolve:before{
+ clip-path:polygon(0 100%,1.64% 0,9% 0,9.6% 39%,10.2% 0,18.4% 0,19% 39%,19.6% 0,27.6% 0,28.2% 39%,28.8% 0,36.9% 0,37.5% 39%,38.1% 0,44.6% 0,46.25% 100%,53.75% 100%,55.4% 0,61.9% 0,62.5% 39%,63.1% 0,71.2% 0,71.8% 39%,72.4% 0,80.4% 0,81% 39%,81.6% 0,89.8% 0,90.4% 39%,91% 0,98.36% 0,100% 100%);
+}
+#ap[data-qi]:not([data-qi=""]):before,#ap[data-spirit]:not([data-spirit=""]):after{
+ position:absolute;white-space:nowrap;top:50%;transform:translateY(-50%);
+ font:normal max(12px,11em)/1 var(--hud-face);
+ text-shadow:0 1px 2px #000,1px 0 2px #070301,-1px 0 2px #070301,0 -1px 2px #100904;
+}
+#ap:not([data-qi=""]):before{content:attr(data-qi);right:calc(100% + 12px);color:#ffcf89}
+#ap:not([data-spirit=""]):after{content:attr(data-spirit);left:calc(100% + 12px);color:#acf1ff}

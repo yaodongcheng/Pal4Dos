@@ -5,6 +5,7 @@ import {items,incense,throws,folders,schools,traits,statNames,allocate,remember,
  entries,texts,bookKey,changeRank,maxRank,assignSpirit,studyDetails,studyError,study} from './party.mjs'
 
 const $=id=>document.getElementById(id)
+import {market,purchase,forge,targets,consignment,exchange,passGear,compareGear} from './expedition.mjs'
 const keys=['Escape','i','k','g','m','l','x']
 const labels=['暂停菜单','角色与物品栏','技能书','合成','地图','日志','行囊']
 const palette=['#1dcbdb','#ff551f','#bc72ff','#95d534','#e7b043','#ea9271']
@@ -22,11 +23,12 @@ export function sourceCost(key){
  const s=sourceByKey.get(key)
  return s?.rage?s.rage+' 气':s?.mp?s.mp+' 神':''
 }
-function tipSkill(k,book=false,stock=''){
- const s=skills[k]
+function tipSkill(k,describe,book=false,stock=''){
+ const s=describe(k)
  const heading=book?'<header><strong>'+s.title+'技能书</strong><span>'+('● '.repeat(s.ap))+'</span></header><div class="bookSpell">'+icon(k)+'<div>学到技能<br><b>'+s.title+'</b></div></div>':'<header>'+icon(k)+'<strong>'+s.title+'</strong><span>'+('● '.repeat(s.ap))+'</span></header>'
  return heading+'<section>'+
- (s.power?'<b>'+s.power+({phy:' 物理伤害',mag:' 法术伤害',heal:' 治疗'})[s.type]+'</b><br>':'')+s.desc+
+ (s.formula!=null?(s.formula?'<b>'+s.formula+'</b><br>':''):s.power?'<b>'+s.power+({phy:' 物理伤害',mag:' 法术伤害',heal:' 治疗'})[s.type]+'</b><br>':'')+s.desc+
+ (s.qi?'<br>消耗 '+s.qi+' 气':'')+
  (s.mp?'<br>消耗 '+s.mp+' 神':'')+
  (s.beats?'<br>共 '+s.beats+' 段 · 伤害为整招合计':'')+
  (stock?'<br>'+stock:'')+
@@ -47,23 +49,23 @@ const dockArt=[
 ]
 const dockIcon=i=>'<svg class="dockIcon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="dock'+i+'" x2="0" y2="1"><stop stop-color="#dedbd6"/><stop offset=".5" stop-color="#736e6c"/><stop offset="1" stop-color="#c4bfbb"/></linearGradient></defs><g stroke="#1b1614" stroke-width=".95" stroke-linejoin="round" fill="url(#dock'+i+')">'+(dockArt[i]||'<path fill="none" stroke="#aba6a1" stroke-width="2.6" d="M6 13V9a6 6 0 1 1 12 0'+(i===7?'v4':'')+'"/><path d="M4 11h16v11H4Z"/><path fill="#130e0c" d="M10 16a2 2 0 1 1 4 0l-1 1v3h-2v-3Z"/>')+'</g></svg>'
 let locked=false,dragSlot=null
-export function drawBar(u,current,busy,portraits,select){
- const bar=abilities(u),start=(u.page||0)*29
+export function drawBar(u,current,busy,portraits,select,system){
+ const bar=abilities(u),start=u.formal&&u.page===2?29:0
  const tool=(k,label,body,cls='')=>'<button data-do="'+k+'" aria-label="'+label+'" data-tip="'+label+'" class="'+cls+'">'+body+'</button>'
  $('tools').innerHTML=tool('i',u.name,face(portraits,u),'leader')+
   keys.map((k,i)=>tool(k,labels[i],dockIcon(i)+'<span>'+(i?k.toUpperCase():'Esc')+'</span>','dock')).join('')+
   tool('lock',locked?'解锁快捷栏':'锁定快捷栏',dockIcon(locked?7:8),locked?'lit':'')+
-  tool('page',u.page?'切换至技能':'切换至消耗品',(u.page||0)+1,'page')
- if(u.page){
-  $('skills').innerHTML=['tonic','dew','fruit'].map((k,j)=>{
-   const denied=u.status.seal||u.status.forbid||(k==='tonic'||k==='fruit')&&venom(u)===7
+  tool('page',u.page===1?'切换至技能':u.formal&&!u.page&&bar.length>29?'更多招式':'切换至消耗品',(u.page||0)+1,'page')
+ if(u.page===1){
+  $('skills').innerHTML=(u.formal?['tonic','3006','fruit']:['tonic','dew','fruit']).map((k,j)=>{
+   const denied=u.turn?.item||u.status.seal||u.status.forbid||(k==='tonic'||k==='fruit')&&venom(u)===7
    const n=u.bag.reduce((sum,s)=>sum+(s.key===k?s.n:0),0)
    return '<button data-do="quick/'+k+'" data-tip="'+items[k][0]+' · '+items[k][3]+'" class="slot" '+(denied||!n||busy||!u.ap?'disabled':'')+'>'+itemPic(k)+'<sub>'+(j+1)+'</sub><small>'+n+'</small></button>'
   }).join('')+'<button data-do="page" class="slot">返回</button>'
   return
  }
  $('skills').innerHTML=Array.from({length:29},(_,j)=>{
-  const k=bar[start+j],s=skills[k],cd=u.cooldowns[k]
+  const k=bar[start+j],s=system?.skill(u,skills[k])??skills[k],cd=u.cooldowns[k]
   const sword=s?.effect==='sword',needs=sword&&!u.status.sword
   const stock=incense(u,s)
   const blocked=s?restriction(u,s):''
@@ -81,24 +83,24 @@ export function drawBar(u,current,busy,portraits,select){
    e.preventDefault()
    if(locked||busy||u.enemy||dragSlot==null)return
    ;[bar[i],bar[dragSlot]]=[bar[dragSlot]||null,bar[i]||null];dragSlot=null
-   drawBar(u,current,busy,portraits,select)
+   drawBar(u,current,busy,portraits,select,system)
   }
  }
 }
 function hideTip(){$('tooltip').hidden=true}
-function tooltips(e){
+function tooltips(e,describe){
  const node=e.target.closest('[data-key],[data-tip]'),t=$('tooltip')
  if(!node||dragSlot!=null)return hideTip()
  if(node.closest('.bookMenu')||document.querySelector('.bookMenu'))return hideTip()
  if(node.dataset.book){
-  t.innerHTML=tipSkill(node.dataset.book,true)+'<div class="studyFacts"></div>'
+  t.innerHTML=tipSkill(node.dataset.book,describe,true)+'<div class="studyFacts"></div>'
   const facts=t.querySelector('.studyFacts'),state=document.createElement('b')
   facts.append(document.createTextNode(node.dataset.tip),document.createElement('br'))
   state.className=node.dataset.blocked?'unavailable':'available'
   state.textContent=node.dataset.reader
   facts.append(state)
  }
- else if(node.dataset.key)t.innerHTML=tipSkill(node.dataset.key,false,node.dataset.stock)
+ else if(node.dataset.key)t.innerHTML=tipSkill(node.dataset.key,describe,false,node.dataset.stock)
  else t.textContent=node.dataset.tip
  t.hidden=false
  const b=node.getBoundingClientRect()
@@ -108,6 +110,71 @@ function tooltips(e){
  const top=beside?b.top-t.offsetHeight*.35:b.top>t.offsetHeight+8?b.top-t.offsetHeight-5:b.bottom+5
  t.style.top=Math.max(4,Math.min(innerHeight-t.offsetHeight-4,top))+'px'
 }
+// Keep original arts on the wooden rail. Only connected nodes spend insight.
+function insightMap(game,u,portraits,pending){
+ const sys=game.system,focus=pending?.hero===u?pending:null
+ const node=(i,j)=>sys.insight(u,i,j)
+ const selection=focus?.name&&node(focus.i,focus.n)
+ const art=u.artInfo.find(a=>a.id===focus?.art)
+ const emblems={
+  101:[5501,5500,5502,5019,5503,5504,5506,5013,5505],
+  103:[5508,5023,5019,5512,5508,5512,5507,5511,5008],
+  106:[5513,5022,5516,5514,5515,5005,5518,5517,5014],
+  105:[5520,5028,5025,5521,5523,5524,5519,5522,5523]
+ }
+ const rail=u.artInfo.map(a=>'<button data-do="artDetail/'+a.id+'" class="sourceArt '+(a.missing.length?'sealed ':'')+(a===art?'picked':'')+'" aria-label="'+a.name+'" data-tip="'+a.name+'">'+skillIcon(a.id)+'</button>')
+ const mid=Math.ceil(rail.length/2)
+ const header='<header><span>'+rail.slice(0,mid).join('')+'</span><span class="pathRoot portraitCell reader">'+face(portraits,u)+'</span><span>'+rail.slice(mid).join('')+'</span></header>'
+ // Centre each rank on its branch. Leave a gap under the illustration for its
+ // caption, so the engraved spine never needs to bend around the text.
+ const origin=326,pitch=196,start=249,step=128
+ const locate=(x,y)=>'style="left:'+x+'px;top:'+y+'px"'
+ let ink='',nodes=''
+ function link(d,x,y,state){
+  ink+='<g class="branchLine '+state+'"><path d="'+d+'"/><path class="inlay" d="'+d+'"/>'+
+   '<use href="#pathStud" x="'+x+'" y="'+y+'"/></g>'
+ }
+ for(const [i,branch] of sys.trees[u.model].entries()){
+  const side=i-1,x=origin+side*pitch
+  const active=selection&&focus.i===i
+  const mark=rank=>u.paths[i]>=rank?'lit':active&&focus.n>=rank?'preview':''
+  const fork=side?'M326 127H'+(x-side*10)+'l'+(side*10)+' 10V164':'M326 100V164'
+  link(fork,(x+origin)/2,127,mark(1))
+  nodes+='<strong class="pathTitle" '+locate(x,166)+'>'+branch[0]+'</strong>'
+  for(let j=1;j<=3;j++){
+   const {name,done,reason}=node(i,j)
+   const picked=active&&focus.n===j,cy=start+(j-1)*step
+   const top=j===1?184:cy-step+66
+   link('M'+x+' '+top+'V'+(cy-34),x,(top+cy-34)/2,mark(j))
+   const state=done?'已悟':reason?'未解锁':'可领悟'
+   const badge=done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12L10 19 22 5"/></svg>':j
+   nodes+='<button data-do="path/'+i+'/'+j+'" class="insightNode '+(done?'learned':reason?'sealed':'available')+(picked?' picked':'')+'" aria-label="'+name+' · '+state+' · '+j+' 点" aria-pressed="'+!!picked+'" '+locate(x,cy)+'>'+
+    skillIcon(emblems[u.model][i*3+j-1])+'<em>'+badge+'</em><span class="pathName">'+name+'</span></button>'
+  }
+ }
+ const lines='<svg class="branchSpines" aria-hidden="true" viewBox="0 0 652 770"><defs><g id="pathStud">'+
+  '<path d="M0 -8L6 0 0 8 -6 0Z" fill="currentColor" stroke="#45362c" stroke-width="1.5"/>'+
+  '<path d="M0 -6L-4 0H0Z" fill="#fff3cc"/></g></defs>'+ink+'</svg>'
+ const reset=focus?.reset,canReset=game.explore&&(sys.safe||sys.trial)&&u.paths.some(Boolean)
+ const ok=reset?canReset:selection&&!selection.done&&!selection.reason
+ let title='感悟修行',detail='三条分支可分别修习，每支依次消耗 1、2、3 点。选择感悟查看效果，点上方特技查看解锁条件。'
+ if(selection){
+  title=selection.name+'　·　'+(selection.done?'已领悟':selection.n+' 点')
+  detail=selection.hint+(selection.reason?'<br><span class="pathLock">'+selection.reason+'</span>':'')
+ }else if(art){
+  const k=Object.keys(skills).find(k=>skills[k].id===art.id)
+  title=art.name+'　·　'+(art.passive?'被动':'专属特技')
+  detail=(art.passive?'对兽类物理伤害提高 10%':sys.skill(u,skills[k]).desc)+'<br>'+(art.missing.join(' · ')||'已解锁')
+ }else if(reset){
+  title='重置感悟'
+  detail='退回'+u.name+'已投入的 '+(u.insights-u.available)+' 点感悟。已学招式保留。'
+ }
+ const action=(cmd,label)=>'<button class="insightConfirm" data-do="'+cmd+'">'+label+'</button>'
+ return '<section class="insightMap">'+lines+header+nodes+
+  '<article><strong>'+title+'</strong>'+(ok?action('confirmPath',reset?'确认重置':'领悟「'+selection.name+'」'):canReset?action('refundPath','重置感悟'):'')+
+  '<p>'+detail+'</p></article></section>'
+}
+
 export function windows({game,portraits,illustrations,mountModel,locate,atlas,panel,redraw,lock,pause,resume,replay,aimItem,allow=()=>true,signal}){
  const desk=$('desk'),veil=$('veil'),team=game.units.filter(u=>!u.enemy)
  document.documentElement.style.setProperty('--vitals','url("'+(window.localBattle?.['vitals.svg']||'./vitals.svg')+'")')
@@ -162,6 +229,7 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   noticeTimer=setTimeout(()=>{notice='';$('notice')?.remove()},1900)
  }
  function close(){
+  pending=null
   if(!view)return
   dismiss();hideTip();view='';veil.hidden=true;desk.innerHTML='';split=null;pause(false);resume()
  }
@@ -172,17 +240,18 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   if(k==='j'){if(!$('sceneTalk').hidden||lock()||game.actor.enemy||game.result)return;if(view)close();return replay()}
   if(k==='Escape'){if(view)close();else panel();return}
   if(k==='lock'){locked=!locked;redraw();return}
-  if(k==='page'){if(game.actor.enemy||lock())return;game.actor.page=game.actor.page?0:1;redraw();return}
+  if(k==='page'){if(game.actor.enemy||lock())return;game.actor.page=game.actor.page===1?0:!game.actor.page&&game.actor.formal&&game.actor.bar.length>29?2:1;redraw();return}
   if(view===k)return close()
   if(!view){
    if(lock()||game.result||game.actor.enemy)return
    u=game.actor;pause(true)
   }
   if(k==='i'){left=true;right=!inspect;min=false;if(inspect){u=inspect;tab=0}}
-  if(k==='g'){companion=view==='k';ingredients=[]}
+  if(k==='g'){companion=view==='k';ingredients=[];selection=gearChoice=0}
   split=null;notice='';view=k;jump=0;veil.hidden=false;render()
  }
  function memory(){
+  const slots=u.formal?36:u.capacity
   const learned=u.known.filter(k=>school===-1||skills[k].school===school)
   function cell(k,side,i){
    const a=side==='add',x=(a?447:1036)+i%6*74,y=350+Math.floor(i/6)*74
@@ -202,13 +271,13 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
    box('sectionTitle',960,196,668,54,'出战招式')+
    box('school',420,85,320,50,schools.map((s,i)=>'<button data-do="filter/'+i+'" data-tip="'+s+'" aria-label="'+s+'" style="--color:'+palette[i]+'" class="'+(school===i?'lit':'')+'">'+glyph('emblems',i)+'</button>').join(''))+
    btn('filter/-1','全部',538,143,83,34,'全部','plainSeal '+(school<0?'lit':''))+
-   box('note memoryCost',450,308,434,32,'技能消耗 <b>1 记忆</b>')+box('note',1036,308,420,32,'记忆槽')+
-   box('memoryCount',1230,260,303,38,'占用记忆槽　'+u.memory.length+' / '+u.capacity)+
+   box('note memoryCost',450,308,434,32,u.formal?'点击已学招式加入快捷栏':'技能消耗 <b>1 记忆</b>')+box('note',1036,308,420,32,u.formal?'点击移出快捷栏':'记忆槽')+
+   box('memoryCount',1230,260,303,38,u.formal?'已配置 '+u.memory.length+' 招':'占用记忆槽　'+u.memory.length+' / '+u.capacity)+
    (learned.length?learned.map((k,i)=>cell(k,'add',i)).join(''):box('noneLearned',437,391,452,60,'尚未习得此系仙术'))+
-   Array.from({length:u.capacity},(_,i)=>cell(u.memory[i],'remove',i)).join('')+
-   box('gifts',1037,350+74*Math.ceil(u.capacity/6),456,164,
+   Array.from({length:slots},(_,i)=>cell(u.memory[i],'remove',i)).join('')+
+   box('gifts',1037,350+74*Math.ceil(slots/6),456,164,
     (u.model==='101'?'<div class="passive" data-tip="猎兽 · 2 级起对兽类物伤提高 10%（被动）">'+skillIcon(5500)+'猎兽　·　被动</div>':''))+
-   btn('reset','清空全部记忆',1138,946,292,34,'清空全部记忆','plainSeal resetSeal')
+   btn('reset',u.formal?'清空快捷栏':'清空全部记忆',1138,946,292,34,u.formal?'清空快捷栏':'清空全部记忆','plainSeal resetSeal')
  }
  function spiritRows(h,book){
   if(h.studyByBook){
@@ -244,11 +313,44 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
 
  // Level 10 from UpgradeData (101, 103, 106, 105). Preview never changes combat stats.
  const pages=['属性','感悟','五灵','特技','状态']
+ let pending=null
  function sheetCopy(member,tab){
   const h=['101','103','106','105'].indexOf(member.model),r=base[h],learned=new Set(member.insightPreview)
   const insight=nodes[h]
   const row=(name,value,tip='',mark='',action='')=>'<div'+(tip?' data-tip="'+tip+'"':'')+'><span>'+mark+name+'</span><b>'+value+'</b>'+action+'</div>'
   const group=rows=>rows.join('')
+  if(member.formal){
+   const a=member,sys=game.system
+   const line=(name,key)=>{const v=a.breakdown[key]
+    return row(name,v.value,'基础 '+v.base+'　装备 '+v.gear+'　修习 '+v.learned+'　状态 '+v.rate+'%')}
+   const action=(key,name,tip,disabled=false)=>'<button data-do="'+key+'" data-tip="'+tip+'" aria-label="'+tip+'" '+(disabled?'disabled':'')+'>'+name+'</button>'
+   const titles=['等级 '+a.level+'　·　'+a.name,'感悟　余 '+a.available+' 点','五灵　·　'+a.name,'特技　·　'+a.name,'状态　·　本场']
+   let content=''
+   if(tab===0){
+    content=row('全队经验',a.nextXp?a.xp+' / '+a.nextXp:'已满级')+row('精',a.hp+' / '+a.max)+row('气',a.qi+' / 100')+
+     row('神',a.mp+' / '+a.maxMp)+row('定力',a.resolve+' / '+a.resolveMax)+
+     group(['wu','defense','speed','luck','ling'].map((key,i)=>line('武防速运灵'[i],key)))+
+     row('感悟点',a.available,'分支强化','',action('preview/1','›','查看感悟'))+
+     row('仙灵点',a.spirit,'背包右键书册学习','',action('preview/2','›','查看五灵'))+
+     '<p class="spiritRule">悬停属性可查看等级、装备与状态的加成。</p>'
+    if(a.nextXp){
+     const next=sys.party.panel(a.model).next
+     content+='<p class="spiritRule">下一级基础属性<br>'+['wu','defense','speed','luck','ling'].map((k,i)=>'武防速运灵'[i]+next[k].base).join('　')+'</p>'
+    }
+   }else if(tab===1){
+    content=insightMap(game,a,portraits,pending)
+   }else if(tab===2){
+    content=group(['water','fire','thunder','wind','earth'].map((k,i)=>line(schools[i]+'灵',k)))+'<br>'+spiritRows(a)
+   }else if(tab===3){
+    content=group(a.artInfo.map(t=>row(t.name,t.missing.length?'未满足':t.passive?'被动':sourceCost(Object.keys(skills).find(k=>skills[k].id===t.id)),
+     t.missing.join('、')||'条件已满足',t.passive?skillIcon(5500):glyph('techniques',t.id-5501))))+
+     '<p class="spiritRule">等级或剧情解锁本人的特技。悬停查看所需武器与状态。</p>'
+   }else{
+    content=row('精',a.hp+' / '+a.max)+row('气',a.qi)+row('神',a.mp)+row('定力',a.resolve+' / '+a.resolveMax)+row('借机攻击',a.react?'可用':'已用')+
+     group(Object.entries(a.status).map(([k,n])=>row(traits[k]||k,n+' 回合')))+group(a.talents.map(k=>row(k,'已领悟')))
+   }
+   return {title:titles[tab],paper:content}
+  }
   const weapon=member.equip['武器']
   const scores=r.slice(2)
   const captions=['影响普攻和物理特技','影响受到的物理伤害','影响下轮出手次序','与对手的运共同决定暴击率','影响仙术伤害和治疗量']
@@ -308,19 +410,21 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   return {title:tab===0?'可用　'+u.points:tabs[tab],paper:values[tab],tabs}
  }
  function stats(){
-  const pal=game.growth==='qionghua'
+  const pal=u.formal||game.growth==='qionghua'
   const {title,paper,tabs=pages}=pal?sheetCopy(u,tab):legacyStats()
-  const slots=[['头盔',470,237],['衣甲',343,400],['戒指',598,472],['武器',435,758]]
-  return box('sheet cabinet',0,0,676,1013)+heading('角色界面',0,13)+
+  const slots=u.formal?[['头部',470,237],['身体',343,400],['饰品',598,472],['武器',407,758],['足部',539,758]]:[['头盔',470,237],['衣甲',343,400],['戒指',598,472],['武器',435,758]]
+  const frame=box('sheet cabinet',0,0,676,1013)+heading('角色界面',0,13)+
    btn('hideLeft','关闭角色界面',626,6,44,44,'','seal')+team.map((h,i)=>btn('who/'+i,h.name,159+i*92,37,84,104,face(portraits,h),'portraitCell '+(h===u?'current':''))).join('')+
-   box('nameplate nameRail',10,155,656,28,u.name+'　·　'+game.chapter.area)+
+   box('nameplate nameRail',10,155,656,28,u.name+'　·　'+(game.locationName||game.chapter.area))+
    tabs.map((s,i)=>btn('tab/'+i,s,6+i*67,185,65,46,silver(i+8),'tabIcon '+(tab===i?'lit':''))).join('')+
-   box('tabHeader',5,232,332,40,title)+box('tabHeader',338,184,331,48,'装备')+
+   (u.formal&&tab===1?box('tabHeader',338,184,331,48,title):'')
+  if(u.formal&&tab===1)return frame+box('parchment insightSheet',12,233,652,770,paper)
+  return frame+box('tabHeader',5,232,332,40,title)+box('tabHeader',338,184,331,48,'装备')+
    box('parchment',19,272,318,734,paper)+
    box('equipment',338,233,331,769,(illustrated?'<img class="bust" alt="'+u.name+'" src="'+illustrations[u.model]+'">':'')+
-    '<p><span>'+(pal?'本场精':'生命值')+'<b>'+u.hp+'/'+u.max+'</b></span><span>行动点<b>'+u.ap+'</b></span><span>记忆槽<b>'+u.memory.length+'/'+u.capacity+'</b></span></p>')+
+    '<p><span>'+(pal?'本场精':'生命值')+'<b>'+u.hp+'/'+u.max+'</b></span><span>行动点<b>'+u.ap+'</b></span><span>'+(u.formal?'定力<b>'+u.resolve+'/'+u.resolveMax:'记忆槽<b>'+u.memory.length+'/'+u.capacity)+'</b></span></p>')+
    btn('illustration',illustrated?'查看全身模型':'左右拖动旋转 · 点击查看立绘',413,333,182,374)+
-   slots.map(([slot,x,y],i)=>{const k=u.equip[slot];return btn('unequip/'+slot,k?items[k][0]+'　卸下 · '+items[k][3]:slot,x,y,67,67,k?itemPic(k):silver([13,14,15,0][i]),'socket '+(k?'worn':'vacant'))}).join('')
+   slots.map(([slot,x,y],i)=>{const k=u.equip[slot];return btn('unequip/'+slot,k?items[k][0]+'　卸下 · '+items[k][3]:slot,x,y,67,67,k?itemPic(k):silver([13,14,15,0,8][i]),'socket '+(k?'worn':'vacant'))}).join('')
  }
  const folded=new Set()
  function bagHeading(v){
@@ -386,7 +490,44 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
     cost.every(([id,n])=>ingredients.filter(v=>v===id).length===n)
   })
  }
+ let deskTab=0,selection=0,stockKind=0,gearChoice=0
+ const categories=['装备','材料','图谱','仙术书']
+ function offers(){
+  const d=game.system.data,t=game.treasury
+  if(deskTab===3)return consignment(game,u,stockKind===1)
+  if(deskTab===0)return market(game).filter(r=>r.kind===stockKind&&(r.kind!==0||d.gear[r.id].limits[u.model]>0))
+  if(deskTab===1)return t.plans.map(id=>({...d.recipes[id],id})).filter(r=>r.kind===['制作','锻冶','注灵'][stockKind])
+  if(stockKind===0)return Object.entries(t.materials).map(([id,n])=>({name:d.propsCatalog[id].name,price:'× '+n}))
+  return t.ledger.map(r=>({name:r.label,price:r.amount,zone:r.kind}))
+ }
+ function workshop(){
+  const d=game.system.data,t=game.treasury,rows=offers()
+  const r=rows[selection],choices=deskTab===1&&r?targets(game,u,r.id):[],current=choices[gearChoice]
+  const labels=deskTab===0?categories:deskTab===1?['制作','锻冶','注灵']:deskTab===3?['出售','回购']:['材料','收支']
+  const tabButtons=(list,cmd,y,active)=>list.map((label,i)=>btn(cmd+'/'+i,label,662+Math.floor(588/list.length)*i,y,Math.floor(588/list.length)-6,44,label,'plainSeal '+(active===i?'lit':''))).join('')
+  let hint=deskTab===0?'到访城镇后可订购该地商品。':deskTab===1?'购入图谱后可在此查看。':'暂无记录'
+  if(r&&deskTab===0){
+   const a=d.gear[r.id]
+   hint=r.kind===0?a.slot+' · 需要 '+a.limits[u.model]+' 级　'+Object.entries(a.stats).map(([k,v])=>({wu:'武',defense:'防',ling:'灵',speed:'速',luck:'运',mp:'神',hp:'精',water:'水',fire:'火',thunder:'雷',wind:'风',earth:'土'})[k]+' '+v).join('　'):
+    r.kind===2?d.recipes[r.id].kind+'　'+d.recipes[r.id].text:r.kind===3?'收入背包，右键书册选择学习者。':'材料存入全队共享仓，消耗品收入个人背包。'
+  }
+  if(r&&deskTab===0&&r.kind===0)hint+='<br>'+compareGear(game,u,r.id)
+  if(deskTab===3)hint=r?(stockKind?'按售出价格取回原物，强化保持不变。':'出售一件，物品将保留在回购栏。'):'暂无可交易的个人物资。剧情装备与已穿戴装备保留。'
+  if(r&&deskTab===1){
+   hint=(game.smith?r.text:'尚未取得锻冶许可')+'　工费 80<br>'+r.materials.map(m=>m.name+' '+(t.materials[m.id]??u.gear.filter(a=>a.id===m.id&&!u.equipped.includes(a.uid)).length)+' / '+m.count).join('　')
+  }
+  return box('sheet cabinet',622,0,677,1014)+
+   btn('close','关闭',1249,6,42,44,'×','seal')+
+   box('nameplate',670,43,540,40,u.name+'　·　'+game.gold+' 钱','line-height:40px')+
+   btn('prev','上一人',665,40,38,42,'‹','seal')+btn('next','下一人',1200,40,38,42,'›','seal')+
+   (tabButtons(['商铺','锻造','行囊','交易'], 'p5tab',106,deskTab)+tabButtons(labels,'p5kind',163,stockKind))+
+   box('p5Stock',666,228,587,470,rows.map((s,i)=>'<button class="'+(i===selection?'lit':'')+'" data-do="p5row/'+i+'"><small>'+(s.zone||s.kind||'')+'</small><span>'+s.name+'</span><b>'+(deskTab===1?'工费 80':deskTab===0||deskTab===3?s.price+' 钱':(stockKind===1&&s.price>0?'+':'')+s.price)+'</b></button>').join(''))+
+   box('p5Hint',680,724,556,112,'<b>'+(r?.name||'')+'</b>　'+hint)+
+   (r&&deskTab===1&&!r.product?btn('p5cycle','切换装备',685,842,530,45,current?d.gear[current.id].name+'　'+(u.equipped.includes(current.uid)?'已装备':'背包')+'　'+(gearChoice+1)+' / '+choices.length+'　›':'没有适用装备','plainSeal'):'')+
+   (r&&deskTab!==2?btn('p5accept',deskTab===3?labels[stockKind]:deskTab?'开始锻造':'购入',837,904,228,50,deskTab===3?labels[stockKind]+' · '+r.price+' 钱':deskTab?'开始锻造':'购入 · '+r.price+' 钱','plainSeal lit'):'')
+ }
  function bench(){
+  if(game.system?.data.stores&&game.explore)return workshop()
   const result=matchRecipe()
   const available=new Map()
   for(const {key,n} of u.bag)available.set(key,(available.get(key)||0)+n)
@@ -426,11 +567,16 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   const topics=view==='l'?[
    [game.chapter.name,game.objective,'第 '+game.round+' 回合。'+game.actor.name+' 正在行动。',...game.log.slice(0,5)],
    ['战斗记录',...game.log],
-   ['同行侠客',...team.map(v=>v.name+'　生命 '+v.hp+'/'+v.max+'　物甲 '+v.armor+'　法甲 '+v.ward)]
+   ['同行侠客',...team.map(v=>v.name+'　精 '+v.hp+'/'+v.max+(v.formal?'　气 '+v.qi+'　神 '+v.mp:'　物甲 '+v.armor+'　法甲 '+v.ward))]
   ]:view==='d'?[[game.chapter.name,'<button data-do="j">重温本场对白</button>']]:[
+   ...(game.system?[
+    ['回合与位置','每回合恢复 4 AP，上限 6。空格结束回合。连续走位累计计费。','近战背击增伤 30%，高地远攻增伤 25%。右键取消选招。'],
+    ['定力与地表','伤害直接扣精。破定时可施加强控，控制结束后恢复定力并获得清醒。','水面可冻结或导电，毒液和油砂可点燃。'],
+    ['准备技能','战前按 I 选人，右键技能书学习仙术。每次消耗一本并扣除所需仙灵点。','感悟按分支依次投入。K 管理快捷栏，已学技能不受记忆槽限制。']
+   ]:[
    ['回合与位置','每回合恢复 4 点行动点，最多持有 6 点。空格结束回合。','左键点地走位，右键取消选招。背刺增伤 50%，高地远攻增伤 25%。'],
    ['五灵与地表','浅水导电，油脂助燃，寒气冻结浅水。法甲耗尽后，湿身的目标会被冰雷控制。','火焰遇水产生蒸汽，可阻断视线。风卷尘生驱散蒸汽。'],
-   ['准备技能','非战斗时按 I 选择角色。在五灵页用 ＋ 和 − 分配仙灵点。右键队伍里的技能书，选择「学习技能」。先抵扣本系投入，差额从可用点补足。每学一招消耗一本，其他角色需单独学习。','按 K 管理记忆。左页添加或取消，右页移除。只有已记忆的招式可以出战。六项专属特技仅所属角色可用。'],
+   ['准备技能','非战斗时按 I 选择角色。在五灵页用 ＋ 和 − 分配仙灵点。右键队伍里的技能书，选择「学习技能」。先抵扣本系投入，差额从可用点补足。每学一招消耗一本，其他角色需单独学习。','按 K 管理记忆。左页添加或取消，右页移除。只有已记忆的招式可以出战。六项专属特技仅所属角色可用。']]),
    ['物品栏','I 管理装备与药剂。右键拆分一叠物品，拖到角色头像上转交。','X 检查行囊，G 合成。M 打开地图，L 查看战斗记录。']
   ]
   const log=view==='l'
@@ -476,6 +622,7 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   draw()
  }
  function render(){
+  const shopTop=desk.querySelector('.p5Stock')?.scrollTop||0
   const top=desk.querySelector('.bags')?.scrollTop||0
   dismiss();hideTip()
   veil.className='mode-'+view
@@ -484,7 +631,8 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   desk.innerHTML=(view==='k'?memory():view==='g'?bench():view==='i'?(left?stats():'')+(right?inventory():''):view==='x'?loot():journal())+
    (split?splitView():'')+(notice?'<div id="notice">'+notice+'</div>':'')
   if(desk.querySelector('.bags'))desk.querySelector('.bags').scrollTop=top
-  if(view==='i'&&left&&!illustrated)mountModel(desk.querySelector('.equipment'),desk.querySelector('[data-do=illustration]'),u)
+  if(desk.querySelector('.p5Stock'))desk.querySelector('.p5Stock').scrollTop=shopTop
+  if(view==='i'&&left&&!illustrated&&desk.querySelector('.equipment'))mountModel(desk.querySelector('.equipment'),desk.querySelector('[data-do=illustration]'),u)
   if(split)desk.querySelector('input').oninput=e=>desk.querySelector('.count').textContent=e.target.value
   if(view==='m')mapPage()
   redraw()
@@ -508,9 +656,46 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
    }
    split=null;return render()
   }
+  if(cmd.startsWith('p5')){
+   const row=offers()[selection]
+   if(cmd==='p5accept'&&row){
+    try{
+     if(deskTab===0)purchase(game,u,row.kind,row.id)
+     else if(deskTab===3)exchange(game,u,row,stockKind===1)
+     else forge(game,u,row.id,targets(game,u,row.id)[gearChoice]?.uid)
+     status((deskTab===3?(stockKind?'已回购 ':'已出售 '):deskTab?'已完成 ':'已购入 ')+row.name)
+     gearChoice=0;selection=Math.max(0,Math.min(selection,offers().length-1))
+    }catch(e){status(e.message)}
+   }
+   if(cmd==='p5cycle'&&row)gearChoice=(gearChoice+1)%Math.max(1,targets(game,u,row.id).length)
+   if(cmd==='p5row'){selection=i;gearChoice=0}
+   if(cmd==='p5tab'||cmd==='p5kind'){
+    if(cmd==='p5tab'){deskTab=i;stockKind=0}else stockKind=i
+    selection=gearChoice=0
+    desk.querySelector('.p5Stock').scrollTop=0
+   }
+   return render()
+  }
   if(keys.includes(cmd)||['j','h','lock','page'].includes(cmd))return open(cmd)
+  if(cmd==='confirmPath'&&u.formal&&pending?.hero===u&&tab===1){
+   if(pending.reset)game.system.reset(u)
+   else if(pending.name)game.system.invest(u,pending.i,pending.name)
+   pending=null
+   return render()
+  }
+  pending=null
+  if(u.formal&&tab===1){
+   if(cmd==='path'){
+    const n=game.system.insight(u,i,+parts[2])
+    if(n)pending={hero:u,i,n:n.n,name:n.name}
+    return render()
+   }
+   if(cmd==='artDetail'){pending={hero:u,art:i};return render()}
+   if(cmd==='refundPath'){pending={hero:u,reset:true};return render()}
+  }
   if(cmd==='spirit'){
    if(!assignSpirit(game,u,i,Number(parts[2])))return
+   game.system?.refresh(u)
    const previous=reading
    render()
    if(previous){
@@ -559,7 +744,7 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   if(cmd==='close')return close()
   if(cmd==='who'){u=team[i];left=true;desk.querySelector('.bags')?.scrollTo(0,0)}
   if(cmd==='illustration')illustrated=!illustrated
-  if(cmd==='next'||cmd==='prev'){ingredients=[];u=team[(team.indexOf(u)+(cmd==='next'?1:team.length-1))%team.length]}
+  if(cmd==='next'||cmd==='prev'){selection=gearChoice=0;ingredients=[];u=team[(team.indexOf(u)+(cmd==='next'?1:team.length-1))%team.length]}
   if(cmd==='filter')school=school===i?-1:i
   if(cmd==='add'||cmd==='remove'){
    if(!remember(u,k,cmd==='add'&&!u.memory.includes(k)))status('记忆槽已满，请先移除一招')
@@ -581,7 +766,12 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   if(cmd==='cat')category=i
   if(cmd==='sort')sort=!sort
   if(cmd==='team')all=!all
-  if(cmd==='unequip')wear(u,k,false)
+  if(cmd==='unequip'){
+   if(u.formal){
+    if(u.equip[k]&&!game.system.equip(u,u.equip[k],false))status('战斗中只能消耗 1 AP 更换武器')
+    if(!u.ap&&u===game.actor)return close()
+   }else wear(u,k,false)
+  }
   if(cmd==='arrange')for(const h of all?team:[u]){
    const merged=new Map()
    for(const s of h.bag)merged.set(s.key,(merged.get(s.key)||0)+s.n)
@@ -600,7 +790,10 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
     close();aimItem(key);return
    }
    else if(items[stack.key][4]){
-    if(!wear(from,stack.key,true))status('请先卸下同部位装备')
+    if(from.formal){
+     if(!game.system.equip(from,stack.key,true))status('请检查等级和行动点，战斗中只能更换武器')
+     if(!from.ap&&from===game.actor)return close()
+    }else if(!wear(from,stack.key,true))status('请先卸下同部位装备')
    }else if(from.status.seal||from.status.forbid)status('封或禁期间不能使用物品')
    else if(venom(from)===7&&['tonic','fruit'].includes(stack.key))status('水毒 · 无法恢复精')
    else if(venom(from)===11&&stack.key==='3006')status('土毒 · 药物无法恢复神')
@@ -625,7 +818,7 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   const a=e.target.closest('[data-do]')?.dataset.do
   if(carry&&a?.startsWith('who/')){
    const to=team[+a.split('/')[1]]
-   if(transfer(carry.from,to,carry.stack,carry.stack.n))status('已转交给'+to.name)
+   if((game.system&&passGear(game,carry.from,to,carry.stack))||transfer(carry.from,to,carry.stack,carry.stack.n))status('已转交给'+to.name)
    render()
   }
   carry=null
@@ -650,7 +843,7 @@ export function windows({game,portraits,illustrations,mountModel,locate,atlas,pa
   if(a)action(a)
  }
  veil.onclick=e=>{if(e.target===veil||e.target===desk)reading?dismiss():close()}
- document.addEventListener('pointerover',tooltips,{signal})
+ document.addEventListener('pointerover',e=>tooltips(e,k=>game.system?.skill(view?u:game.actor,skills[k])??skills[k]),{signal})
  document.addEventListener('pointerout',e=>{if(!e.relatedTarget?.closest?.('[data-key],[data-tip]'))hideTip()},{signal})
  window.addEventListener('keydown',e=>{
   if((!$('sceneTalk').hidden&&veil.hidden)||!$('titleScreen').hidden||e.repeat||e.altKey||e.metaKey||e.ctrlKey||$('panel').open)return

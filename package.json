@@ -5,6 +5,11 @@
   "type":"module",
   "dependencies":{"@astra/engine":"file:vendor/astra-engine-0.33.0.tgz","three":"file:vendor/three-local-0.188.0.tgz"},
   "scripts":{
+    "check:field-rules":"python -B tools/p5_catalog.py && node --test tests/expedition.test.mjs tests/wild.test.mjs",
+    "balance:p5":"python -B tools/p5_catalog.py && python -B tools/p4_reference.py && python -B tools/p4_routes.py && node tools/p5_campaign.mjs && node tools/p5_campaign.mjs --hybrid && node tools/p5_campaign.mjs --alternate && node tools/p5_campaign.mjs --unforged && node tools/p5_campaign.mjs --raw && node tools/p5_report.mjs",
+    "check:p7":"node --test tests/tactics.test.mjs && node tools/p7_browser.mjs",
+    "balance":"python -B tools/p4_reference.py && python -B tools/p4_routes.py && node tools/p4_skills.mjs && node tools/p4_encounters.mjs",
+    "check:balance":"node --test tests/enemy-balance.test.mjs tests/p4-skills.test.mjs && node tools/p4_encounters_browser.mjs",
     "build:arena":"python -B tools/build_enemy_arena.py",
     "check:arena":"node tools/enemy_arena_check.mjs",
     "test:arena":"node tools/enemy_arena_browser.mjs",

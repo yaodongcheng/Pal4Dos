@@ -1,0 +1,170 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仙剑四 · 培养路线</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1480px;padding:24px 4vw 56px;background:#101d21;color:#ece8de;font:15px/1.66 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;font-family:"STZhongsong","SimSun",serif;letter-spacing:.06em}h1{font-size:26px}h2{font-size:21px}h3{font-size:17px;color:#efd6a7;margin:20px 0 12px}
+header,nav,section,.selector{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between}nav{margin-top:13px;border-bottom:1px solid #3d5a5c}
+button,select,input{font:inherit;color:inherit;background:#192e32;border:1px solid #436164;padding:5px 11px;border-radius:3px}button,select,input[type=range]{cursor:pointer}
+button:hover,.chosen{background:#2b4145;color:#f9d28a}nav button{padding:10px 0;background:none;border:0;border-bottom:3px solid transparent;border-radius:0}nav button.chosen{border-color:#edc783;background:none}
+label,small,p,summary{color:#adc2c3}summary{cursor:pointer}small{font-size:13px}strong{color:#f1c985}a,.link{color:#88d8cc;text-decoration:underline;text-underline-offset:4px}.link{padding:0;background:none;border:0}a:hover,.link:hover{color:#f6d696}
+section{margin:20px 0}input[type=range]{flex:1;min-width:105px;accent-color:#efc07a}input[type=number]{width:75px}#chart{position:relative}svg{width:100%;height:196px;display:block;cursor:crosshair;overflow:visible}
+svg text{fill:#94b3b5;font-size:13px}#legend{display:flex;gap:24px;justify-content:center;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.7vw;margin-top:16px}
+article{padding:13px 16px 10px;background:#15282c;border-top:2px solid var(--tint);min-width:0}article h2{color:var(--tint)}article p{margin:7px 0;font-size:14px}article b{color:#e7efeb;font-weight:500}
+.row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #2a4146}.row small{text-align:right}
+.metric{display:flex;align-items:baseline;gap:14px;margin:8px 0}.metric strong{font:30px Georgia;color:var(--tint)}
+details{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #324e50;overflow-wrap:anywhere}
+th{color:#bad2ce;background:#1d343a;font-weight:400;position:sticky;top:0}tr:hover{background:#192e32}.scroll{overflow:auto;max-height:62vh}td:first-child{white-space:nowrap}
+#ledger[hidden],#finder[hidden],#compare[hidden]{display:none}.muted{color:#98acad}
+@media(max-width:900px){.grid{grid-template-columns:1fr}svg{height:148px}section{gap:9px}#legend{gap:10px;font-size:12px}.scroll table{min-width:670px}}
+</style>
+<header><h1>仙剑四 · 培养路线</h1><small>P4.2　投放试算　 /　<a href="P4-REFERENCE.html">原版数值考据 ↗</a></small></header>
+<nav><button data-view="compare" class="chosen">等级与配装</button><button data-view="ledger">队伍收支</button><button data-view="finder">查找来源</button></nav>
+<main id="compare">
+<section><select id="role" aria-label="角色"></select><select id="metric" aria-label="属性"></select><label>等级 <input type="number" id="level" min="1" max="99" value="55"></label><input aria-label="等级滑块" type="range" min="1" max="99" value="55" id="slider"><button id="prev">−</button><button id="next">＋</button></section>
+<label><input type="checkbox" id="drops"> 充分培养额外假设　56 级时已收集朱蛤涎 × 2，优先尝试水毒注灵</label><div id="chart"></div><div id="legend"></div><p id="hint"></p><div class="grid" id="cards"></div>
+<details><summary>试算假设与限制</summary><p>按脚本中的等级指令安排入队。地图访问、剧情时点、购书价格及流派顺序为设计试值。每升一级，以邻近两级非首领的金钱中点与经验比值的中位数估算全队收益。三条路线取其中 16%、52%、100% 作为培养预算，余量留作其他用途。60 级后没有追加收入。</p>
+<p>试算假设可回访已开放商店，不含条件货架和播仙镇两家开放时间未核实的 NPC。每次采购按装备提升与价格排序，四人共用一份预算。充分培养允许制作和锻冶。随机材料不会自动到账。附伤与注灵不并入武。详见研究文档。</p>
+<p>教学时拟定投放五系各一册入门书，每人从教学或入队补足 5 点，此后每级 1 点。三个自动选书方案仅用于离线试算。游戏中由玩家在背包选择学习者。专属特技显示解锁和前置状态，不核算当前气、耗材或冷却。</p></details>
+</main>
+<main id="ledger" hidden><section><select id="route" aria-label="培养方案"></select><select id="owner" aria-label="队员"></select><label>截至 <input type="number" min="1" max="99" id="until" value="55"> 级</label><select id="kind" aria-label="收支分类"></select></section><div id="totals"></div><div id="history" class="scroll"></div></main>
+<main id="finder" hidden><section><input id="query" placeholder="输入名称、编号、店名或事件" value="飞雯焕日" aria-label="查找来源"><button data-q="3106">弓与授权</button><button data-q="武魂">武魂</button><button data-q="3524">飞雯焕日</button></section><div id="sources"></div></main>
+<script>
+const d=__DATA__
+const $=id=>document.getElementById(id),routes=d.routes.slice(0,3),s=d.supply
+const names={wu:'武',defense:'防',ling:'灵',speed:'速',luck:'运',hp:'精',mp:'神',water:'水',fire:'火',thunder:'雷',wind:'风',earth:'土'}
+const colors=['#b0badd','#75d5c3','#f2c482']
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const opt=(k,v)=>'<option value="'+esc(k)+'">'+esc(v)+'</option>'
+const name=k=>d.gear[k]?.name||d.recipes[k]?.name||s.props[k]?.name||d.skills[k]?.name||String(k??'')
+const link=k=>'<button class="link" data-q="'+k+'">'+esc(name(k))+'</button>'
+const table=(titles,rows)=>'<table><thead><tr>'+titles.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const lv=()=>+$('slider').value
+const shops=new Map(s.offers.map(r=>[r.row,r]))
+const roleNames=s.models.map(k=>opt(k,d.heroes[k].name)).join('')
+$('role').innerHTML=roleNames
+$('owner').innerHTML=opt('','全队')+roleNames
+$('metric').innerHTML=Object.entries(names).map(([k,v])=>opt(k,v)).join('')
+$('route').innerHTML=routes.map((r,i)=>opt(i,r.name)).join('')
+$('route').value='1'
+$('kind').innerHTML=opt('','所有支出与事件')+[...new Set(d.routes.flatMap(r=>r.ledger.map(e=>e.kind)))].map(k=>opt(k,k)).join('')
+function plot(model,key,n){
+ const lines=routes.map(r=>r.levels.map(x=>x?.party[model]?.stats[key]))
+ const ceiling=d.bounds[model].map(i=>i?.[key]?.value)
+ if(ceiling[1]!=null)lines.push(ceiling)
+ const max=Math.max(1,...lines.flat().filter(Number.isFinite))
+ const width=Math.max(280,$('chart').clientWidth),height=width<800?148:196
+ const X=i=>48+(i-1)*(width-68)/98,Y=v=>height-26-(height-42)*v/max
+ let svg='<svg viewBox="0 0 '+width+' '+height+'">'
+ for(const i of [0,.5,1]){
+  const y=Y(i*max)
+  svg+='<path d="M48 '+y+'H'+X(99)+'" stroke="#2f494b"/><text x="1" y="'+(y+4)+'">'+Math.round(i*max)+'</text>'
+ }
+ for(const i of (width<620?[1,20,40,60,80,99]:[1,10,20,30,40,50,60,70,80,90,99]))svg+='<text x="'+X(i)+'" y="'+(height-5)+'" text-anchor="middle">'+i+'</text>'
+ for(let j=lines.length-1;j>=0;j--){
+  const points=lines[j].map((v,i)=>v==null?'':X(i)+','+Y(v)).join(' ')
+  svg+='<polyline points="'+points+'" fill="none" stroke="'+(colors[j]||'#74898a')+'" stroke-width="2" '+(j===3?'stroke-dasharray="5 5"':'')+'/>'
+ }
+ svg+='<path d="M'+X(n)+' 4V'+Y(0)+'" stroke="#e3e4d8" opacity=".65"/>'
+ lines.forEach((a,i)=>{if(a[n]!=null)svg+='<circle cx="'+X(n)+'" cy="'+Y(a[n])+'" r="4" fill="'+(colors[i]||'#74898a')+'"/>'})
+ $('chart').innerHTML=svg+'</svg>'
+ $('legend').innerHTML=lines.map((a,i)=>'<span style="color:'+(colors[i]||'#98acad')+'">'+(routes[i]?.name||'理论上界')+'　'+(a[n]??'—')+'</span>').join('')
+}
+function draw(){
+ const n=lv(),model=$('role').value,key=$('metric').value
+ plot(model,key,n)
+ const start=routes[0].join[model]
+ $('hint').textContent=(n<start?'预计 '+start+' 级入队。':'')+'地图与书商时点为试值。点击曲线切换等级，点击装备查来源。'+(n>60?'60 级后只延伸成长和存量预算。':'')
+ $('cards').innerHTML=routes.map((r,i)=>{
+  const x=r.levels[n],u=x.party[model]
+  let a='<article style="--tint:'+colors[i]+'"><h2>'+r.name+'</h2>'
+  if(!u)return a+'<p>尚未入队</p></article>'
+  const base=d.heroes[model].levels[n].base[key]||0
+  a+='<div class="metric"><strong>'+u.stats[key]+'</strong><small>'+names[key]+'　基础 '+base+'　增量 '+(u.stats[key]-base)+'</small></div>'
+  const slotOrder=['武器','头部','身体','足部','饰品']
+  const slot=item=>slotOrder.indexOf(d.gear[r.ledger[item.index].id].slot)
+  for(const item of [...u.gear].sort((a,b)=>slot(a)-slot(b))){
+   const e=r.ledger[item.index],g=d.gear[e.id]
+   a+='<div class="row"><span>'+link(e.id)+(g.stats[key]?'　+'+g.stats[key]:'')+'</span><small>'+e.level+' 级 · '+e.kind+'</small></div>'
+   if(item.extra.length)a+='<small>附加　'+item.extra.map(link).join('、')+'（未计入面板）</small>'
+  }
+  a+='<p><b>仙术 '+u.books.length+'　余 '+u.spirit+' 点</b><br>'+u.books.map(link).join('、')+'</p>'
+  a+='<p><b>感悟 '+u.talents.length+'　余 '+u.available+' 点</b><br>'+u.talents.join('、')+'</p>'
+  a+='<p><b>专属特技</b>　'+u.arts.map(v=>name(v.id)+(v.id===5500?'（被动）':v.missing.length?'（需'+v.missing.map(x=>x.replace('状态 7445','五灵归宗')).join('、')+'）':'')).join('、')+'</p>'
+  return a+'<p>全队余钱 '+x.cash+'　<button class="link" data-log="'+i+'">查看收支</button></p></article>'
+ }).join('')
+}
+function sync(n){
+ n=Math.max(1,Math.min(99,Math.round(n)||1))
+ for(const k of ['level','slider','until'])$(k).value=n
+ draw()
+}
+function historyView(){
+ const r=routes[+$('route').value],n=lv(),x=r.levels[n],owner=$('owner').value,kind=$('kind').value
+ const all=r.ledger.filter(e=>e.level<=n),rows=all.filter(e=>(!owner||e.model===owner)&&(!kind||e.kind===kind))
+ const spent=all.reduce((a,e)=>a+e.gold,0)
+ $('totals').innerHTML='<p>全队累计预算 <strong>'+(spent+x.cash)+'</strong>　支出 '+spent+'　余额 '+x.cash+'　筛选 '+rows.length+' 条，共 '+rows.reduce((v,e)=>v+e.gold,0)+'</p>'
+ $('history').scrollTop=0
+ $('history').innerHTML=table(['等级','成员','类型','项目','支出','取得依据'],rows.reverse().map(e=>[
+ e.level,d.heroes[e.model]?.name||'全队',e.kind,typeof e.id==='number'?link(e.id):esc(e.id)||'五系入门书',e.gold||'—',
+ e.parts?e.parts.map(p=>esc(shops.get(p.row).store)+' · '+link(p.item)+' × '+p.count+'（'+p.gold+'）').join('<br>')+(e.drops||[]).map(m=>'<br>消耗收集物 '+link(m.item)+' × '+m.count).join('')+(e.recipe?'<br>工费 '+e.fee+(e.used?.length?'　消耗原有 '+e.used.map(uid=>link(r.ledger.find(a=>a.uid===uid).id)).join('、'):''):''):esc(e.via||'投入 '+e.points+' 点')+(e.vm!=null?' · VM '+e.vm:'')
+ ]))
+}
+function find(){
+ const q=$('query').value.trim().toLowerCase()
+ const match=(...fields)=>fields.join(' ').toLowerCase().includes(q)
+ const source=[]
+ const target=d.gear[q]?'gear':d.recipes[q]?'recipes':d.skills[q]?'skills':null
+ const add=(item,where,info)=>source.push([item,esc(where),info])
+ for(const e of s.events){
+  const [a,b]=e.args,id=[109,145].includes(e.sid)?b:[98,99,112,212].includes(e.sid)?a:null
+  if(match(e.event,e.call,id,name(id)))add(id?link(id):'—',e.event+' · VM '+e.vm,e.call+'('+e.args.join(', ')+')　'+(e.level?'情景节点 '+e.level+' 级':'未计入情景'))
+ }
+ for(const r of s.offers)if(match(r.item,r.name,r.store,r.area,r.shop,r.place))
+  add(link(r.item),r.area+' '+r.store+' · '+r.shop,r.price+' 钱　'+(r.stage?'拟从 '+r.stage+' 级起可购':r.gate[1]?'需变量 '+r.gate[0]+' ≥ '+r.gate[1]:'开放未核'))
+ for(const [id,m] of Object.entries(d.foes))for(const [item,rate] of m.drops)if(match(id,m.name,item,name(item)))add(link(item),m.name+' · '+m.level+' 级','掉落槽表值 '+(rate*100).toFixed(1)+'%　未计入库存')
+ for(const [k,r] of Object.entries(d.recipes))if(match(k,r.name,r.product,...r.materials.map(m=>m.id+' '+m.name))){
+  add(link(k),r.kind+'图谱 '+k,(r.product?'成品 '+link(r.product)+'　':esc(r.text)+'　')+r.materials.map(m=>link(m.id)+' × '+m.count).join('、'))
+ }
+ for(const [id,r] of Object.entries(d.skills)){
+  if(r.prop&&match(id,r.name,r.prop,name(r.prop)))add(esc(r.name),'专属特技 '+id,'资格道具 '+link(r.prop))
+  if(+id>=5000&&+id<5030&&match(id,r.name,'书商')){
+   const i=(id-5000)%6
+   add(esc(r.name),'拟定书商 '+id,routes[0].at[i]+' 级起　'+routes[0].prices[i]+' 钱　消耗 '+r.points+' 仙灵点')
+  }
+ }
+ $('sources').innerHTML=(target?'<a href="P4-REFERENCE.html#'+target+'/'+q+'">查看 '+esc(name(q))+' 原表详情 ↗</a>':'')+'<p>'+source.length+' 条匹配。脚本仅证明存在调用，须另核分支、持有与实际进度。未匹配到记录的来源仍待核对。</p><div class="scroll">'+table(['物品 / 技能','来源','条件与内容'],source)+'</div>'
+}
+function view(id){
+ for(const el of document.querySelectorAll('main'))el.hidden=el.id!==id
+ for(const b of document.querySelectorAll('nav button'))b.classList.toggle('chosen',b.dataset.view===id)
+ if(id==='compare')draw()
+ if(id==='ledger')historyView()
+ if(id==='finder')find()
+}
+document.onclick=e=>{
+ const b=e.target.closest('button')?.dataset
+ if(b?.view)view(b.view)
+ if(b?.q){$('query').value=b.q;view('finder')}
+ if(b?.log){$('route').value=b.log;$('owner').value='';$('kind').value='';view('ledger')}
+}
+$('chart').onclick=e=>{
+ const box=$('chart').getBoundingClientRect()
+ sync(1+98*(e.clientX-box.left-48)/(box.width-68))
+}
+$('drops').onchange=()=>{
+ routes[2]=d.routes[$('drops').checked?3:2]
+ $('route').options[2].textContent=routes[2].name
+ draw()
+}
+$('slider').oninput=()=>sync(+$('slider').value)
+$('level').onchange=()=>sync(+$('level').value)
+$('next').onclick=()=>sync(lv()+1)
+$('prev').onclick=()=>sync(lv()-1)
+$('role').onchange=$('metric').onchange=draw
+$('until').onchange=()=>{sync(+$('until').value);historyView()}
+$('owner').onchange=$('route').onchange=$('kind').onchange=historyView
+$('query').oninput=find
+window.onresize=()=>{if(!$('compare').hidden)draw()}
+draw()
+</script></html>

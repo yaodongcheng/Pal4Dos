@@ -121,7 +121,7 @@ function crystal(mesh,uniforms,fire){
  }
 }
 
-function fragments(fx,centre,style,hits){
+function fragments(fx,centre,style,hits,blades){
  const fire=style.fire
  const pool=createFX({capacity:192,seed:fire?419:317})
  const flecks=motes(pool)
@@ -142,7 +142,14 @@ function fragments(fx,centre,style,hits){
  return t=>{
   if(t<start)return
   if(age<0){
-   pool.play(lanes,[centre.x,centre.z,centre.y+.32])
+   if(blades){
+    for(const [i,{world:p,delay}] of blades.entries()){
+     const tracks=lanes.slice(0,2).map(l=>({...l,at:l.at+delay,seed:l.seed+17*i,
+      emitter:{...l.emitter,burst:blades.length>9?(i<9?(l.style?7:3):(l.style?3:1)):(l.style?13:8),
+       spread:l.style?1.85:.93}}))
+     pool.play(tracks,[p.x,p.z,p.y+.16])
+    }
+   }else pool.play(lanes,[centre.x,centre.z,centre.y+.32])
    age=0
   }
   const next=t-start
@@ -151,6 +158,82 @@ function fragments(fx,centre,style,hits){
   flecks.visible=pool.count>0
   flecks.sync()
  }
+}
+
+// Extra WT19 blades use the centre sword's sampled fall. Batch the steel and
+// its narrow wake separately, without replaying X02's lights or sound events.
+function skySwordShower(root,source,extra){
+ const steel=source.getObjectByName('mx2'),mesh=steel.children[0]
+ const batch=(geometry,material)=>{
+  const group=new T.InstancedMesh(geometry,material,extra.length)
+  group.count=0
+  group.frustumCulled=false
+  group.instanceMatrix.setUsage(T.DynamicDrawUsage)
+  group.setColorAt(0,new T.Color())
+  group.instanceColor.setUsage(T.DynamicDrawUsage)
+  geometry.addEventListener('dispose',()=>group.dispose())
+  root.add(group)
+  return group
+ }
+ const metal=mesh.material.clone()
+ metal.depthWrite=false
+ metal.forceSinglePass=true
+ // Keep the WT19 pattern readable against the already bright frost. In this
+ // batch instanceColor is a per-blade fade, not a multiplier for the texture.
+ metal.customProgramCacheKey=()=> 'pal4-wt19-ice'
+ metal.onBeforeCompile=shader=>{
+  shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
+   diffuseColor.a*=vColor.r;
+   diffuseColor.rgb=vec3(.015,.085,.16)+diffuseColor.rgb*vec3(.57,.98,1.36);
+  `)
+ }
+ const swords=batch(mesh.geometry,metal)
+ const trail=new T.ConeGeometry(1,1,6,1,true)
+ // A tapered cyan streak bright only near the hilt.
+ const pos=trail.attributes.position,colors=[]
+ for(let i=0;i<pos.count;i++)colors.push(...(pos.getY(i)>0?[0,0,0]:[.21,.68,1]))
+ trail.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ const tails=batch(trail,new T.MeshBasicMaterial({vertexColors:true,transparent:true,
+  depthWrite:false,blending:T.AdditiveBlending}))
+ const m=new T.Matrix4(),color=new T.Color(),pose=new T.Object3D(),ids=[]
+ const body=steel.userData.sample(0)
+ function update(t){
+  let count=0
+  for(const [i,{offset,delay}] of extra.entries()){
+   const age=t-delay
+   if(age<0||age>=.66)continue
+   const fall=source.userData.sample(age)
+   if(!fall.visible)continue
+   const fade=1-T.MathUtils.smoothstep(age,.26,.66)
+   const h=offset.y+fall.pos[1]+body.pos[1]*fall.scale[1]
+   pose.position.set(offset.x,h,offset.z)
+   pose.rotation.set(...body.rot,'ZYX')
+   pose.rotation.y+=Math.sin(i*2.4)*.8
+   pose.scale.fromArray(body.scale).multiplyScalar((.88+.09*Math.sin(i*3.7))*fall.scale[1])
+   pose.updateMatrix()
+   swords.setMatrixAt(count,pose.matrix)
+   swords.setColorAt(count,color.setScalar(.94*fade))
+   const length=150+48*Math.cos(i*2.4)
+   m.makeScale(2.6,length,2.6).setPosition(offset.x,h+length/2+40,offset.z)
+   tails.setMatrixAt(count,m)
+   tails.setColorAt(count,color.setScalar(.85*(1-T.MathUtils.smoothstep(age,.18,.38))))
+   ids[count++]=i
+  }
+  for(const group of [swords,tails]){
+   group.count=count
+   group.instanceMatrix.needsUpdate=true
+   group.instanceColor.needsUpdate=true
+  }
+ }
+ function positions(){
+  swords.updateWorldMatrix(true,false)
+  return Array.from({length:swords.count},(_,i)=>{
+   swords.getMatrixAt(i,m)
+   const {x,y,z}=new T.Vector3().setFromMatrixPosition(m).applyMatrix4(swords.matrixWorld)
+   return {name:'wt19-'+ids[i],x,y,z}
+  })
+ }
+ return {update,positions}
 }
 
 export function finishImpact(fx,layer,stage,s,goal){
@@ -197,7 +280,22 @@ export function finishImpact(fx,layer,stage,s,goal){
  const centre=new T.Vector3(...stage.center)
  const root=fx.anchor.children.find(g=>g.children.length&&g.position.distanceToSquared(centre)<1e-6)
  if(!root)return fx
- root.scale.multiplyScalar(style.scale*(s.shape==='swords'?.56:s.shape==='sweep'?.8:1))
+ root.scale.multiplyScalar(style.scale*(stage.rain?.78:s.shape==='sweep'?.8:1))
+ // PAL's position tracks write x/z every frame. Replace only the horizontal
+ // axes after sampling. The fall height, rotation, trails and cue times survive.
+ const offsets=[]
+ if(stage.rain){
+  const labels=['rq','rq2','rq2.1','rq2.2','rq2.3','rq3','rq3.1','rq3.2','rq3.3']
+  const offset=p=>new T.Vector3(...p.local).sub(centre).divide(root.scale)
+  fx.blades=labels.map((name,i)=>{
+   const node=root.children.find(o=>o.name===name)
+   if(!node)throw Error(layer.e.name+' 缺少落剑节点 '+name)
+   offsets.push(offset(stage.rain[i]))
+   return node
+  })
+  if(stage.rain.length>labels.length)fx.shower=skySwordShower(root,fx.blades[0],
+   stage.rain.slice(labels.length).map(p=>({offset:offset(p),delay:p.delay})))
+ }
  if(style.kind==='shards')root.traverse(o=>{
   if(o.name==='mx.1')combineCrystal(o)
  })
@@ -209,12 +307,18 @@ export function finishImpact(fx,layer,stage,s,goal){
    crystal(o,uniforms,style.fire)
   }
  })
- const spray=fragments(fx,goal,style,stage.hits)
+ const spray=fragments(fx,goal,style,stage.hits,stage.rain)
  const tick=fx.tick
  fx.tick=t=>{
   tick(t)
   if(!fx.anchor.visible)return
+  if(fx.blades)fx.blades.forEach((node,i)=>{
+   if(!node.visible)return
+   const p=offsets[i]
+   node.position.set(p.x,node.position.y+p.y,p.z)
+  })
   uniforms.palTime.value=t-layer.start
+  fx.shower?.update(uniforms.palTime.value)
   spray(t)
  }
  return fx
